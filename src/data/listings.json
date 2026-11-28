@@ -5,15 +5,15 @@
   "repo": "docusealco/docuseal",
   "repoUrl": "https://github.com/docusealco/docuseal",
   "homepage": "https://www.docuseal.com",
-  "description": "Open source DocuSign alternative. Create, fill, and sign digital documents \u270d\ufe0f",
+  "description": "Open source DocuSign alternative. Create, fill, and sign digital documents",
   "license": "AGPL-3.0",
-  "stars": 19165,
+  "stars": 19185,
   "lastPush": "2026-11-23T11:28:40Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/138379721?v=4",
   "language": "Ruby",
-  "forks": 1976,
-  "openIssues": 130,
+  "forks": 1982,
+  "openIssues": 131,
   "topics": [
    "document-signing",
    "documents",
@@ -27,7 +27,7 @@
   "category": "e-signature",
   "replaces": "DocuSign",
   "source": "https://api.github.com/repos/docusealco/docuseal",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "documenso--documenso",
@@ -37,13 +37,13 @@
   "homepage": "https://documenso.com",
   "description": "The Open Source DocuSign Alternative.",
   "license": "AGPL-3.0",
-  "stars": 15921,
-  "lastPush": "2026-11-26T05:20:37Z",
+  "stars": 15938,
+  "lastPush": "2026-11-27T07:40:41Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/127681099?v=4",
   "language": "TypeScript",
-  "forks": 3542,
-  "openIssues": 262,
+  "forks": 3552,
+  "openIssues": 263,
   "topics": [
    "digital-signature",
    "document-signing",
@@ -57,7 +57,7 @@
   "category": "e-signature",
   "replaces": "DocuSign",
   "source": "https://api.github.com/repos/documenso/documenso",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "opensignlabs--opensign",
@@ -65,9 +65,9 @@
   "repo": "OpenSignLabs/OpenSign",
   "repoUrl": "https://github.com/OpenSignLabs/OpenSign",
   "homepage": "https://www.opensignlabs.com",
-  "description": "\ud83d\udd25 The free & Open Source DocuSign alternative",
+  "description": "The free & Open Source DocuSign alternative",
   "license": "NOASSERTION",
-  "stars": 7347,
+  "stars": 7361,
   "lastPush": "2026-11-20T14:09:15Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/146751146?v=4",
@@ -87,7 +87,7 @@
   "category": "e-signature",
   "replaces": "DocuSign",
   "source": "https://api.github.com/repos/OpenSignLabs/OpenSign",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "calcom--cal.diy",
@@ -97,13 +97,13 @@
   "homepage": "https://cal.diy",
   "description": "Scheduling infrastructure for absolutely everyone.",
   "license": "MIT",
-  "stars": 50402,
+  "stars": 50441,
   "lastPush": "2026-11-13T19:35:07Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/79145102?v=4",
   "language": "TypeScript",
-  "forks": 15767,
-  "openIssues": 1669,
+  "forks": 15782,
+  "openIssues": 1680,
   "topics": [
    "next-auth",
    "nextjs",
@@ -117,7 +117,7 @@
   "category": "scheduling",
   "replaces": "Calendly",
   "source": "https://api.github.com/repos/calcom/cal.diy",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "alextselegidis--easyappointments",
@@ -125,15 +125,15 @@
   "repo": "alextselegidis/easyappointments",
   "repoUrl": "https://github.com/alextselegidis/easyappointments",
   "homepage": "https://easyappointments.org",
-  "description": ":date: Easy!Appointments - Self Hosted Appointment Scheduler",
+  "description": "Easy!Appointments - Self Hosted Appointment Scheduler",
   "license": "GPL-3.0",
-  "stars": 4506,
-  "lastPush": "2026-11-23T15:01:05Z",
+  "stars": 4512,
+  "lastPush": "2026-11-27T09:41:20Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/4527441?v=4",
   "language": "PHP",
-  "forks": 1595,
-  "openIssues": 190,
+  "forks": 1592,
+  "openIssues": 191,
   "topics": [
    "appointments",
    "codeigniter",
@@ -147,7 +147,7 @@
   "category": "scheduling",
   "replaces": "Calendly",
   "source": "https://api.github.com/repos/alextselegidis/easyappointments",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "invoiceninja--invoiceninja",
@@ -157,13 +157,13 @@
   "homepage": "https://invoiceninja.com",
   "description": "A source-available invoice, quote, project and time-tracking app built with Laravel",
   "license": "NOASSERTION",
-  "stars": 10618,
-  "lastPush": "2026-11-26T02:52:32Z",
+  "stars": 10623,
+  "lastPush": "2026-11-27T20:27:11Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/15712270?v=4",
   "language": "PHP",
-  "forks": 2818,
-  "openIssues": 238,
+  "forks": 2820,
+  "openIssues": 237,
   "topics": [
    "einvoicing",
    "expenses",
@@ -177,7 +177,7 @@
   "category": "invoicing",
   "replaces": "FreshBooks",
   "source": "https://api.github.com/repos/invoiceninja/invoiceninja",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "invoiceshelf--invoiceshelf",
@@ -187,7 +187,7 @@
   "homepage": "https://invoiceshelf.com",
   "description": "Open Source Invoicing Solution for Individuals & Businesses",
   "license": "AGPL-3.0",
-  "stars": 2084,
+  "stars": 2091,
   "lastPush": "2026-11-26T04:22:24Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/157853350?v=4",
@@ -198,7 +198,7 @@
   "category": "invoicing",
   "replaces": "FreshBooks",
   "source": "https://api.github.com/repos/InvoiceShelf/InvoiceShelf",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "crater-invoice-inc--crater",
@@ -208,13 +208,13 @@
   "homepage": "https://craterapp.com",
   "description": "Open Source Invoicing Solution for Individuals & Businesses",
   "license": "AGPL-3.0",
-  "stars": 8363,
+  "stars": 8361,
   "lastPush": "2024-08-10T09:32:07Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/79325907?v=4",
   "language": "PHP",
-  "forks": 1709,
-  "openIssues": 427,
+  "forks": 1708,
+  "openIssues": 425,
   "topics": [
    "invoices",
    "javascript",
@@ -227,7 +227,7 @@
   "category": "invoicing",
   "replaces": "FreshBooks",
   "source": "https://api.github.com/repos/crater-invoice-inc/crater",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "invoiceplane--invoiceplane",
@@ -237,13 +237,13 @@
   "homepage": "https://www.invoiceplane.com",
   "description": "A self-hosted open source application for managing your invoices, clients and payments.",
   "license": "NOASSERTION",
-  "stars": 3292,
-  "lastPush": "2026-11-26T05:46:24Z",
+  "stars": 3294,
+  "lastPush": "2026-11-27T05:54:45Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/7656602?v=4",
   "language": "PHP",
-  "forks": 890,
-  "openIssues": 106,
+  "forks": 889,
+  "openIssues": 105,
   "topics": [
    "billing",
    "codeigniter",
@@ -257,7 +257,7 @@
   "category": "invoicing",
   "replaces": "FreshBooks",
   "source": "https://api.github.com/repos/InvoicePlane/InvoicePlane",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "akaunting--akaunting",
@@ -267,12 +267,12 @@
   "homepage": "https://akaunting.com",
   "description": "Online Accounting Software",
   "license": "NOASSERTION",
-  "stars": 10345,
-  "lastPush": "2026-11-26T01:24:02Z",
+  "stars": 10352,
+  "lastPush": "2026-11-27T01:07:31Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/26357771?v=4",
   "language": "PHP",
-  "forks": 3028,
+  "forks": 3030,
   "openIssues": 3,
   "topics": [
    "accounting",
@@ -287,7 +287,7 @@
   "category": "accounting",
   "replaces": "QuickBooks",
   "source": "https://api.github.com/repos/akaunting/akaunting",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "frappe--erpnext",
@@ -297,13 +297,13 @@
   "homepage": "https://frappe.io/erpnext",
   "description": "Free and Open Source Enterprise Resource Planning (ERP)",
   "license": "GPL-3.0",
-  "stars": 41644,
-  "lastPush": "2026-11-26T06:59:03Z",
+  "stars": 41694,
+  "lastPush": "2026-11-28T06:43:17Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/836974?v=4",
   "language": "Python",
-  "forks": 13644,
-  "openIssues": 1834,
+  "forks": 13658,
+  "openIssues": 1777,
   "topics": [
    "accounting",
    "asset-management",
@@ -317,7 +317,7 @@
   "category": "accounting",
   "replaces": "NetSuite",
   "source": "https://api.github.com/repos/frappe/erpnext",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "odoo--odoo",
@@ -327,13 +327,13 @@
   "homepage": "https://www.odoo.com",
   "description": "Odoo. Open Source Apps To Grow Your Business.",
   "license": "NOASSERTION",
-  "stars": 56109,
-  "lastPush": "2026-11-26T06:55:01Z",
+  "stars": 56166,
+  "lastPush": "2026-11-28T06:33:01Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/6368483?v=4",
   "language": "Python",
-  "forks": 34421,
-  "openIssues": 11362,
+  "forks": 34433,
+  "openIssues": 11342,
   "topics": [
    "apps",
    "business",
@@ -346,7 +346,7 @@
   "category": "accounting",
   "replaces": "NetSuite",
   "source": "https://api.github.com/repos/odoo/odoo",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "dolibarr--dolibarr",
@@ -356,13 +356,13 @@
   "homepage": "https://www.dolibarr.org",
   "description": "Dolibarr ERP CRM is a modern software package to manage your company or foundation's activity (contacts, suppliers, invoices, orders, stocks, agenda, accounting, ...). it's an open source Web application (written in PHP) designed for businesses of any sizes, foundations and freelancers.",
   "license": "GPL-3.0",
-  "stars": 7902,
-  "lastPush": "2026-11-26T03:12:52Z",
+  "stars": 7909,
+  "lastPush": "2026-11-28T01:27:57Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/877491?v=4",
   "language": "PHP",
-  "forks": 3635,
-  "openIssues": 1031,
+  "forks": 3636,
+  "openIssues": 1089,
   "topics": [
    "accounting",
    "agenda",
@@ -376,7 +376,7 @@
   "category": "accounting",
   "replaces": "QuickBooks",
   "source": "https://api.github.com/repos/Dolibarr/dolibarr",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "frappe--books",
@@ -391,8 +391,8 @@
   "archived": true,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/836974?v=4",
   "language": "TypeScript",
-  "forks": 1177,
-  "openIssues": 143,
+  "forks": 1176,
+  "openIssues": 142,
   "topics": [
    "accounting",
    "book-keeping",
@@ -406,7 +406,7 @@
   "category": "accounting",
   "replaces": "QuickBooks",
   "source": "https://api.github.com/repos/frappe/books",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "twentyhq--twenty",
@@ -416,13 +416,13 @@
   "homepage": "https://twenty.com",
   "description": "The open alternative to Salesforce, designed for AI.",
   "license": "NOASSERTION",
-  "stars": 61488,
-  "lastPush": "2026-11-26T06:03:00Z",
+  "stars": 61576,
+  "lastPush": "2026-11-28T06:04:15Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/119600397?v=4",
   "language": "TypeScript",
-  "forks": 10188,
-  "openIssues": 141,
+  "forks": 10213,
+  "openIssues": 171,
   "topics": [
    "crm",
    "crm-system",
@@ -436,7 +436,7 @@
   "category": "crm",
   "replaces": "Salesforce",
   "source": "https://api.github.com/repos/twentyhq/twenty",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "espocrm--espocrm",
@@ -446,13 +446,13 @@
   "homepage": "https://www.espocrm.com",
   "description": "EspoCRM \u2013 Open Source CRM Application",
   "license": "AGPL-3.0",
-  "stars": 3672,
-  "lastPush": "2026-11-25T12:55:50Z",
+  "stars": 3676,
+  "lastPush": "2026-11-27T17:05:03Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/6860351?v=4",
   "language": "PHP",
-  "forks": 1060,
-  "openIssues": 67,
+  "forks": 1062,
+  "openIssues": 66,
   "topics": [
    "calendar",
    "contacts",
@@ -466,7 +466,7 @@
   "category": "crm",
   "replaces": "HubSpot",
   "source": "https://api.github.com/repos/espocrm/espocrm",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "suitecrm--suitecrm",
@@ -476,13 +476,13 @@
   "homepage": "https://www.suitecrm.com",
   "description": "SuiteCRM - Open source CRM for the world",
   "license": "AGPL-3.0",
-  "stars": 5879,
-  "lastPush": "2026-11-04T22:20:41Z",
+  "stars": 5885,
+  "lastPush": "2026-11-26T17:29:41Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/45451151?v=4",
   "language": "PHP",
   "forks": 2447,
-  "openIssues": 1385,
+  "openIssues": 1361,
   "topics": [
    "accounts",
    "agplv3",
@@ -496,7 +496,7 @@
   "category": "crm",
   "replaces": "Salesforce",
   "source": "https://api.github.com/repos/SuiteCRM/SuiteCRM",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "krayin--laravel-crm",
@@ -506,13 +506,13 @@
   "homepage": "https://krayincrm.com",
   "description": "Krayin CRM is Free & Open Source CRM Built with Laravel for Customer, Lead, and Sales Management.",
   "license": "MIT",
-  "stars": 24214,
-  "lastPush": "2026-11-24T04:39:36Z",
+  "stars": 24225,
+  "lastPush": "2026-11-27T06:20:59Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/86250863?v=4",
   "language": "PHP",
-  "forks": 1699,
-  "openIssues": 115,
+  "forks": 1703,
+  "openIssues": 120,
   "topics": [
    "cloud",
    "cloudhosting",
@@ -526,7 +526,7 @@
   "category": "crm",
   "replaces": "HubSpot",
   "source": "https://api.github.com/repos/krayin/laravel-crm",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "alextselegidis--clientverse",
@@ -552,7 +552,7 @@
   "category": "crm",
   "replaces": "HubSpot",
   "source": "https://api.github.com/repos/alextselegidis/clientverse",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "chatwoot--chatwoot",
@@ -560,15 +560,15 @@
   "repo": "chatwoot/chatwoot",
   "repoUrl": "https://github.com/chatwoot/chatwoot",
   "homepage": "https://www.chatwoot.com/help-center",
-  "description": "Open-source live-chat, email support, omni-channel desk. An alternative to Intercom, Zendesk, Salesforce Service Cloud etc. \ud83d\udd25\ud83d\udcac",
+  "description": "Open-source live-chat, email support, omni-channel desk. An alternative to Intercom, Zendesk, Salesforce Service Cloud etc.",
   "license": "NOASSERTION",
-  "stars": 40581,
-  "lastPush": "2026-11-26T06:58:17Z",
+  "stars": 40704,
+  "lastPush": "2026-11-28T06:24:20Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/23416667?v=4",
   "language": "Ruby",
-  "forks": 9891,
-  "openIssues": 1634,
+  "forks": 9916,
+  "openIssues": 1654,
   "topics": [
    "actioncable",
    "chat-widget",
@@ -582,7 +582,7 @@
   "category": "helpdesk",
   "replaces": "Zendesk",
   "source": "https://api.github.com/repos/chatwoot/chatwoot",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "zammad--zammad",
@@ -592,13 +592,13 @@
   "homepage": "https://zammad.org",
   "description": "Zammad is a web based open source helpdesk/customer support system.",
   "license": "AGPL-3.0",
-  "stars": 6149,
-  "lastPush": "2026-11-26T06:45:16Z",
+  "stars": 6156,
+  "lastPush": "2026-11-27T15:42:12Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/1380327?v=4",
   "language": "Ruby",
-  "forks": 1111,
-  "openIssues": 484,
+  "forks": 1114,
+  "openIssues": 488,
   "topics": [
    "coffeescript",
    "customer-care",
@@ -612,7 +612,7 @@
   "category": "helpdesk",
   "replaces": "Zendesk",
   "source": "https://api.github.com/repos/zammad/zammad",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "freescout-help-desk--freescout",
@@ -622,13 +622,13 @@
   "homepage": "https://freescout.net",
   "description": "FreeScout \u2014 Free self-hosted omnichannel AI-powered helpdesk & shared mailbox",
   "license": "AGPL-3.0",
-  "stars": 4680,
-  "lastPush": "2026-11-26T04:30:52Z",
+  "stars": 4681,
+  "lastPush": "2026-11-28T06:16:31Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/152988407?v=4",
   "language": "PHP",
-  "forks": 750,
-  "openIssues": 17,
+  "forks": 752,
+  "openIssues": 11,
   "topics": [
    "customer-support",
    "help-desk",
@@ -642,7 +642,7 @@
   "category": "helpdesk",
   "replaces": "Help Scout",
   "source": "https://api.github.com/repos/freescout-help-desk/freescout",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "kimai--kimai",
@@ -652,13 +652,13 @@
   "homepage": "https://www.kimai.org",
   "description": "Kimai is the #1 open-source time-tracking application. From freelancers to companies and organisations - everyone can manage timesheets, generate reports, create invoices and so much more... Web-based multi-user application, available as On-Premise or SaaS version: https://www.kimai.org",
   "license": "AGPL-3.0",
-  "stars": 5181,
-  "lastPush": "2026-11-25T03:23:29Z",
+  "stars": 5187,
+  "lastPush": "2026-11-28T03:21:47Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/981996?v=4",
   "language": "PHP",
-  "forks": 896,
-  "openIssues": 103,
+  "forks": 897,
+  "openIssues": 100,
   "topics": [
    "doctrine",
    "invoice",
@@ -672,7 +672,7 @@
   "category": "time-tracking",
   "replaces": "Harvest",
   "source": "https://api.github.com/repos/kimai/kimai",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "solidtime-io--solidtime",
@@ -682,13 +682,13 @@
   "homepage": "https://www.solidtime.io",
   "description": "Modern open-source time-tracking app",
   "license": "AGPL-3.0",
-  "stars": 9148,
-  "lastPush": "2026-11-24T14:07:42Z",
+  "stars": 9152,
+  "lastPush": "2026-11-26T18:18:40Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/156823565?v=4",
   "language": "PHP",
   "forks": 541,
-  "openIssues": 36,
+  "openIssues": 35,
   "topics": [
    "laravel",
    "self-hosted",
@@ -702,7 +702,7 @@
   "category": "time-tracking",
   "replaces": "Toggl",
   "source": "https://api.github.com/repos/solidtime-io/solidtime",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "alextselegidis--timecrack",
@@ -729,7 +729,7 @@
   "category": "time-tracking",
   "replaces": "Toggl",
   "source": "https://api.github.com/repos/alextselegidis/timecrack",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "alextselegidis--plainpad",
@@ -737,9 +737,9 @@
   "repo": "alextselegidis/plainpad",
   "repoUrl": "https://github.com/alextselegidis/plainpad",
   "homepage": "https://plainpad.org",
-  "description": "\ud83d\udcd3 Plainpad - Self Hosted Note Taking App",
+  "description": "Plainpad - Self Hosted Note Taking App",
   "license": "GPL-3.0",
-  "stars": 454,
+  "stars": 455,
   "lastPush": "2026-11-16T16:25:20Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/4527441?v=4",
@@ -757,7 +757,7 @@
   "category": "notes",
   "replaces": "Evernote",
   "source": "https://api.github.com/repos/alextselegidis/plainpad",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "alextselegidis--apphold",
@@ -782,7 +782,7 @@
   "category": "uptime-monitoring",
   "replaces": "UptimeRobot",
   "source": "https://api.github.com/repos/alextselegidis/apphold",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "frappe--hrms",
@@ -792,13 +792,13 @@
   "homepage": "https://frappe.io/hr",
   "description": "Open Source HR and Payroll Software",
   "license": "GPL-3.0",
-  "stars": 9115,
-  "lastPush": "2026-11-25T10:29:56Z",
+  "stars": 9124,
+  "lastPush": "2026-11-27T15:07:18Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/836974?v=4",
   "language": "Python",
-  "forks": 2904,
-  "openIssues": 520,
+  "forks": 2909,
+  "openIssues": 522,
   "topics": [
    "attendance",
    "employee",
@@ -812,7 +812,7 @@
   "category": "hr",
   "replaces": "BambooHR",
   "source": "https://api.github.com/repos/frappe/hrms",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "orangehrm--orangehrm",
@@ -820,15 +820,15 @@
   "repo": "orangehrm/orangehrm",
   "repoUrl": "https://github.com/orangehrm/orangehrm",
   "homepage": null,
-  "description": "OrangeHRM is a comprehensive Human Resource Management (HRM) System that captures  all the essential functionalities required for any enterprise. ",
+  "description": "OrangeHRM is a comprehensive Human Resource Management (HRM) System that captures all the essential functionalities required for any enterprise.",
   "license": "GPL-3.0",
-  "stars": 1162,
+  "stars": 1163,
   "lastPush": "2026-11-20T18:00:09Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/11557709?v=4",
   "language": "PHP",
-  "forks": 770,
-  "openIssues": 114,
+  "forks": 774,
+  "openIssues": 113,
   "topics": [
    "enterprise",
    "hr",
@@ -842,7 +842,7 @@
   "category": "hr",
   "replaces": "BambooHR",
   "source": "https://api.github.com/repos/orangehrm/orangehrm",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "formbricks--formbricks",
@@ -852,13 +852,13 @@
   "homepage": "https://formbricks.com",
   "description": "The Open Source Qualtrics Alternative",
   "license": "NOASSERTION",
-  "stars": 13308,
-  "lastPush": "2026-11-26T06:45:45Z",
+  "stars": 13310,
+  "lastPush": "2026-11-28T01:00:20Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/105877416?v=4",
   "language": "TypeScript",
-  "forks": 2632,
-  "openIssues": 147,
+  "forks": 2633,
+  "openIssues": 141,
   "topics": [
    "experience-management",
    "form",
@@ -872,7 +872,7 @@
   "category": "forms",
   "replaces": "Typeform",
   "source": "https://api.github.com/repos/formbricks/formbricks",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "baptistearno--typebot.io",
@@ -880,14 +880,14 @@
   "repo": "baptisteArno/typebot.io",
   "repoUrl": "https://github.com/baptisteArno/typebot.io",
   "homepage": "https://typebot.io",
-  "description": "\ud83d\udcac Typebot is a powerful chatbot builder that you can self-host.",
+  "description": "Typebot is a powerful chatbot builder that you can self-host.",
   "license": "NOASSERTION",
-  "stars": 10651,
+  "stars": 10655,
   "lastPush": "2026-11-07T10:19:56Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/16015833?v=4",
   "language": "TypeScript",
-  "forks": 3254,
+  "forks": 3251,
   "openIssues": 21,
   "topics": [
    "chat-application",
@@ -900,7 +900,7 @@
   "category": "forms",
   "replaces": "Typeform",
   "source": "https://api.github.com/repos/baptisteArno/typebot.io",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "knadh--listmonk",
@@ -910,13 +910,13 @@
   "homepage": "https://listmonk.app",
   "description": "High performance, self-hosted, newsletter and mailing list manager with a modern dashboard. Single binary app.",
   "license": "AGPL-3.0",
-  "stars": 24465,
-  "lastPush": "2026-11-26T06:37:34Z",
+  "stars": 24490,
+  "lastPush": "2026-11-28T06:39:28Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/547147?v=4",
   "language": "Go",
-  "forks": 2834,
-  "openIssues": 70,
+  "forks": 2836,
+  "openIssues": 71,
   "topics": [
    "campaign",
    "campaign-management",
@@ -930,7 +930,7 @@
   "category": "email-marketing",
   "replaces": "Mailchimp",
   "source": "https://api.github.com/repos/knadh/listmonk",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "mautic--mautic",
@@ -940,13 +940,13 @@
   "homepage": "https://www.mautic.org",
   "description": "Mautic: Open Source Marketing Automation Software.",
   "license": "NOASSERTION",
-  "stars": 11119,
-  "lastPush": "2026-11-25T23:50:07Z",
+  "stars": 11131,
+  "lastPush": "2026-11-28T02:22:08Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/5257677?v=4",
   "language": "PHP",
-  "forks": 3571,
-  "openIssues": 388,
+  "forks": 3575,
+  "openIssues": 375,
   "topics": [
    "digital-experience-platform",
    "digitalexperienceplatform",
@@ -960,7 +960,7 @@
   "category": "email-marketing",
   "replaces": "Mailchimp",
   "source": "https://api.github.com/repos/mautic/mautic",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "paperless-ngx--paperless-ngx",
@@ -970,13 +970,13 @@
   "homepage": "http://docs.paperless-ngx.com/",
   "description": "A community-supported supercharged document management system: scan, index and archive all your documents",
   "license": "GPL-3.0",
-  "stars": 48642,
-  "lastPush": "2026-11-26T00:39:12Z",
+  "stars": 48730,
+  "lastPush": "2026-11-28T02:55:56Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/99562962?v=4",
   "language": "Python",
-  "forks": 3440,
-  "openIssues": 6,
+  "forks": 3453,
+  "openIssues": 9,
   "topics": [
    "ai",
    "angular",
@@ -990,7 +990,7 @@
   "category": "documents",
   "replaces": "Adobe Acrobat",
   "source": "https://api.github.com/repos/paperless-ngx/paperless-ngx",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "stirling-tools--stirling-pdf",
@@ -1000,13 +1000,13 @@
   "homepage": "https://stirling.com",
   "description": "#1 PDF Application on GitHub that lets you edit PDFs on any device anywhere",
   "license": "NOASSERTION",
-  "stars": 97487,
-  "lastPush": "2026-11-26T07:01:40Z",
+  "stars": 97627,
+  "lastPush": "2026-11-28T02:49:46Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/139791695?v=4",
   "language": "TypeScript",
-  "forks": 9365,
-  "openIssues": 467,
+  "forks": 9334,
+  "openIssues": 465,
   "topics": [
    "docker",
    "hacktoberfest",
@@ -1020,7 +1020,7 @@
   "category": "documents",
   "replaces": "Adobe Acrobat",
   "source": "https://api.github.com/repos/Stirling-Tools/Stirling-PDF",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "makeplane--plane",
@@ -1028,15 +1028,15 @@
   "repo": "makeplane/plane",
   "repoUrl": "https://github.com/makeplane/plane",
   "homepage": "http://plane.so",
-  "description": "\ud83d\udd25\ud83d\udd25\ud83d\udd25 Open-source Jira, Linear, Monday, and ClickUp alternative. Plane is a modern project management platform to manage tasks, sprints, docs, and triage.",
+  "description": "Open-source Jira, Linear, Monday, and ClickUp alternative. Plane is a modern project management platform to manage tasks, sprints, docs, and triage.",
   "license": "AGPL-3.0",
-  "stars": 63192,
-  "lastPush": "2026-11-25T15:08:29Z",
+  "stars": 63294,
+  "lastPush": "2026-11-27T09:36:15Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/115727700?v=4",
   "language": "TypeScript",
-  "forks": 6534,
-  "openIssues": 1181,
+  "forks": 6559,
+  "openIssues": 1203,
   "topics": [
    "boards",
    "bug-tracker",
@@ -1050,7 +1050,7 @@
   "category": "project-management",
   "replaces": "Asana",
   "source": "https://api.github.com/repos/makeplane/plane",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "plausible--analytics",
@@ -1060,13 +1060,13 @@
   "homepage": "https://plausible.io",
   "description": "Open source, privacy-first web analytics. Lightweight, cookie-free Google Analytics alternative. Self-hosted or cloud.",
   "license": "AGPL-3.0",
-  "stars": 29941,
-  "lastPush": "2026-11-25T22:02:44Z",
+  "stars": 29954,
+  "lastPush": "2026-11-27T11:13:20Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/54802774?v=4",
   "language": "Elixir",
-  "forks": 1946,
-  "openIssues": 51,
+  "forks": 1948,
+  "openIssues": 53,
   "topics": [
    "analytics",
    "analytics-dashboard",
@@ -1080,7 +1080,7 @@
   "category": "analytics",
   "replaces": "Google Analytics",
   "source": "https://api.github.com/repos/plausible/analytics",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "umami-software--umami",
@@ -1090,13 +1090,13 @@
   "homepage": "https://umami.is",
   "description": "Umami is a privacy-first web and product analytics platform. Traffic, campaigns, behavior, conversions, and revenue in one place. No cookies, no surveillance, self-hosted or in the cloud.",
   "license": "MIT",
-  "stars": 40366,
-  "lastPush": "2026-11-26T06:53:04Z",
+  "stars": 40449,
+  "lastPush": "2026-11-28T06:36:30Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/105618662?v=4",
   "language": "TypeScript",
-  "forks": 8657,
-  "openIssues": 140,
+  "forks": 8686,
+  "openIssues": 144,
   "topics": [
    "analytics",
    "audience-segmentation",
@@ -1110,7 +1110,7 @@
   "category": "analytics",
   "replaces": "Google Analytics",
   "source": "https://api.github.com/repos/umami-software/umami",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "inventree--inventree",
@@ -1120,13 +1120,13 @@
   "homepage": "https://docs.inventree.org",
   "description": "Open Source Inventory Management System",
   "license": "MIT",
-  "stars": 7915,
-  "lastPush": "2026-11-26T05:14:51Z",
+  "stars": 7921,
+  "lastPush": "2026-11-28T03:30:31Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/26612639?v=4",
   "language": "Python",
-  "forks": 1641,
-  "openIssues": 158,
+  "forks": 1644,
+  "openIssues": 153,
   "topics": [
    "django",
    "hacktoberfest",
@@ -1135,7 +1135,7 @@
   "category": "inventory",
   "replaces": "Sortly",
   "source": "https://api.github.com/repos/inventree/InvenTree",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "opensourcepos--opensourcepos",
@@ -1145,8 +1145,8 @@
   "homepage": "http://www.opensourcepos.org",
   "description": "Open Source Point of Sale is a web based point of sale application written in PHP using CodeIgniter framework. It uses MySQL as the data back end and has a Bootstrap 3 based user interface. If you like this project, please give it a star! Doing so helps maintain Popular OSS status for the project.",
   "license": "NOASSERTION",
-  "stars": 4539,
-  "lastPush": "2026-11-25T21:46:21Z",
+  "stars": 4541,
+  "lastPush": "2026-11-27T04:25:21Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/31845758?v=4",
   "language": "PHP",
@@ -1162,7 +1162,7 @@
   "category": "pos",
   "replaces": "Square POS",
   "source": "https://api.github.com/repos/opensourcepos/opensourcepos",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "bigcapitalhq--bigcapital",
@@ -1170,15 +1170,15 @@
   "repo": "bigcapitalhq/bigcapital",
   "repoUrl": "https://github.com/bigcapitalhq/bigcapital",
   "homepage": "https://bigcapital.app",
-  "description": "\ud83d\udcb5 Independent financial accounting with intelligent reporting, alternative to Quickbooks, Xero, Wave.",
+  "description": "Independent financial accounting with intelligent reporting, alternative to Quickbooks, Xero, Wave.",
   "license": "AGPL-3.0",
-  "stars": 4254,
-  "lastPush": "2026-11-26T01:03:24Z",
+  "stars": 4262,
+  "lastPush": "2026-11-27T15:19:10Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/63662386?v=4",
   "language": "TypeScript",
-  "forks": 628,
-  "openIssues": 345,
+  "forks": 631,
+  "openIssues": 338,
   "topics": [
    "accounting",
    "bills",
@@ -1192,7 +1192,7 @@
   "category": "accounting",
   "replaces": "QuickBooks",
   "source": "https://api.github.com/repos/bigcapitalhq/bigcapital",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "leantime--leantime",
@@ -1202,13 +1202,13 @@
   "homepage": "https://leantime.io",
   "description": "Leantime is a goals focused project management system for non-project managers. Building with ADHD, Autism, and dyslexia in mind.",
   "license": "AGPL-3.0",
-  "stars": 12150,
+  "stars": 12154,
   "lastPush": "2026-11-25T16:47:54Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/11252321?v=4",
   "language": "PHP",
-  "forks": 1188,
-  "openIssues": 286,
+  "forks": 1186,
+  "openIssues": 287,
   "topics": [
    "agile",
    "asana",
@@ -1222,7 +1222,7 @@
   "category": "project-management",
   "replaces": "Asana",
   "source": "https://api.github.com/repos/Leantime/leantime",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "nextcloud--server",
@@ -1230,15 +1230,15 @@
   "repo": "nextcloud/server",
   "repoUrl": "https://github.com/nextcloud/server",
   "homepage": "https://nextcloud.com",
-  "description": "\u2601\ufe0f Nextcloud server, a safe home for all your data",
+  "description": "Nextcloud server, a safe home for all your data",
   "license": "AGPL-3.0",
-  "stars": 37639,
-  "lastPush": "2026-11-26T06:29:51Z",
+  "stars": 37654,
+  "lastPush": "2026-11-28T06:35:33Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/19211038?v=4",
   "language": "PHP",
-  "forks": 5387,
-  "openIssues": 4020,
+  "forks": 5396,
+  "openIssues": 4085,
   "topics": [
    "cloud",
    "collaboration",
@@ -1252,7 +1252,7 @@
   "category": "documents",
   "replaces": "Dropbox",
   "source": "https://api.github.com/repos/nextcloud/server",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "lukevella--rallly",
@@ -1262,13 +1262,13 @@
   "homepage": "https://rallly.co",
   "description": "Rallly is an open-source scheduling and collaboration tool designed to make organizing events and meetings easier.",
   "license": "AGPL-3.0",
-  "stars": 5371,
-  "lastPush": "2026-11-25T15:29:24Z",
+  "stars": 5375,
+  "lastPush": "2026-11-27T13:57:44Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/676849?v=4",
   "language": "TypeScript",
   "forks": 592,
-  "openIssues": 9,
+  "openIssues": 7,
   "topics": [
    "i18next",
    "next-auth",
@@ -1282,7 +1282,7 @@
   "category": "scheduling",
   "replaces": "Doodle",
   "source": "https://api.github.com/repos/lukevella/rallly",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "nocodb--nocodb",
@@ -1290,15 +1290,15 @@
   "repo": "nocodb/nocodb",
   "repoUrl": "https://github.com/nocodb/nocodb",
   "homepage": "https://nocodb.com",
-  "description": "\ud83d\udd25 \ud83d\udd25 \ud83d\udd25 A Free & Self-hostable Airtable Alternative",
+  "description": "A Free & Self-hostable Airtable Alternative",
   "license": "NOASSERTION",
-  "stars": 65617,
-  "lastPush": "2026-11-26T05:01:16Z",
+  "stars": 65628,
+  "lastPush": "2026-11-28T04:28:50Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/50206778?v=4",
   "language": "TypeScript",
-  "forks": 5133,
-  "openIssues": 241,
+  "forks": 5145,
+  "openIssues": 222,
   "topics": [
    "airtable",
    "airtable-alternative",
@@ -1312,7 +1312,7 @@
   "category": "databases",
   "replaces": "Airtable",
   "source": "https://api.github.com/repos/nocodb/nocodb",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "mattermost--mattermost",
@@ -1322,13 +1322,13 @@
   "homepage": "https://mattermost.com",
   "description": "Mattermost is an open source platform for secure collaboration across the entire software development lifecycle..",
   "license": "NOASSERTION",
-  "stars": 39707,
-  "lastPush": "2026-11-26T06:59:39Z",
+  "stars": 39724,
+  "lastPush": "2026-11-28T03:08:34Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/9828093?v=4",
   "language": "TypeScript",
-  "forks": 9137,
-  "openIssues": 1154,
+  "forks": 9133,
+  "openIssues": 1174,
   "topics": [
    "collaboration",
    "golang",
@@ -1341,7 +1341,7 @@
   "category": "team-chat",
   "replaces": "Slack",
   "source": "https://api.github.com/repos/mattermost/mattermost",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "rocketchat--rocket.chat",
@@ -1351,13 +1351,13 @@
   "homepage": "https://rocket.chat/",
   "description": "Interoperable by design. Governed by you. Open-source, secure platform for messaging, voice, video and governed AI, built for defense and government.",
   "license": "NOASSERTION",
-  "stars": 46565,
-  "lastPush": "2026-11-26T07:03:12Z",
+  "stars": 46517,
+  "lastPush": "2026-11-28T04:10:33Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/12508788?v=4",
   "language": "TypeScript",
-  "forks": 14166,
-  "openIssues": 4469,
+  "forks": 14167,
+  "openIssues": 4482,
   "topics": [
    "chat",
    "collaboration",
@@ -1371,7 +1371,7 @@
   "category": "team-chat",
   "replaces": "Slack",
   "source": "https://api.github.com/repos/RocketChat/Rocket.Chat",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "outline--outline",
@@ -1381,13 +1381,13 @@
   "homepage": "https://www.getoutline.com",
   "description": "The fastest knowledge base for growing teams. Beautiful, realtime collaborative, feature packed, and markdown compatible.",
   "license": "NOASSERTION",
-  "stars": 41391,
-  "lastPush": "2026-11-26T04:59:57Z",
+  "stars": 41402,
+  "lastPush": "2026-11-28T05:23:15Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/1765001?v=4",
   "language": "TypeScript",
-  "forks": 3677,
-  "openIssues": 56,
+  "forks": 3680,
+  "openIssues": 53,
   "topics": [
    "docker",
    "javascript",
@@ -1400,7 +1400,7 @@
   "category": "knowledge-base",
   "replaces": "Confluence",
   "source": "https://api.github.com/repos/outline/outline",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "appflowy-io--appflowy",
@@ -1410,13 +1410,13 @@
   "homepage": "https://appflowy.com",
   "description": "Bring projects, wikis, and teams together with AI. AppFlowy is the AI collaborative workspace where you achieve more without losing control of your data. The leading open source Notion alternative.",
   "license": "AGPL-3.0",
-  "stars": 79573,
+  "stars": 79683,
   "lastPush": "2026-11-15T11:08:51Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/86002201?v=4",
   "language": "Dart",
-  "forks": 6371,
-  "openIssues": 1053,
+  "forks": 6391,
+  "openIssues": 1058,
   "topics": [
    "blog",
    "confluence-alternative",
@@ -1430,7 +1430,7 @@
   "category": "knowledge-base",
   "replaces": "Notion",
   "source": "https://api.github.com/repos/AppFlowy-IO/AppFlowy",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "opf--openproject",
@@ -1440,13 +1440,13 @@
   "homepage": "https://www.openproject.org",
   "description": "OpenProject is the leading open source project management software for product, project and portfolio management. A powerful Jira alternative with agile planning, issue tracking, roadmaps, Gantt charts, time tracking, collaboration features, and more. Available on premises or in the cloud. \u2b50 Star us on GitHub",
   "license": "GPL-3.0",
-  "stars": 17749,
-  "lastPush": "2026-11-26T06:59:41Z",
+  "stars": 17805,
+  "lastPush": "2026-11-28T06:43:03Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/1756674?v=4",
   "language": "Ruby",
-  "forks": 3842,
-  "openIssues": 362,
+  "forks": 3852,
+  "openIssues": 368,
   "topics": [
    "agile-development",
    "angular",
@@ -1460,7 +1460,7 @@
   "category": "project-management",
   "replaces": "Microsoft Project",
   "source": "https://api.github.com/repos/opf/openproject",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "redmine--redmine",
@@ -1470,8 +1470,8 @@
   "homepage": "https://www.redmine.org",
   "description": "Mirror of redmine code source - Official Subversion repository is at https://svn.redmine.org/redmine - contact: @vividtone or maeda (at) farend (dot) jp",
   "license": "NOASSERTION",
-  "stars": 6097,
-  "lastPush": "2026-11-25T04:50:08Z",
+  "stars": 6099,
+  "lastPush": "2026-11-28T07:00:10Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/93662?v=4",
   "language": "Ruby",
@@ -1481,7 +1481,7 @@
   "category": "project-management",
   "replaces": "Microsoft Project",
   "source": "https://api.github.com/repos/redmine/redmine",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "bardsoftware--ganttproject",
@@ -1496,7 +1496,7 @@
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/2625618?v=4",
   "language": "Java",
-  "forks": 351,
+  "forks": 352,
   "openIssues": 510,
   "topics": [
    "gantt-chart",
@@ -1509,7 +1509,7 @@
   "category": "project-management",
   "replaces": "Microsoft Project",
   "source": "https://api.github.com/repos/bardsoftware/ganttproject",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "go-vikunja--vikunja",
@@ -1519,13 +1519,13 @@
   "homepage": "https://vikunja.io",
   "description": "The task manager you actually own.",
   "license": "AGPL-3.0",
-  "stars": 6179,
-  "lastPush": "2026-11-25T17:17:44Z",
+  "stars": 6198,
+  "lastPush": "2026-11-28T00:06:10Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/41270016?v=4",
   "language": "Go",
-  "forks": 864,
-  "openIssues": 248,
+  "forks": 869,
+  "openIssues": 257,
   "topics": [
    "api",
    "golang",
@@ -1539,7 +1539,7 @@
   "category": "project-management",
   "replaces": "Todoist",
   "source": "https://api.github.com/repos/go-vikunja/vikunja",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "frappe--helpdesk",
@@ -1549,13 +1549,13 @@
   "homepage": "https://frappe.io/helpdesk",
   "description": "Modern, Streamlined, Free and Open Source Customer Service Software",
   "license": "AGPL-3.0",
-  "stars": 3517,
-  "lastPush": "2026-11-25T22:09:29Z",
+  "stars": 3521,
+  "lastPush": "2026-11-27T11:09:58Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/836974?v=4",
   "language": "Vue",
-  "forks": 1031,
-  "openIssues": 218,
+  "forks": 1034,
+  "openIssues": 209,
   "topics": [
    "customer-support",
    "foss",
@@ -1569,7 +1569,7 @@
   "category": "helpdesk",
   "replaces": "Zendesk",
   "source": "https://api.github.com/repos/frappe/helpdesk",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "heyform--heyform",
@@ -1584,8 +1584,8 @@
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/70623513?v=4",
   "language": "TypeScript",
-  "forks": 730,
-  "openIssues": 8,
+  "forks": 731,
+  "openIssues": 7,
   "topics": [
    "form",
    "quiz",
@@ -1594,7 +1594,7 @@
   "category": "forms",
   "replaces": "Typeform",
   "source": "https://api.github.com/repos/heyform/heyform",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "matomo-org--matomo",
@@ -1602,15 +1602,15 @@
   "repo": "matomo-org/matomo",
   "repoUrl": "https://github.com/matomo-org/matomo",
   "homepage": "https://matomo.org/",
-  "description": "Empowering People Ethically \ud83d\ude80 \u2014 Matomo is hiring! Join us \u2192 https://matomo.org/jobs Matomo is the leading open-source alternative to Google Analytics, giving you complete control and built-in privacy. Easily collect, visualise, and analyse data from websites & apps. Star us on GitHub \u2b50\ufe0f  \u2013 Pull Requests welcome! ",
+  "description": "Empowering People Ethically \u2014 Matomo is hiring! Join us \u2192 https://matomo.org/jobs Matomo is the leading open-source alternative to Google Analytics, giving you complete control and built-in privacy. Easily collect, visualise, and analyse data from websites & apps. Star us on GitHub \u2b50 \u2013 Pull Requests welcome!",
   "license": "GPL-3.0",
-  "stars": 22061,
-  "lastPush": "2026-11-26T06:08:42Z",
+  "stars": 22070,
+  "lastPush": "2026-11-27T18:34:41Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/698038?v=4",
   "language": "PHP",
-  "forks": 2943,
-  "openIssues": 2369,
+  "forks": 2944,
+  "openIssues": 2384,
   "topics": [
    "analytics",
    "growth",
@@ -1624,7 +1624,7 @@
   "category": "analytics",
   "replaces": "Google Analytics",
   "source": "https://api.github.com/repos/matomo-org/matomo",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "posthog--posthog",
@@ -1632,15 +1632,15 @@
   "repo": "PostHog/posthog",
   "repoUrl": "https://github.com/PostHog/posthog",
   "homepage": "https://posthog.com",
-  "description": ":hedgehog: PostHog is the leading platform for building self-driving products. Our developer tools \u2013 AI observability, analytics, session replay, flags, experiments, error tracking, logs, and more \u2013 capture all the context agents need to diagnose problems, uncover opportunities, and ship fixes. Steer it all from Slack, web, desktop, or the MCP.",
+  "description": "PostHog is the leading platform for building self-driving products. Our developer tools \u2013 AI observability, analytics, session replay, flags, experiments, error tracking, logs, and more \u2013 capture all the context agents need to diagnose problems, uncover opportunities, and ship fixes. Steer it all from Slack, web, desktop, or the MCP.",
   "license": "NOASSERTION",
-  "stars": 41132,
-  "lastPush": "2026-11-26T07:02:12Z",
+  "stars": 41211,
+  "lastPush": "2026-11-28T07:03:34Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/60330232?v=4",
   "language": "Python",
-  "forks": 3732,
-  "openIssues": 4485,
+  "forks": 3744,
+  "openIssues": 4498,
   "topics": [
    "ab-testing",
    "ai-analytics",
@@ -1654,7 +1654,7 @@
   "category": "analytics",
   "replaces": "Mixpanel",
   "source": "https://api.github.com/repos/PostHog/posthog",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "getlago--lago",
@@ -1662,10 +1662,10 @@
   "repo": "getlago/lago",
   "repoUrl": "https://github.com/getlago/lago",
   "homepage": "https://www.getlago.com",
-  "description": "Open Source Metering and Usage Based Billing API \u2b50\ufe0f Consumption tracking, Subscription management, Pricing iterations, Payment orchestration & Revenue analytics",
+  "description": "Open Source Metering and Usage Based Billing API \u2b50 Consumption tracking, Subscription management, Pricing iterations, Payment orchestration & Revenue analytics",
   "license": "AGPL-3.0",
-  "stars": 10924,
-  "lastPush": "2026-11-26T06:31:11Z",
+  "stars": 10931,
+  "lastPush": "2026-11-27T14:15:52Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/75492405?v=4",
   "language": "Go",
@@ -1684,7 +1684,7 @@
   "category": "invoicing",
   "replaces": "Chargebee",
   "source": "https://api.github.com/repos/getlago/lago",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "midday-ai--midday",
@@ -1699,7 +1699,7 @@
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/145366395?v=4",
   "language": "TypeScript",
-  "forks": 1884,
+  "forks": 1883,
   "openIssues": 13,
   "topics": [
    "finance",
@@ -1711,7 +1711,7 @@
   "category": "accounting",
   "replaces": "QuickBooks",
   "source": "https://api.github.com/repos/midday-ai/midday",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "grokability--snipe-it",
@@ -1721,13 +1721,13 @@
   "homepage": "https://snipeitapp.com",
   "description": "A free open source IT asset/license management system",
   "license": "AGPL-3.0",
-  "stars": 15261,
-  "lastPush": "2026-11-25T21:43:20Z",
+  "stars": 15276,
+  "lastPush": "2026-11-26T16:26:00Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/18605133?v=4",
   "language": "PHP",
-  "forks": 4083,
-  "openIssues": 877,
+  "forks": 4089,
+  "openIssues": 881,
   "topics": [
    "asset-management",
    "asset-manager",
@@ -1738,7 +1738,7 @@
   "category": "inventory",
   "replaces": "Asset Panda",
   "source": "https://api.github.com/repos/grokability/snipe-it",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "pentacent--keila",
@@ -1748,18 +1748,18 @@
   "homepage": "https://keila.io",
   "description": "Open Source Newsletter Tool.",
   "license": "AGPL-3.0",
-  "stars": 2269,
+  "stars": 2270,
   "lastPush": "2026-11-24T15:58:27Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/76011632?v=4",
   "language": "Elixir",
   "forks": 180,
-  "openIssues": 82,
+  "openIssues": 85,
   "topics": [],
   "category": "email-marketing",
   "replaces": "Mailchimp",
   "source": "https://api.github.com/repos/pentacent/keila",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "bitwarden--server",
@@ -1769,13 +1769,13 @@
   "homepage": "https://bitwarden.com",
   "description": "Bitwarden infrastructure/backend (API, database, Docker, etc).",
   "license": "NOASSERTION",
-  "stars": 20731,
-  "lastPush": "2026-11-26T04:59:06Z",
+  "stars": 20743,
+  "lastPush": "2026-11-28T06:46:11Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/15990069?v=4",
   "language": "C#",
   "forks": 1843,
-  "openIssues": 307,
+  "openIssues": 310,
   "topics": [
    "api",
    "aspnet",
@@ -1789,7 +1789,7 @@
   "category": "passwords",
   "replaces": "1Password",
   "source": "https://api.github.com/repos/bitwarden/server",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "passbolt--passbolt_api",
@@ -1799,7 +1799,7 @@
   "homepage": "https://passbolt.com",
   "description": "Passbolt Community Edition (CE) API. The JSON API for the open source password manager for teams!",
   "license": "AGPL-3.0",
-  "stars": 6248,
+  "stars": 6253,
   "lastPush": "2026-11-12T11:21:48Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/4386228?v=4",
@@ -1819,7 +1819,7 @@
   "category": "passwords",
   "replaces": "1Password",
   "source": "https://api.github.com/repos/passbolt/passbolt_api",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "n8n-io--n8n",
@@ -1829,13 +1829,13 @@
   "homepage": "https://n8n.io",
   "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
   "license": "NOASSERTION",
-  "stars": 212176,
-  "lastPush": "2026-11-26T07:03:14Z",
+  "stars": 212353,
+  "lastPush": "2026-11-28T06:10:24Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/45487711?v=4",
   "language": "TypeScript",
-  "forks": 61667,
-  "openIssues": 1276,
+  "forks": 61691,
+  "openIssues": 1301,
   "topics": [
    "ai",
    "apis",
@@ -1849,7 +1849,7 @@
   "category": "automation",
   "replaces": "Zapier",
   "source": "https://api.github.com/repos/n8n-io/n8n",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "supabase--supabase",
@@ -1859,13 +1859,13 @@
   "homepage": "https://supabase.com",
   "description": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
   "license": "Apache-2.0",
-  "stars": 115525,
-  "lastPush": "2026-11-26T07:00:13Z",
+  "stars": 115499,
+  "lastPush": "2026-11-28T04:58:08Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/54469796?v=4",
   "language": "TypeScript",
-  "forks": 15148,
-  "openIssues": 1359,
+  "forks": 15114,
+  "openIssues": 1358,
   "topics": [
    "ai",
    "alternative",
@@ -1879,7 +1879,7 @@
   "category": "backend",
   "replaces": "Firebase",
   "source": "https://api.github.com/repos/supabase/supabase",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "dani-garcia--vaultwarden",
@@ -1889,13 +1889,13 @@
   "homepage": null,
   "description": "Unofficial Bitwarden compatible server written in Rust, formerly known as bitwarden_rs",
   "license": "AGPL-3.0",
-  "stars": 71385,
+  "stars": 71738,
   "lastPush": "2026-11-25T16:02:05Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/725423?v=4",
   "language": "Rust",
-  "forks": 3546,
-  "openIssues": 70,
+  "forks": 3569,
+  "openIssues": 71,
   "topics": [
    "bitwarden",
    "bitwarden-rs",
@@ -1907,7 +1907,7 @@
   "category": "passwords",
   "replaces": "1Password",
   "source": "https://api.github.com/repos/dani-garcia/vaultwarden",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "pocketbase--pocketbase",
@@ -1917,12 +1917,12 @@
   "homepage": "https://pocketbase.io",
   "description": "Open Source realtime backend in 1 file",
   "license": "MIT",
-  "stars": 61574,
+  "stars": 61586,
   "lastPush": "2026-10-26T18:07:11Z",
   "archived": true,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/101000011?v=4",
   "language": "Go",
-  "forks": 3757,
+  "forks": 3760,
   "openIssues": 1,
   "topics": [
    "authentication",
@@ -1933,7 +1933,7 @@
   "category": "backend",
   "replaces": "Firebase",
   "source": "https://api.github.com/repos/pocketbase/pocketbase",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "appwrite--appwrite",
@@ -1943,13 +1943,13 @@
   "homepage": "https://appwrite.io",
   "description": "The open-source cloud for agents & devs. Including Auth, Databases, Storage, Functions, Messaging, Hosting, Realtime, WAF and more",
   "license": "BSD-3-Clause",
-  "stars": 58646,
-  "lastPush": "2026-11-26T07:01:50Z",
+  "stars": 58612,
+  "lastPush": "2026-11-28T06:38:04Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/25003669?v=4",
   "language": "TypeScript",
-  "forks": 5919,
-  "openIssues": 608,
+  "forks": 5916,
+  "openIssues": 631,
   "topics": [
    "android",
    "appwrite",
@@ -1963,7 +1963,7 @@
   "category": "backend",
   "replaces": "Firebase",
   "source": "https://api.github.com/repos/appwrite/appwrite",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "baserow--baserow",
@@ -1971,15 +1971,15 @@
   "repo": "baserow/baserow",
   "repoUrl": "https://github.com/baserow/baserow",
   "homepage": "https://baserow.io",
-  "description": "Build databases, automations, apps & agents with AI \u2014 no code.  Open source platform available on cloud and self-hosted. GDPR, HIPAA, SOC 2 compliant. Best Airtable alternative.",
+  "description": "Build databases, automations, apps & agents with AI \u2014 no code. Open source platform available on cloud and self-hosted. GDPR, HIPAA, SOC 2 compliant. Best Airtable alternative.",
   "license": "NOASSERTION",
-  "stars": 6394,
-  "lastPush": "2026-11-26T06:33:39Z",
+  "stars": 6400,
+  "lastPush": "2026-11-27T22:14:36Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/68540644?v=4",
   "language": "Python",
-  "forks": 798,
-  "openIssues": 1183,
+  "forks": 797,
+  "openIssues": 1167,
   "topics": [
    "airtable",
    "airtable-alternative",
@@ -1993,7 +1993,7 @@
   "category": "databases",
   "replaces": "Airtable",
   "source": "https://api.github.com/repos/baserow/baserow",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "toeverything--affine",
@@ -2001,15 +2001,15 @@
   "repo": "toeverything/AFFiNE",
   "repoUrl": "https://github.com/toeverything/AFFiNE",
   "homepage": "https://affine.pro",
-  "description": "There can be more than Notion and Miro. AFFiNE(pronounced [\u0259\u2018fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use. ",
+  "description": "There can be more than Notion and Miro. AFFiNE(pronounced [\u0259\u2018fain]) is a next-gen knowledge base that brings planning, sorting and creating all together. Privacy first, open-source, customizable and ready to use.",
   "license": "NOASSERTION",
-  "stars": 78641,
-  "lastPush": "2026-11-26T06:14:21Z",
+  "stars": 79566,
+  "lastPush": "2026-11-28T06:50:15Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/78728988?v=4",
   "language": "TypeScript",
-  "forks": 5728,
-  "openIssues": 660,
+  "forks": 5849,
+  "openIssues": 665,
   "topics": [
    "app",
    "crdt",
@@ -2023,7 +2023,7 @@
   "category": "knowledge-base",
   "replaces": "Notion",
   "source": "https://api.github.com/repos/toeverything/AFFiNE",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "part-db--part-db-server",
@@ -2033,13 +2033,13 @@
   "homepage": "https://docs.part-db.de/",
   "description": "Part-DB is an Open source inventory management system for your electronic components",
   "license": "AGPL-3.0",
-  "stars": 1867,
+  "stars": 1871,
   "lastPush": "2026-11-24T01:40:37Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/36010898?v=4",
   "language": "PHP",
-  "forks": 260,
-  "openIssues": 218,
+  "forks": 261,
+  "openIssues": 220,
   "topics": [
    "database",
    "electronics",
@@ -2053,7 +2053,7 @@
   "category": "inventory",
   "replaces": "Sortly",
   "source": "https://api.github.com/repos/Part-DB/Part-DB-server",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "sysadminsmedia--homebox",
@@ -2063,13 +2063,13 @@
   "homepage": "https://homebox.software",
   "description": "A continuation of HomeBox the inventory and organization system built for the Home User",
   "license": "AGPL-3.0",
-  "stars": 7965,
+  "stars": 7993,
   "lastPush": "2026-11-21T02:38:55Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/151488376?v=4",
   "language": "Go",
-  "forks": 633,
-  "openIssues": 145,
+  "forks": 634,
+  "openIssues": 146,
   "topics": [
    "hacktoberfest",
    "homebox",
@@ -2079,7 +2079,7 @@
   "category": "inventory",
   "replaces": "Sortly",
   "source": "https://api.github.com/repos/sysadminsmedia/homebox",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "openboxes--openboxes",
@@ -2090,12 +2090,12 @@
   "description": "OpenBoxes is a warehouse management system designed to manage inventory and track stock movements for healthcare facilities.",
   "license": "EPL-1.0",
   "stars": 938,
-  "lastPush": "2026-11-25T19:15:10Z",
+  "lastPush": "2026-11-27T18:28:09Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/5391464?v=4",
   "language": "Groovy",
-  "forks": 518,
-  "openIssues": 221,
+  "forks": 521,
+  "openIssues": 226,
   "topics": [
    "disaster-response",
    "grails",
@@ -2108,7 +2108,7 @@
   "category": "inventory",
   "replaces": "Sortly",
   "source": "https://api.github.com/repos/openboxes/openboxes",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "mettle--sendportal",
@@ -2116,7 +2116,7 @@
   "repo": "mettle/sendportal",
   "repoUrl": "https://github.com/mettle/sendportal",
   "homepage": "https://sendportal.io",
-  "description": "Open-source self-hosted email marketing. Manage your own newsletters at a fraction of the cost. ",
+  "description": "Open-source self-hosted email marketing. Manage your own newsletters at a fraction of the cost.",
   "license": "MIT",
   "stars": 2193,
   "lastPush": "2026-10-22T10:32:50Z",
@@ -2124,7 +2124,7 @@
   "ownerAvatar": "https://avatars.githubusercontent.com/u/1176340?v=4",
   "language": "PHP",
   "forks": 475,
-  "openIssues": 54,
+  "openIssues": 52,
   "topics": [
    "email-marketing",
    "emails",
@@ -2133,7 +2133,7 @@
   "category": "email-marketing",
   "replaces": "Mailchimp",
   "source": "https://api.github.com/repos/mettle/sendportal",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "phplist--phplist3",
@@ -2143,7 +2143,7 @@
   "homepage": "https://www.phplist.org",
   "description": "Fully functional Open Source email marketing manager for creating, sending, integrating, and analysing email campaigns and newsletters.",
   "license": "AGPL-3.0",
-  "stars": 882,
+  "stars": 883,
   "lastPush": "2026-11-02T11:41:08Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/5281813?v=4",
@@ -2163,7 +2163,7 @@
   "category": "email-marketing",
   "replaces": "Mailchimp",
   "source": "https://api.github.com/repos/phpList/phplist3",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "billionmail--billionmail",
@@ -2171,9 +2171,9 @@
   "repo": "Billionmail/BillionMail",
   "repoUrl": "https://github.com/Billionmail/BillionMail",
   "homepage": "http://www.billionmail.com/",
-  "description": "BillionMail gives you open-source MailServer, NewsLetter,  Email Marketing \u2014 fully self-hosted, dev-friendly, and free from monthly fees. Join the discord: https://discord.gg/asfXzBUhZr",
+  "description": "BillionMail gives you open-source MailServer, NewsLetter, Email Marketing \u2014 fully self-hosted, dev-friendly, and free from monthly fees. Join the discord: https://discord.gg/asfXzBUhZr",
   "license": "AGPL-3.0",
-  "stars": 16482,
+  "stars": 16490,
   "lastPush": "2026-06-11T06:44:04Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/216815005?v=4",
@@ -2193,7 +2193,7 @@
   "category": "email-marketing",
   "replaces": "Mailchimp",
   "source": "https://api.github.com/repos/Billionmail/BillionMail",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "nhost--nhost",
@@ -2204,11 +2204,11 @@
   "description": "The Open Source Firebase Alternative with GraphQL.",
   "license": "MIT",
   "stars": 9402,
-  "lastPush": "2026-11-26T04:06:18Z",
+  "lastPush": "2026-11-28T05:31:42Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/48448799?v=4",
   "language": "Go",
-  "forks": 641,
+  "forks": 642,
   "openIssues": 194,
   "topics": [
    "authentication",
@@ -2223,7 +2223,7 @@
   "category": "backend",
   "replaces": "Firebase",
   "source": "https://api.github.com/repos/nhost/nhost",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "activepieces--activepieces",
@@ -2233,13 +2233,13 @@
   "homepage": "https://www.activepieces.com",
   "description": "AI Agents & MCPs & AI Workflow Automation \u2022 (~400 MCP servers for AI agents) \u2022 AI Automation / AI Agent with MCPs \u2022 AI Workflows & AI Agents \u2022 MCPs for AI Agents",
   "license": "NOASSERTION",
-  "stars": 25738,
-  "lastPush": "2026-11-25T22:47:13Z",
+  "stars": 25762,
+  "lastPush": "2026-11-28T01:04:38Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/99494700?v=4",
   "language": "TypeScript",
-  "forks": 4516,
-  "openIssues": 1022,
+  "forks": 4529,
+  "openIssues": 950,
   "topics": [
    "ai-agent",
    "ai-agent-tools",
@@ -2253,7 +2253,7 @@
   "category": "automation",
   "replaces": "Zapier",
   "source": "https://api.github.com/repos/activepieces/activepieces",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "huginn--huginn",
@@ -2261,15 +2261,15 @@
   "repo": "huginn/huginn",
   "repoUrl": "https://github.com/huginn/huginn",
   "homepage": null,
-  "description": "Create agents that monitor and act on your behalf.  Your agents are standing by!",
+  "description": "Create agents that monitor and act on your behalf. Your agents are standing by!",
   "license": "MIT",
-  "stars": 50645,
-  "lastPush": "2026-11-25T17:52:57Z",
+  "stars": 50657,
+  "lastPush": "2026-11-28T03:47:19Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/23225142?v=4",
   "language": "Ruby",
-  "forks": 4365,
-  "openIssues": 690,
+  "forks": 4366,
+  "openIssues": 698,
   "topics": [
    "agent",
    "automation",
@@ -2283,7 +2283,7 @@
   "category": "automation",
   "replaces": "Zapier",
   "source": "https://api.github.com/repos/huginn/huginn",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "node-red--node-red",
@@ -2293,13 +2293,13 @@
   "homepage": "http://nodered.org",
   "description": "Low-code programming for event-driven applications",
   "license": "Apache-2.0",
-  "stars": 23883,
+  "stars": 23894,
   "lastPush": "2026-11-24T17:20:02Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/5375661?v=4",
   "language": "JavaScript",
-  "forks": 3976,
-  "openIssues": 358,
+  "forks": 3974,
+  "openIssues": 360,
   "topics": [
    "flow-based-programming",
    "javascript",
@@ -2311,7 +2311,7 @@
   "category": "automation",
   "replaces": "Zapier",
   "source": "https://api.github.com/repos/node-red/node-red",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "bookstackapp--bookstack",
@@ -2321,12 +2321,12 @@
   "homepage": "https://codeberg.org/bookstack/bookstack",
   "description": "NOW MANAGED ON CODEBERG",
   "license": "MIT",
-  "stars": 19154,
-  "lastPush": "2026-11-26T04:31:37Z",
+  "stars": 19157,
+  "lastPush": "2026-11-28T04:31:10Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/20912696?v=4",
   "language": "PHP",
-  "forks": 2437,
+  "forks": 2433,
   "openIssues": 3,
   "topics": [
    "bookstack",
@@ -2339,7 +2339,7 @@
   "category": "knowledge-base",
   "replaces": "Confluence",
   "source": "https://api.github.com/repos/BookStackApp/BookStack",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "requarks--wiki",
@@ -2349,13 +2349,13 @@
   "homepage": "https://js.wiki",
   "description": "Wiki.js | Next Generation Open Source Wiki",
   "license": "AGPL-3.0",
-  "stars": 29394,
+  "stars": 29406,
   "lastPush": "2026-11-23T10:24:05Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/16729233?v=4",
   "language": "TypeScript",
-  "forks": 3377,
-  "openIssues": 8,
+  "forks": 3378,
+  "openIssues": 15,
   "topics": [
    "cross-platform",
    "documentation",
@@ -2368,7 +2368,7 @@
   "category": "knowledge-base",
   "replaces": "Confluence",
   "source": "https://api.github.com/repos/requarks/wiki",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "docmost--docmost",
@@ -2378,12 +2378,12 @@
   "homepage": "https://docmost.com",
   "description": "Docmost is an open-source collaborative wiki and documentation software. It is an open-source alternative to Confluence and Notion.",
   "license": "AGPL-3.0",
-  "stars": 22429,
-  "lastPush": "2026-11-25T21:32:29Z",
+  "stars": 22448,
+  "lastPush": "2026-11-28T02:49:13Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/150462874?v=4",
   "language": "TypeScript",
-  "forks": 1704,
+  "forks": 1707,
   "openIssues": 301,
   "topics": [
    "ai",
@@ -2398,7 +2398,7 @@
   "category": "knowledge-base",
   "replaces": "Confluence",
   "source": "https://api.github.com/repos/docmost/docmost",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
  },
  {
   "slug": "frappe--crm",
@@ -2408,13 +2408,13 @@
   "homepage": "https://frappe.io/crm",
   "description": "Fully featured, open source CRM",
   "license": "AGPL-3.0",
-  "stars": 4038,
-  "lastPush": "2026-11-26T04:53:38Z",
+  "stars": 4047,
+  "lastPush": "2026-11-27T09:58:01Z",
   "archived": false,
   "ownerAvatar": "https://avatars.githubusercontent.com/u/836974?v=4",
   "language": "Vue",
-  "forks": 1640,
-  "openIssues": 315,
+  "forks": 1645,
+  "openIssues": 332,
   "topics": [
    "crm",
    "crm-connections",
@@ -2428,6 +2428,85 @@
   "category": "crm",
   "replaces": "HubSpot",
   "source": "https://api.github.com/repos/frappe/crm",
-  "fetchedAt": "2026-11-26T07:03:06Z"
+  "fetchedAt": "2026-11-28T07:03:17Z"
+ },
+ {
+  "slug": "arp242--goatcounter",
+  "name": "GoatCounter",
+  "repo": "arp242/goatcounter",
+  "repoUrl": "https://github.com/arp242/goatcounter",
+  "homepage": "https://www.goatcounter.com",
+  "description": "Easy web analytics. No tracking of personal data.",
+  "license": "NOASSERTION",
+  "stars": 6195,
+  "lastPush": "2026-09-27T23:28:58Z",
+  "archived": false,
+  "ownerAvatar": "https://avatars.githubusercontent.com/u/1032692?v=4",
+  "language": "Go",
+  "forks": 286,
+  "openIssues": 63,
+  "topics": [
+   "analytics",
+   "go",
+   "golang"
+  ],
+  "category": "analytics",
+  "replaces": "Google Analytics",
+  "source": "https://api.github.com/repos/arp242/goatcounter",
+  "fetchedAt": "2026-11-28T07:03:17Z"
+ },
+ {
+  "slug": "rybbit-io--rybbit",
+  "name": "Rybbit",
+  "repo": "rybbit-io/rybbit",
+  "repoUrl": "https://github.com/rybbit-io/rybbit",
+  "homepage": "https://rybbit.com",
+  "description": "Rybbit - open-source and privacy-friendly alternative to Google Analytics that is 10x more intuitive.",
+  "license": "AGPL-3.0",
+  "stars": 13369,
+  "lastPush": "2026-11-28T06:49:45Z",
+  "archived": false,
+  "ownerAvatar": "https://avatars.githubusercontent.com/u/208537280?v=4",
+  "language": "TypeScript",
+  "forks": 793,
+  "openIssues": 215,
+  "topics": [
+   "analytics",
+   "google-analytics",
+   "product-analytics",
+   "web-analytics"
+  ],
+  "category": "analytics",
+  "replaces": "Google Analytics",
+  "source": "https://api.github.com/repos/rybbit-io/rybbit",
+  "fetchedAt": "2026-11-28T07:03:17Z"
+ },
+ {
+  "slug": "openpanel-dev--openpanel",
+  "name": "OpenPanel",
+  "repo": "Openpanel-dev/openpanel",
+  "repoUrl": "https://github.com/Openpanel-dev/openpanel",
+  "homepage": "https://openpanel.dev",
+  "description": "OpenPanel is an open-source web and product analytics platform, an open-source alternative to Mixpanel with optional self-hosting.",
+  "license": "AGPL-3.0",
+  "stars": 7335,
+  "lastPush": "2026-11-25T13:49:42Z",
+  "archived": false,
+  "ownerAvatar": "https://avatars.githubusercontent.com/u/161692650?v=4",
+  "language": "TypeScript",
+  "forks": 554,
+  "openIssues": 62,
+  "topics": [
+   "alternative",
+   "analytics",
+   "open-source",
+   "privacy",
+   "productanalytics",
+   "webanalytics"
+  ],
+  "category": "analytics",
+  "replaces": "Mixpanel",
+  "source": "https://api.github.com/repos/Openpanel-dev/openpanel",
+  "fetchedAt": "2026-11-28T07:03:17Z"
  }
 ]

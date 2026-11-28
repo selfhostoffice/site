@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro'; import Directory from '../../components/Directory.astro'; import Icon from '../../components/Icon.astro'; import FeaturedSlot from '../../components/FeaturedSlot.astro'; import InventoryGuide from '../../components/cat/InventoryGuide.astro'; import EmailMarketingGuide from '../../components/cat/EmailMarketingGuide.astro'; import AutomationGuide from '../../components/cat/AutomationGuide.astro';
+import Base from '../../layouts/Base.astro'; import Directory from '../../components/Directory.astro'; import Icon from '../../components/Icon.astro'; import FeaturedSlot from '../../components/FeaturedSlot.astro'; import InventoryGuide from '../../components/cat/InventoryGuide.astro'; import EmailMarketingGuide from '../../components/cat/EmailMarketingGuide.astro'; import AutomationGuide from '../../components/cat/AutomationGuide.astro'; import AnalyticsGuide from '../../components/cat/AnalyticsGuide.astro';
 import { listings, cats, CATS, slugify } from '../../lib/data';
 export function getStaticPaths() { return cats.map(cat => ({ params: { cat } })); }
 const { cat } = Astro.params; const items = listings.filter(l => l.category === cat); const C = CATS[cat!];
@@ -23,6 +23,12 @@ const OVR: Record<string, { title: string; description: string; h1: string; intr
     description: 'Self-hosted Zapier alternatives compared on license, activity, hosted price and cost at 5,000 runs a month, with server memory from my own test installs. Prices read Nov 20, 2026.',
     h1: 'Open-source workflow automation software',
     intro: 'Self-hosted tools that do what Zapier does: connect your apps and run workflows on a trigger, on your own server. I priced each one at 5,000 runs a month and measured how much server three of them need',
+  },
+  analytics: {
+    title: 'Open-source web analytics: 7 self-hosted tools compared (2026)',
+    description: 'Umami, Plausible, GoatCounter, Rybbit, OpenPanel, Matomo and PostHog compared on server size, hosted price, license and tracking-script weight measured Nov 28, 2026.',
+    h1: 'Open-source web analytics software',
+    intro: 'Self-hosted analytics you can run instead of Google Analytics, from a single-binary counter to full product analytics. I priced each one hosted and on your own server, and measured how much script every visitor downloads',
   },
   notes: {
     title: 'Open-source notes apps you can self-host',
@@ -48,4 +54,5 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: `O
 {cat === 'inventory' && <InventoryGuide/>}
 {cat === 'email-marketing' && <EmailMarketingGuide/>}
 {cat === 'automation' && <AutomationGuide/>}
+{cat === 'analytics' && <AnalyticsGuide/>}
 </Base>

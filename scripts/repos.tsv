@@ -82,3 +82,6 @@ BookStackApp/BookStack	knowledge-base	Confluence	BookStack
 requarks/wiki	knowledge-base	Confluence	Wiki.js
 docmost/docmost	knowledge-base	Confluence	Docmost
 frappe/crm	crm	HubSpot	Frappe CRM
+arp242/goatcounter	analytics	Google Analytics	GoatCounter
+rybbit-io/rybbit	analytics	Google Analytics	Rybbit
+Openpanel-dev/openpanel	analytics	Mixpanel	OpenPanel

@@ -1,0 +1,131 @@
+---
+import { listings, fmtDate, licLabel } from '../../lib/data';
+const CHECKED = 'Nov 28, 2026';
+const ECB = 1.0957; // ECB eurofxref USD per EUR, 2026-11-27
+const get = (slug: string) => listings.find(l => l.slug === slug);
+const S = {
+  pl: 'https://plausible.io/#pricing',
+  plCe: 'https://github.com/plausible/community-edition',
+  um: 'https://umami.is/pricing',
+  mt: 'https://matomo.org/pricing/',
+  ph: 'https://posthog.com/pricing',
+  phSelf: 'https://posthog.com/docs/self-host',
+  gc: 'https://www.goatcounter.com/',
+  gcReadme: 'https://github.com/arp242/goatcounter#readme',
+  gcLicense: 'https://github.com/arp242/goatcounter/blob/master/LICENSE',
+  ry: 'https://rybbit.com/pricing',
+  rySelf: 'https://rybbit.com/docs/self-hosting',
+  ryCompose: 'https://github.com/rybbit-io/rybbit/blob/master/docker-compose.yml',
+  op: 'https://openpanel.dev/pricing',
+  opSelf: 'https://openpanel.dev/docs/self-hosting/self-hosting',
+  do: 'https://www.digitalocean.com/pricing/droplets',
+  ecb: 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml',
+  hubGc: 'https://hub.docker.com/r/arp242/goatcounter/tags',
+  hubOp: 'https://hub.docker.com/r/lindesvard/openpanel-api/tags',
+};
+// Tracking scripts, downloaded tonight with Accept-Encoding: gzip, bytes over the wire (raw in brackets):
+// gc.zgo.at/count.js 3,385 (9,213); plausible.io/js/script.js 1,283 (2,841); cloud.umami.is/script.js 4,226 (9,490);
+// openpanel.dev/op1.js 3,399 (9,604); app.rybbit.io/api/script.js 12,118 (37,351); PostHog array.js 128,420 (395,540);
+// gtag.js 158,258 (446,965). Matomo: matomo.js gzipped by me on Nov 19, 22,137 B.
+const rows = [
+  { slug: 'arp242--goatcounter', name: 'GoatCounter', kind: 'Page stats', stack: 'One Go binary + SQLite (or PostgreSQL)', srv: '$7.20 (1 GiB, my estimate)', hosted: 'Free for “reasonable public usage”, donation-funded', script: 3.4 },
+  { slug: 'plausible--analytics', name: 'Plausible', kind: 'Page stats + goals', stack: 'App + PostgreSQL + ClickHouse', srv: '$14.40 (2 GiB)', hosted: '$19/mo (Starter)', script: 1.3 },
+  { slug: 'umami-software--umami', name: 'Umami', kind: 'Page stats + events, funnels', stack: 'Node app + PostgreSQL', srv: '$14.40 (2 GiB)', hosted: '$0 (Hobby, 1 site) or $20 (Pro)*', script: 4.2 },
+  { slug: 'rybbit-io--rybbit', name: 'Rybbit', kind: 'Page stats + funnels, replays', stack: '6 containers: backend, client, ClickHouse, PostgreSQL, Redis, Caddy', srv: '$14.40 (2 GiB minimum)', hosted: '$13/mo billed yearly (Standard)', script: 12.1 },
+  { slug: 'openpanel-dev--openpanel', name: 'OpenPanel', kind: 'Web + product analytics', stack: 'App + PostgreSQL + ClickHouse + Redis + Redpanda', srv: '$28.80 (4 GiB)', hosted: '$20/mo for 100K events', script: 3.4 },
+  { slug: 'matomo-org--matomo', name: 'Matomo', kind: 'Full GA-style suite', stack: 'PHP + MySQL/MariaDB', srv: '$14.40 (2 GiB, my guess)', hosted: `€38 ≈ $${(38 * ECB).toFixed(2)}*`, script: 22.1 },
+  { slug: 'posthog--posthog', name: 'PostHog', kind: 'Product analytics suite', stack: 'Many services; vendor says 4 vCPU, 16 GB RAM', srv: '$115.20 (16 GiB)', hosted: '$0 inside 1M free events*', script: 128.4 },
+].map(r => ({ ...r, l: get(r.slug) }));
+const fetched = rows.find(r => r.l)?.l?.fetchedAt;
+const maxS = 160;
+const scripts = [...rows.map(r => ({ label: r.name, v: r.script })), { label: 'Google Analytics 4 (gtag.js)', v: 158.3 }].sort((a, b) => a.v - b.v);
+const faq = [
+  { q: 'What is the best open-source web analytics software?', a: 'For a normal business website, Plausible or Umami. Both give you visitors, sources, pages and goals on one screen. Umami is MIT licensed and the easier one to run yourself; Plausible has the smaller script and the more polished hosted service. If you need what Google Analytics does in depth (ecommerce, segments, custom dimensions), Matomo.' },
+  { q: 'What is the lightest analytics I can self-host?', a: 'GoatCounter. It is one Go program that stores data in an SQLite file, and its Docker image is 17.9 MB compressed, against hundreds of MB for the others. Its README says SQLite works well for most smaller sites. I put it on a 1 GiB server in my estimate; the project doesn’t publish a memory figure.' },
+  { q: 'Which of these is free?', a: 'All seven can be self-hosted without a license fee; you pay for the server. Hosted for free: GoatCounter.com (donation-funded, for reasonable use), Umami Cloud Hobby (1 site, 100K events a month) and PostHog’s free tier (1M analytics events a month). OpenPanel hosts open-source projects free up to 2.5M events.' },
+  { q: 'Do I need ClickHouse?', a: 'Not for a small site. Plausible, Rybbit, OpenPanel and PostHog store events in ClickHouse, which is why their minimum servers are bigger. Umami (PostgreSQL), Matomo (MySQL) and GoatCounter (SQLite or PostgreSQL) don’t use it.' },
+  { q: 'Do these need a cookie banner?', a: 'GoatCounter says it doesn’t track users with unique identifiers, Rybbit and Umami list “no cookies” on their pricing pages, and Plausible calls itself cookie-free. That removes the usual reason for a banner, but whether you need one depends on your visitors’ countries and what else your site loads. I’m not a lawyer.' },
+  { q: 'What is the difference between web analytics and product analytics?', a: 'Web analytics answers “who visited which pages and where did they come from”. Product analytics follows signed-in users through an app: funnels, retention, cohorts, feature usage. GoatCounter, Plausible and Umami are web analytics; PostHog and OpenPanel are built for products; Rybbit and Matomo sit in between.' },
+];
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<div class="wrap prose" style="padding-top:28px">
+<p class="note"><b>Checked on {CHECKED}.</b> GitHub numbers refresh nightly{fetched && <> (last fetch {fmtDate(fetched)})</>}. Prices before tax. Rows marked * were not readable on the vendor page tonight, so they are from my Nov 19 read; everything else was read tonight. Matomo’s euro price is converted at the ECB rate of {ECB} USD per EUR (<a href={S.ecb} rel="nofollow">ECB reference rate</a>, Nov 27, 2026). <b>Disclosure:</b> no affiliate links on this page, and none of these projects pay us. <a href="/disclosure/">How this site makes money</a>.</p>
+
+<h2>The short version</h2>
+<ul>
+  <li><b>A business website that just needs traffic numbers:</b> <a href="/tool/umami-software--umami/">Umami</a> if you’ll host it yourself, <a href="/tool/plausible--analytics/">Plausible</a> if you’d rather pay someone.</li>
+  <li><b>A personal site or a tiny server:</b> <a href="/tool/arp242--goatcounter/">GoatCounter</a>. One binary, one SQLite file, and the hosted version is free.</li>
+  <li><b>You want funnels and session replay without PostHog’s weight:</b> <a href="/tool/rybbit-io--rybbit/">Rybbit</a>, the youngest project here and already past 13,000 GitHub stars.</li>
+  <li><b>An app with signed-in users:</b> <a href="/tool/openpanel-dev--openpanel/">OpenPanel</a> on a 4 GiB server, or <a href="/tool/posthog--posthog/">PostHog</a> on its free cloud tier.</li>
+  <li><b>You rely on GA’s ecommerce reports and segments:</b> <a href="/tool/matomo-org--matomo/">Matomo</a>.</li>
+</ul>
+
+<h2>All seven, compared</h2>
+</div>
+<div class="wrap"><div class="compare-wrap"><table class="compare">
+<thead><tr><th scope="col">Tool</th><th scope="col">What it is</th><th scope="col">What runs on your server</th><th scope="col">Self-hosted server/mo</th><th scope="col">Hosted, ~100K pageviews/mo</th><th scope="col">Script (KB, compressed)</th><th scope="col">License</th><th scope="col">GitHub stars</th><th scope="col">Last push</th></tr></thead>
+<tbody>
+{rows.map(r => <tr>
+  <th scope="row">{r.l ? <a href={'/tool/' + r.slug + '/'}>{r.name}</a> : r.name}</th>
+  <td>{r.kind}</td>
+  <td>{r.stack}</td>
+  <td><span class="usd">{r.srv}</span></td>
+  <td><span class="usd">{r.hosted}</span></td>
+  <td>{r.script.toFixed(1)}</td>
+  <td>{r.slug === 'arp242--goatcounter' ? 'EUPL-1.2 (lightly modified)' : r.l ? licLabel(r.l.license) : '?'}</td>
+  <td>{r.l ? r.l.stars.toLocaleString('en-US') : '?'}</td>
+  <td>{r.l ? fmtDate(r.l.lastPush) : '?'}</td>
+</tr>)}
+</tbody></table></div>
+<p class="note">Server column: DigitalOcean Basic Droplet plus 20% for weekly backups (<a href={S.do} rel="nofollow">prices</a>: 1 GiB $6, 2 GiB $12, 4 GiB $24, 16 GiB $96). Sizes come from the vendors where they publish one (<a href={S.rySelf} rel="nofollow">Rybbit</a> “at least 2GB”, <a href={S.opSelf} rel="nofollow">OpenPanel</a> “at least 4GB”, <a href={S.phSelf} rel="nofollow">PostHog</a> 16 GB), from my own Umami test, or from my estimate where marked. Stacks are from each project’s compose file or docs (<a href={S.plCe} rel="nofollow">Plausible CE</a>, <a href={S.ryCompose} rel="nofollow">Rybbit</a>, <a href={S.gcReadme} rel="nofollow">GoatCounter</a>). Hosted prices: <a href={S.pl} rel="nofollow">Plausible</a> monthly billing; <a href={S.um} rel="nofollow">Umami</a> Hobby is 100K events on 1 site; <a href={S.ry} rel="nofollow">Rybbit</a> showed only yearly-billed prices ($26 for Pro); <a href={S.op} rel="nofollow">OpenPanel</a> $200 a year at the same tier; <a href={S.mt} rel="nofollow">Matomo Cloud Business</a> counts hits, which include events; <a href={S.ph} rel="nofollow">PostHog</a> counts every pageview and autocaptured click as an event. “Pageviews” and “events” aren’t the same unit everywhere, so read that column as a guide.</p>
+</div>
+
+<div class="wrap prose">
+<h2>What I measured</h2>
+<p>Tonight I downloaded every tracking script the way a browser does (gzip) and counted the bytes. Your visitors download this on every page load, so it matters more than it looks:</p>
+</div>
+<div class="wrap"><div class="compare-wrap"><table class="compare">
+<thead><tr><th scope="col">Script</th><th scope="col">KB over the wire</th><th scope="col"><span class="muted small">Relative size</span></th></tr></thead>
+<tbody>
+{scripts.map(s => <tr><th scope="row">{s.label}</th><td>{s.v.toFixed(1)}</td><td><span style={'display:inline-block;height:10px;background:currentColor;opacity:.5;width:' + Math.max(2, Math.round(s.v / maxS * 220)) + 'px'}></span></td></tr>)}
+</tbody></table></div></div>
+<div class="wrap prose">
+<p class="note">Each script came from the vendor’s own hosted endpoint (GoatCounter gc.zgo.at, Rybbit app.rybbit.io, OpenPanel openpanel.dev/op1.js, Plausible, Umami Cloud, PostHog us-assets, gtag.js from googletagmanager.com). Self-hosted, the file comes from your server and may be compressed a bit differently. Matomo’s is my own gzip of <code>matomo.js</code> from its repo, measured Nov 19.</p>
+<ul>
+  <li><b>Docker images</b> (Docker Hub, amd64, compressed, read tonight): GoatCounter 2.7.0 is <b>17.9 MB</b> (<a href={S.hubGc} rel="nofollow">tags</a>). OpenPanel’s public 2.3.0 images are 476.4 MB (API) and 524.3 MB (dashboard) (<a href={S.hubOp} rel="nofollow">tags</a>). Umami’s newest image is 323.5 MB. From Nov 19: Matomo 5.14.3 Apache 205.2 MB, PostHog web 2,376.6 MB. Plausible and Rybbit publish on GitHub’s registry, which I didn’t read.</li>
+  <li><b>Umami memory</b>, from my install on Nov 1 (Umami 3.4.1, PostgreSQL 18.6): 223 MB idle, 406 MB peak at 5 pageviews a second. Details in <a href="/compare/plausible-vs-umami-vs-google-analytics/">Plausible vs Umami vs Google Analytics</a>.</li>
+</ul>
+
+<h2>My picks, and why</h2>
+<ul>
+  <li><b>Best for most business sites: Umami.</b> MIT license, only Node and PostgreSQL to run, under 1 GB in my test, and a free hosted plan if you have one site. Its feature list has grown past page stats: goals, funnels and retention are all on its pricing page.</li>
+  <li><b>Best hosted: Plausible.</b> The smallest script I measured (1.3 KB), a dashboard anyone can read, $19 a month at 100K pageviews. Self-hosting it means running ClickHouse, which is more than Umami asks.</li>
+  <li><b>Best tiny setup: GoatCounter.</b> Nothing else here comes close on footprint. It’s maintained by one person; the last code push was {rows[0].l ? fmtDate(rows[0].l.lastPush) : 'Sep 27, 2026'} and the last release 2.7.0 (Dec 15, 2025), so expect a slower pace than the venture-backed projects.</li>
+  <li><b>Most features for the money: Rybbit.</b> Funnels, goals, journeys and web vitals on its $13 Standard plan (yearly billing). It is the newest, and its self-hosted stack is six containers with ClickHouse, so it’s not the one for a $6 server. Its script is also about 3 to 9 times the size of the simple tools’.</li>
+  <li><b>Best for apps: OpenPanel or PostHog.</b> OpenPanel charges only for events (every feature on every plan) and self-hosts on 4 GiB. PostHog does far more and its free cloud tier is generous, but self-hosting it is a 16 GB job.</li>
+  <li><b>Best GA replacement for heavy users: Matomo.</b> On self-hosted Matomo, heatmaps, funnels and custom reports are paid plugins; its pricing page now sells them in bundles from €230 a month (Team), and A/B testing only in the Enterprise bundle.</li>
+</ul>
+
+<h2>Honest limits</h2>
+<ul>
+  <li>Tonight I didn’t install anything. Script and image sizes are measured; server sizes are the vendors’ numbers, my Nov 1 Umami test, or my estimate where the table says so.</li>
+  <li>I haven’t used Rybbit or OpenPanel on a real site, so the picks for them rest on their docs and pricing pages.</li>
+  <li>OpenPanel’s docs now describe version 3, which is out to supporters first; the public Docker images are still 2.3.0 from August.</li>
+  <li>GoatCounter’s license is the EUPL 1.2 with a trimmed list of compatible licenses (<a href={S.gcLicense} rel="nofollow">license file</a>); GitHub can’t classify it, so other pages here show it as “Custom / see repo”.</li>
+  <li>Server costs leave out a domain and your time on updates and backups.</li>
+  <li>Prices change. The date at the top is when I read them.</li>
+</ul>
+
+<h2>FAQ</h2>
+{faq.map(x => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+
+<h2>Related</h2>
+<ul>
+  <li><a href="/alternatives/google-analytics/">Open-source Google Analytics alternatives</a>: hosted cost at 100K and 1M pageviews</li>
+  <li><a href="/compare/plausible-vs-umami-vs-google-analytics/">Plausible vs Umami vs Google Analytics</a>, with my Umami memory test</li>
+  <li><a href="/alternatives/mixpanel/">Open-source Mixpanel alternatives</a> (PostHog, OpenPanel)</li>
+  <li>Picking a server: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a></li>
+</ul>
+</div>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
