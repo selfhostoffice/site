@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro'; import Directory from '../../components/Directory.astro'; import Icon from '../../components/Icon.astro'; import FeaturedSlot from '../../components/FeaturedSlot.astro'; import InventoryGuide from '../../components/cat/InventoryGuide.astro'; import EmailMarketingGuide from '../../components/cat/EmailMarketingGuide.astro'; import AutomationGuide from '../../components/cat/AutomationGuide.astro'; import AnalyticsGuide from '../../components/cat/AnalyticsGuide.astro';
+import Base from '../../layouts/Base.astro'; import Directory from '../../components/Directory.astro'; import Icon from '../../components/Icon.astro'; import FeaturedSlot from '../../components/FeaturedSlot.astro'; import InventoryGuide from '../../components/cat/InventoryGuide.astro'; import EmailMarketingGuide from '../../components/cat/EmailMarketingGuide.astro'; import AutomationGuide from '../../components/cat/AutomationGuide.astro'; import AnalyticsGuide from '../../components/cat/AnalyticsGuide.astro'; import HelpdeskGuide from '../../components/cat/HelpdeskGuide.astro';
 import { listings, cats, CATS, slugify } from '../../lib/data';
 export function getStaticPaths() { return cats.map(cat => ({ params: { cat } })); }
 const { cat } = Astro.params; const items = listings.filter(l => l.category === cat); const C = CATS[cat!];
@@ -30,6 +30,12 @@ const OVR: Record<string, { title: string; description: string; h1: string; intr
     h1: 'Open-source web analytics software',
     intro: 'Self-hosted analytics you can run instead of Google Analytics, from a single-binary counter to full product analytics. I priced each one hosted and on your own server, and measured how much script every visitor downloads',
   },
+  helpdesk: {
+    title: 'Open-source helpdesk software: 7 self-hosted tools compared (2026)',
+    description: 'Zammad, Chatwoot, FreeScout, Frappe Helpdesk, osTicket, Znuny and UVdesk compared on hosted price for 5 agents, server size, license and measured download size, read Dec 2, 2026.',
+    h1: 'Open-source helpdesk software',
+    intro: 'Support inboxes and ticketing you can run on your own server instead of paying per agent. Some are a shared email inbox, some are full ticketing, one is built around live chat. I priced each one hosted and self-hosted, and measured what you download',
+  },
   notes: {
     title: 'Open-source notes apps you can self-host',
     description: 'Self-hosted note-taking tools compared by license, GitHub stars and recent activity. Facts from GitHub, checked against each project’s own site.',
@@ -55,4 +61,5 @@ const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: `O
 {cat === 'email-marketing' && <EmailMarketingGuide/>}
 {cat === 'automation' && <AutomationGuide/>}
 {cat === 'analytics' && <AnalyticsGuide/>}
+{cat === 'helpdesk' && <HelpdeskGuide/>}
 </Base>

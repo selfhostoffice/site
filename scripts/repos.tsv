@@ -85,3 +85,6 @@ frappe/crm	crm	HubSpot	Frappe CRM
 arp242/goatcounter	analytics	Google Analytics	GoatCounter
 rybbit-io/rybbit	analytics	Google Analytics	Rybbit
 Openpanel-dev/openpanel	analytics	Mixpanel	OpenPanel
+osTicket/osTicket	helpdesk	Zendesk	osTicket
+znuny/Znuny	helpdesk	Zendesk	Znuny
+uvdesk/community-skeleton	helpdesk	Zendesk	UVdesk
