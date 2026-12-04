@@ -1,0 +1,191 @@
+---
+import Base from '../../layouts/Base.astro';
+import OnSelfHost from '../../components/OnSelfHost.astro';
+import { listings } from '../../lib/data';
+const hf = listings.find(l => l.slug === 'heyform--heyform');
+const fb = listings.find(l => l.slug === 'formbricks--formbricks');
+const tb = listings.find(l => l.slug === 'baptistearno--typebot.io');
+const CHECKED = 'Dec 4, 2026';
+const S = {
+  typeform: 'https://www.typeform.com/pricing/',
+  heyform: 'https://heyform.net/pricing',
+  heyformSelf: 'https://docs.heyform.net/open-source/self-hosting',
+  formbricks: 'https://formbricks.com/pricing',
+  fbLicense: 'https://formbricks.com/docs/self-hosting/advanced/license',
+  fbComponents: 'https://formbricks.com/docs/self-hosting/deployment-components',
+  typebot: 'https://typebot.io/pricing',
+  tbDocker: 'https://docs.typebot.io/self-hosting/deploy/docker',
+  tbLicense: 'https://github.com/baptisteArno/typebot.io/blob/main/LICENSE',
+  hubHf: 'https://hub.docker.com/r/heyform/community-edition/tags',
+  hubTb: 'https://hub.docker.com/r/baptistearno/typebot-builder/tags',
+  hubFb: 'https://hub.docker.com/r/formbricks/formbricks/tags',
+  do: 'https://www.digitalocean.com/pricing/droplets',
+};
+// Read Dec 4, 2026, ~1 AM CT, US$ per month.
+// Typeform (yearly / monthly billing): Free 10 responses/mo, 1 user; Basic $28/$39, 100 responses, 1 user; Plus $56/$79, 1,000, 3 users;
+//   Business $91/$129, 10,000, 5 users; Growth Flow $266/$379; Talent $119/$169 (3,000, 3 users). Enterprise: quote.
+// HeyForm Cloud (billed yearly, monthly-billing prices not in the page HTML): Basic $15 (5k responses, no team), Premium $24 (20k, up to 3),
+//   Business $40 (150k, up to 10). Payment commission 3% / 1% / 0. Self-hosted free (AGPL-3.0).
+// Formbricks: no public price list; Community Edition free (AGPLv3 core, 1 workspace, unlimited responses and users); Experience Suite quoted;
+//   "Managed by Formbricks" listed as coming.
+// Typebot Cloud (monthly): Free 200 chats, just you; Starter $39, 2,000 chats, 2 seats, extra $10 per 500; Pro $89, 10,000 chats, 5 seats.
+// DigitalOcean Basic Droplets (read Dec 2): 2 GiB $12, 4 GiB $24; weekly backups +20%.
+// Measured Dec 4 on my box: embed scripts (bytes raw / gzip -9): HeyForm @heyform-inc/embed 0.0.8 21,987/7,067; Typeform embed.typeform.com/next/embed.js
+//   63,451/14,237; Formbricks app.formbricks.com/js/formbricks.umd.cjs 59,642/20,769; Typebot @typebot.io/js 0.10.11 web.js 688,298/195,889.
+// Docker Hub amd64 compressed: heyform/community-edition v3.0.8 268.8 MB; typebot-builder 3.19.1 310.1 + typebot-viewer 3.19.1 114.8
+//   (3.19.0: 1,348.1 + 1,275.9); formbricks/formbricks on Docker Hub stops at 3.6.0 (Mar 22, 2025, 297.6 MB), current images are on ghcr.io (not measured).
+// GitHub releases, Dec 4, 2025 to Dec 4, 2026: Formbricks 85 stable + 86 pre-releases (latest 6.1.9, Dec 1); HeyForm 18 (v3.0.8, Nov 23); Typebot 13 (v3.19.1, Oct 20).
+const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const own2 = 12 * 1.2, own4 = 24 * 1.2;
+const rows = [
+  { who: 'Typeform', how: 'Per plan, by responses a month; Plus includes 3 users', c: ['$28 (Basic)', '$56 (Plus)', '$91 (Business)'], m: ['$39', '$79', '$129'] },
+  { who: 'HeyForm Cloud', how: 'Per plan, by responses, billed yearly (monthly price not shown); Basic is solo, Premium ($24) adds up to 3 members', c: ['$15 (Basic)', '$15 (Basic)', '$15 (Basic, 5,000 cap)'], m: ['same', 'same', 'same'] },
+  { who: 'Typebot Cloud', how: 'Per plan, by chats (one started conversation); Starter has 2 seats', c: ['$0 (Free, 200 chats)', '$39 (Starter)', '$89 (Pro, 10,000)'], m: ['same', 'same', 'same'] },
+  { who: 'Formbricks', how: 'No public price list; paid licenses are quoted per response volume and workspace', c: ['quote', 'quote', 'quote'], m: ['same', 'same', 'same'] },
+  { who: 'HeyForm, self-hosted', how: 'AGPL-3.0, no license fee; 2 GiB server + backups (my estimate)', c: [money(own2), money(own2), money(own2)], m: ['same', 'same', 'same'] },
+  { who: 'Typebot, self-hosted', how: 'FSL license, no fee for your own use; 2 GiB server + backups (my estimate)', c: [money(own2), money(own2), money(own2)], m: ['same', 'same', 'same'] },
+  { who: 'Formbricks Community, self-hosted', how: 'AGPLv3, no fee, 1 workspace; 4 GiB server + backups (my estimate)', c: [money(own4), money(own4), money(own4)], m: ['same', 'same', 'same'] },
+];
+const chart = [
+  { label: 'Typeform Plus', v: 56, t: '$56/mo ($79 monthly)', own: false },
+  { label: 'Typebot Starter', v: 39, t: '$39/mo', own: false },
+  { label: 'Formbricks own server', v: own4, t: money(own4) + '/mo + your time', own: true },
+  { label: 'HeyForm Cloud Basic', v: 15, t: '$15/mo (billed yearly)', own: false },
+  { label: 'HeyForm own server', v: own2, t: money(own2) + '/mo + your time', own: true },
+];
+const maxC = 60;
+const scripts = [
+  { label: 'HeyForm embed 0.0.8', raw: 21987, gz: 7067 },
+  { label: 'Typeform embed (next)', raw: 63451, gz: 14237 },
+  { label: 'Formbricks JS loader', raw: 59642, gz: 20769 },
+  { label: 'Typebot JS 0.10.11', raw: 688298, gz: 195889 },
+];
+const maxS = 200000;
+const images = [
+  { label: 'HeyForm v3.0.8 (one image)', v: 268.8 },
+  { label: 'Typebot 3.19.1 (builder + viewer)', v: 424.9 },
+  { label: 'Typebot 3.19.0 (builder + viewer)', v: 2624.0 },
+];
+const maxI = 2700;
+const faq = [
+  { q: 'Is there a free open-source alternative to Typeform?', a: 'Yes. HeyForm is the closest match: a form builder under AGPL-3.0 that you can self-host for free, with a hosted plan from $15 a month billed yearly if you don’t want a server. Formbricks is free to self-host too, but it’s built for surveys on websites and inside apps more than for standalone forms. Typebot is free to self-host for your own use, but its license is the Functional Source License, which is “fair source”, not an OSI open-source license.' },
+  { q: 'How much does Typeform cost?', a: `Read on ${CHECKED}, billed yearly: Basic $28 a month (100 responses, 1 user), Plus $56 (1,000 responses, 3 users), Business $91 (10,000 responses, 5 users). Monthly billing is $39, $79 and $129. Enterprise is a quote.` },
+  { q: 'Does Typeform have a free plan?', a: 'Yes, but it allows 10 responses a month across all your forms, and forms that use paid features can’t be published. It’s enough to try the builder, not to run a real form.' },
+  { q: 'Is Formbricks free?', a: 'The Community Edition is: AGPLv3, unlimited responses, surveys and users, one workspace, run on your own server. Formbricks no longer publishes cloud prices. Its pricing page lists quoted annual licenses and says a managed service is coming.' },
+  { q: 'Is Typebot open source?', a: 'Not by the OSI definition. The repository is under FSL-1.1-Apache-2.0: you can self-host it and change it, but not offer it as a competing commercial product, and each release converts to Apache 2.0 two years later. For a business running its own forms and chatbots that restriction rarely matters.' },
+  { q: 'What server do I need to self-host HeyForm?', a: 'HeyForm’s docs give a Docker Compose file with three services: the HeyForm app, MongoDB (Percona Server) and KeyDB. They don’t state a RAM figure. I’d start on a 2 GiB server, $12 a month at DigitalOcean or $14.40 with backups, and put a reverse proxy in front for HTTPS, since HeyForm only serves plain HTTP.' },
+];
+const schema = [
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Typeform vs HeyForm vs Formbricks vs Typebot: what forms cost at 100, 1,000 and 5,000 responses a month', datePublished: '2026-12-04', dateModified: '2026-12-04', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/typeform-vs-heyform-vs-formbricks-vs-typebot/', Astro.site).toString() },
+  { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
+];
+---
+<Base title="Typeform vs HeyForm vs Formbricks vs Typebot (Dec 2026): cost at 100 to 5,000 responses" description="Prices read Dec 4, 2026: at 1,000 responses a month Typeform Plus is $56, Typebot Starter $39, HeyForm Cloud $15. HeyForm and Typebot self-host on a small server; Formbricks v6 needs a bigger stack. Embed script sizes measured." schema={schema} crumbs={[['Home', '/'], ['Typeform vs HeyForm vs Formbricks vs Typebot', '/compare/typeform-vs-heyform-vs-formbricks-vs-typebot/']]}>
+<div class="wrap page-head prose">
+  <span class="eyebrow">Comparison · Prices read on {CHECKED}</span>
+  <h1>Typeform vs HeyForm vs Formbricks vs Typebot: what forms cost at 100, 1,000 and 5,000 responses a month</h1>
+  <p class="muted">These are the three open-source (or close to it) Typeform alternatives on this site, and they aren’t the same kind of tool. HeyForm is a form builder, Formbricks is a survey platform, and Typebot builds chat-style forms and bots. I read all four pricing pages on {CHECKED}, priced one person collecting 100, 1,000 and 5,000 responses a month, and measured the embed script each one puts on your page. All prices are in US dollars, per month, billed yearly unless I say otherwise.</p>
+  <p class="note"><b>Disclosure:</b> no affiliate or referral links on this page. Typeform, HeyForm, Formbricks, Typebot and DigitalOcean don’t pay us. <a href="/disclosure/">How we make money</a>.</p>
+
+  <h2>The short version</h2>
+  <ul>
+    <li><b>Closest Typeform replacement:</b> <a href="/tool/heyform--heyform/">HeyForm</a>. Its hosted Basic plan is $15 a month for up to 5,000 responses, against $56 for Typeform Plus at 1,000. Or self-host it free under AGPL-3.0.</li>
+    <li><b>Surveys on your website or inside your app:</b> <a href="/tool/formbricks--formbricks/">Formbricks</a>. Free to self-host with unlimited responses, but version 6 runs about seven services, and there’s no self-serve cloud price anymore.</li>
+    <li><b>Chat-style lead capture, or WhatsApp:</b> <a href="/tool/baptistearno--typebot.io/">Typebot</a>. Free for 200 chats a month, $39 for 2,000. WhatsApp is on the $89 Pro plan.</li>
+    <li><b>Typeform still earns its price</b> if you lean on its integrations, video questions or HIPAA (Enterprise only). Its free plan is 10 responses a month, so it’s a trial, not a plan.</li>
+  </ul>
+</div>
+
+<section style="padding-top:6px"><div class="wrap">
+<h2>Monthly cost at 1,000 responses</h2>
+<figure class="chart" style="margin:0">
+<svg viewBox="0 0 640 172" width="100%" role="img" aria-labelledby="c-t">
+  <title id="c-t">Monthly cost for one person collecting 1,000 responses a month, prices read {CHECKED}: Typeform Plus $56, Typebot Starter $39, Formbricks on your own server {money(own4)}, HeyForm Cloud Basic $15, HeyForm on your own server {money(own2)}</title>
+  {chart.map((b, i) => {
+    const y = 8 + i * 32; const w = Math.max(3, (b.v / maxC) * 270);
+    return <g>
+      <text x="0" y={y + 14} font-size="12" fill="currentColor">{b.label}</text>
+      <rect x="170" y={y + 2} width={w} height="16" fill={b.own ? '#c2410c' : '#2f3a4a'} />
+      <text x={176 + w} y={y + 15} font-size="12" fill="currentColor">{b.t}</text>
+    </g>;
+  })}
+</svg>
+<figcaption class="note">US$ per month, list prices read {CHECKED}. Typeform and HeyForm billed yearly; Typebot shows monthly prices. “Own server” is a DigitalOcean Droplet plus 20% for weekly backups (Droplet prices read Dec 2): 4 GiB for Formbricks, 2 GiB for HeyForm. Server sizes are my estimates; none of the three projects publishes a RAM figure in the docs I read.</figcaption>
+</figure>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<h2>By volume, one person</h2>
+<p class="muted">One account, one person building forms. If two or three people need to log in, the team line under the table changes the answer.</p>
+<div class="compare-wrap"><table class="compare">
+<thead><tr><th scope="col">Option</th><th scope="col">How it’s billed</th><th scope="col">100 responses</th><th scope="col">1,000 responses</th><th scope="col">5,000 responses</th></tr></thead>
+<tbody>{rows.map(r => <tr><th scope="row">{r.who}</th><td>{r.how}</td>{r.c.map((x, i) => <td><b class="usd">{x}</b>{r.m[i] !== 'same' && <><br/><small>{r.m[i]} monthly</small></>}</td>)}</tr>)}</tbody>
+</table></div>
+<p class="note">Sources, read {CHECKED}: <a href={S.typeform} rel="nofollow">Typeform pricing</a>, <a href={S.heyform} rel="nofollow">HeyForm pricing</a>, <a href={S.typebot} rel="nofollow">Typebot pricing</a>, <a href={S.formbricks} rel="nofollow">Formbricks pricing</a>, <a href={S.do} rel="nofollow">DigitalOcean Droplets</a>. Typeform at 5,000 responses needs Business, because Plus stops at 1,000. Typebot at 5,000 chats: Pro ($89, 10,000 chats) is cheaper than Starter plus three $10 packs of 500 extra chats ($99). HeyForm’s page shows yearly prices only in its HTML; I couldn’t read the month-to-month numbers. HeyForm also takes a 3% commission on payments collected through Basic forms, 1% on Premium, none on Business.</p>
+<p class="note"><b>For a team of 3:</b> Typeform Plus ($56) already includes 3 users. HeyForm needs Premium, $24 for up to 3 members and 20,000 responses. Typebot Starter has 2 seats, so 3 people means Pro at $89. Self-hosted, all three have no per-seat fee.</p>
+</div></section>
+
+<div class="wrap prose">
+<h2>What I measured myself</h2>
+<p>I couldn’t install these tonight (no Docker on my test box), so I measured what I could from here. First, the JavaScript each one asks you to put on your site to embed a form. This is what your visitors download before the form shows up.</p>
+</div>
+<div class="wrap"><div class="compare-wrap"><table class="compare">
+<thead><tr><th scope="col">Embed script</th><th scope="col">Bytes</th><th scope="col">Gzipped</th><th scope="col"><span class="muted small">Gzipped, relative</span></th></tr></thead>
+<tbody>
+{scripts.map(s => <tr><th scope="row">{s.label}</th><td>{s.raw.toLocaleString('en-US')}</td><td>{s.gz.toLocaleString('en-US')}</td><td><span style={'display:inline-block;height:10px;background:currentColor;opacity:.5;width:' + Math.max(2, Math.round(s.gz / maxS * 220)) + 'px'}></span></td></tr>)}
+</tbody></table></div></div>
+<div class="wrap prose">
+<p class="note">Downloaded {CHECKED} from the URLs each project’s embed instructions use: unpkg.com/@heyform-inc/embed (resolved to 0.0.8), embed.typeform.com/next/embed.js, app.formbricks.com/js/formbricks.umd.cjs and cdn.jsdelivr.net/npm/@typebot.io/js@0 (resolved to 0.10.11). Gzipped with gzip -9 on my machine, so the wire size from each CDN can differ a little. This isn’t the whole story: HeyForm and Typeform load the form itself in an iframe after this script, and the Formbricks loader fetches its survey code from your instance. Typebot’s script is large because it draws the whole bot on your page with no iframe.</p>
+
+<p>Second, the size of the official Docker images, which is what you pull and store on every upgrade.</p>
+</div>
+<div class="wrap"><div class="compare-wrap"><table class="compare">
+<thead><tr><th scope="col">Image (amd64, compressed)</th><th scope="col">MB</th><th scope="col"><span class="muted small">Relative size</span></th></tr></thead>
+<tbody>
+{images.map(s => <tr><th scope="row">{s.label}</th><td>{s.v.toLocaleString('en-US')}</td><td><span style={'display:inline-block;height:10px;background:currentColor;opacity:.5;width:' + Math.max(2, Math.round(s.v / maxI * 220)) + 'px'}></span></td></tr>)}
+</tbody></table></div></div>
+<div class="wrap prose">
+<p class="note">From Docker Hub tag pages, read {CHECKED}: <a href={S.hubHf} rel="nofollow">heyform/community-edition</a> and <a href={S.hubTb} rel="nofollow">baptistearno/typebot-builder</a> plus typebot-viewer. Typebot’s images shrank by about 84% between 3.19.0 (Sep 14) and 3.19.1 (Oct 20). Formbricks moved its images to GitHub’s registry; the <a href={S.hubFb} rel="nofollow">Docker Hub copy</a> stops at 3.6.0 from March 2025, so I have no current size for it.</p>
+
+<h2>What each one needs to run</h2>
+<ul>
+  <li><b>HeyForm:</b> the app, MongoDB and KeyDB (a Redis fork), per <a href={S.heyformSelf} rel="nofollow">its self-hosting docs</a>. No HTTPS built in, so add Caddy or nginx.</li>
+  <li><b>Typebot:</b> a builder (where you design), a viewer (what visitors see) and PostgreSQL, per <a href={S.tbDocker} rel="nofollow">its Docker docs</a>, on two hostnames. SMTP and S3 storage are optional extras. The docs say self-hosted releases trail the cloud and arrive about once a month.</li>
+  <li><b>Formbricks 6:</b> the app, Hub API and worker, Cube, PostgreSQL with pgvector, Valkey and SpiceDB are all listed as always required on its <a href={S.fbComponents} rel="nofollow">deployment components page</a>, plus Traefik and optional RustFS from the one-click installer. That’s why I sized it at 4 GiB, and it’s the main reason I wouldn’t pick it just to replace a contact form.</li>
+</ul>
+<p>Release pace over the last 12 months, from GitHub: Formbricks shipped 85 stable releases and 86 pre-releases (latest 6.1.9 on Dec 1), HeyForm 18 (v3.0.8 on Nov 23), Typebot 13 (v3.19.1 on Oct 20). Formbricks moves fast, which is good for features and more work for whoever keeps the server updated.</p>
+
+<h2>My picks, and why</h2>
+<ul>
+  <li><b>Best open-source Typeform alternative: HeyForm.</b> It does what most people use Typeform for (one form, logic, payments, file uploads, a thank-you page) and its hosted plan costs about a quarter of Typeform Plus. Self-hosted, it’s one app container and two small databases.</li>
+  <li><b>Best for product and website surveys: Formbricks.</b> If you want a survey to pop up after someone uses a feature, that’s what it’s built for. Budget real server time for v6.</li>
+  <li><b>Best for conversational lead capture: Typebot.</b> Chat-style flows with branching and WhatsApp on Pro. The license is fine for running your own bots; just know it isn’t OSI open source.</li>
+  <li><b>Stay on Typeform if</b> you need its long integration list, Salesforce sync on Growth, video questions on Talent, or HIPAA and SSO on Enterprise.</li>
+</ul>
+
+<h2>Honest limits</h2>
+<ul>
+  <li>I haven’t run any of the three on a server yet. Script and image sizes are measured; server sizes are my estimates, not vendor numbers.</li>
+  <li>Response, chat and seat limits are counted differently. A Typebot chat is one started conversation; a Typeform response is one submission. Close enough for budgeting, not identical.</li>
+  <li>I couldn’t get a Formbricks price because it quotes after a call. If you need their paid features, ask for a number before you plan around it.</li>
+  <li>Server costs leave out a domain, email sending (needed for notifications) and your time on updates and backups.</li>
+  <li>Prices change. The date at the top is when I read them.</li>
+</ul>
+
+<h2>FAQ</h2>
+{faq.map(x => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+</div>
+
+<OnSelfHost
+  tools={[
+    ...(hf ? [{ listing: hf, name: 'HeyForm', license: true as const, lastPush: true }] : []),
+    ...(fb ? [{ listing: fb, name: 'Formbricks', license: 'AGPLv3 core, enterprise folder separate', lastPush: true }] : []),
+    ...(tb ? [{ listing: tb, name: 'Typebot', license: 'FSL-1.1-Apache-2.0', lastPush: true }] : []),
+  ]}
+  fetchedAt={(hf ?? fb ?? tb)!.fetchedAt}
+>
+  <p>More options: <a href="/alternatives/typeform/">open-source Typeform alternatives</a> and the <a href="/category/forms/">forms and surveys category</a>.</p>
+  <p>Where forms usually feed: <a href="/compare/zapier-vs-n8n-vs-activepieces/">Zapier vs n8n vs Activepieces</a> for automation, <a href="/alternatives/hubspot/">open-source HubSpot alternatives</a> for a CRM.</p>
+  <p>Picking a server: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a>.</p>
+</OnSelfHost>
+</Base>
