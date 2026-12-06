@@ -1,0 +1,152 @@
+---
+import { listings, fmtDate, licLabel } from '../../lib/data';
+const CHECKED = 'Dec 6, 2026';
+const get = (slug: string) => listings.find(l => l.slug === slug);
+const S = {
+  squarePricing: 'https://squareup.com/us/en/pricing',
+  loyverse: 'https://loyverse.com/pricing',
+  odooPricing: 'https://www.odoo.com/pricing',
+  odooPos: 'https://www.odoo.com/app/point-of-sale',
+  odooTerminals: 'https://www.odoo.com/documentation/19.0/applications/sales/point_of_sale/payment_methods.html',
+  erpnextPos: 'https://docs.frappe.io/erpnext/user/manual/en/point-of-sale',
+  frappe: 'https://frappe.io/cloud/pricing',
+  nexoCloud: 'https://nexopos.cloud',
+  nexoReadme: 'https://github.com/Blair2004/NexoPOS#readme',
+  nexoFaq: 'https://my.nexopos.com/en/faq',
+  osposReadme: 'https://github.com/opensourcepos/opensourcepos#readme',
+  osposInstall: 'https://github.com/opensourcepos/opensourcepos/blob/master/docs/INSTALL.md',
+  osposRelease: 'https://github.com/opensourcepos/opensourcepos/releases/tag/3.4.3',
+  takepos: 'https://wiki.dolibarr.org/index.php/Module_Point_of_sale_(TakePOS)',
+  dolicloud: 'https://www.dolicloud.com/en/',
+  ecb: 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml',
+  hubOspos: 'https://hub.docker.com/r/jekkos/opensourcepos/tags',
+  hubOdoo: 'https://hub.docker.com/_/odoo/tags',
+  hubErp: 'https://hub.docker.com/r/frappe/erpnext/tags',
+  hubDoli: 'https://hub.docker.com/r/dolibarr/dolibarr/tags',
+  do: 'https://www.digitalocean.com/pricing/droplets',
+};
+const rows = [
+  { slug: 'opensourcepos--opensourcepos', name: 'Open Source POS', best: 'A single shop that wants a register, stock, suppliers and reports in one PHP app', hosted: 'No hosted plan; self-host only' },
+  { slug: 'blair2004--nexopos', name: 'NexoPOS', best: 'Retail or a café that wants a modern interface and is fine buying add-on modules', hosted: 'NexoPOS Cloud, bundles from $10/mo' },
+  { slug: 'dolibarr--dolibarr', name: 'Dolibarr (TakePOS module)', best: 'A small business that wants a till inside an ERP it may already run', hosted: 'DoliCloud Basic, EUR 14 per user per month' },
+  { slug: 'odoo--odoo', name: 'Odoo (Point of Sale app)', best: 'A shop that will outgrow a stand-alone till and wants accounting and purchasing attached', hosted: 'One app free on Odoo Online; all apps from $31.10 per user per month' },
+  { slug: 'frappe--erpnext', name: 'ERPNext (POS)', best: 'A shop that wants stock and accounting to post straight from the sale', hosted: 'Frappe Cloud, sites from $10/mo' },
+].map(r => ({ ...r, l: get(r.slug) }));
+const fetched = rows.find(r => r.l)?.l?.fetchedAt;
+const eur = 1.0801;
+const usd = (n: number) => '$' + n.toFixed(2).replace(/\.00$/, '');
+const faq = [
+  { q: 'Is there a free open-source POS system?', a: 'Yes. Open Source POS (MIT with a footer-credit condition), NexoPOS (GPL-3.0) and the TakePOS module in Dolibarr (GPL-3.0) are free to download and run with no register or item limits. You pay for a server, and for a card processor if you take cards.' },
+  { q: 'Can open-source POS software take card payments?', a: 'The software records the sale; a card terminal and processor do the charging. Odoo’s documentation lists integrated terminals from Adyen, Mercado Pago, Razorpay, SIX, Stripe, Viva.com and Worldline. I did not find a card-terminal integration in the Open Source POS README or the NexoPOS README, so with those two assume you ring up the card sale on a separate terminal and record it as a card payment. That is UNCONFIRMED for add-on modules I did not read.' },
+  { q: 'What is the best open-source store management software?', a: 'For one shop that mostly needs a register, stock and supplier records, Open Source POS. If you also want accounting, purchasing and online sales connected, Odoo or ERPNext do that, at the price of a bigger setup. NexoPOS sits between them.' },
+  { q: 'Is Odoo’s Point of Sale free?', a: `Odoo’s pricing page (read ${CHECKED}) says its One App Free plan covers one app, plus the apps it depends on, free for unlimited users on Odoo Online. POS is among the apps listed on the page. I did not check which other apps it pulls in, so confirm in your own trial. A second app moves you to Standard, $31.10 per user per month on yearly billing.` },
+  { q: 'How does Square compare on cost?', a: `Square’s Free plan is $0 a month per location and charges 2.6% + 15¢ per tap, dip or swipe; Plus is $49 and 2.5% + 15¢; Premium is $149 and 2.4% + 15¢ (read ${CHECKED}). The higher plans only pay for themselves at about $49,000 a month in card sales (Plus over Free) or $74,500 (Premium over Free). Below that, the plan fee costs more than the lower rate saves.` },
+  { q: 'Do I need a POS system or an ERP?', a: 'If you sell over a counter and your accountant takes a sales summary, a POS is enough. If you buy stock from suppliers, want it to flow into your books, and may add an online shop, start with Odoo or ERPNext so you do not migrate in a year. I have not run a migration between any of these.' },
+];
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<section style="padding-top:6px"><div class="wrap prose">
+<p class="note"><b>Checked on {CHECKED}.</b> GitHub numbers below refresh nightly{fetched && <> (last fetch {fmtDate(fetched)})</>}. Prices are US dollars as shown on each vendor’s page that day; euro prices use the ECB rate of 4 Dec 2026 (1 EUR = {eur} USD). <b>Disclosure:</b> no affiliate links on this page; none of these projects or vendors pay us. <a href="/disclosure/">How we make money</a>.</p>
+
+<h2>The short version</h2>
+<ul>
+  <li><b>One shop, one or two registers:</b> <a href="/tool/opensourcepos--opensourcepos/">Open Source POS</a>. Stock, suppliers, receivings, expenses, cash-up and reports in one PHP and MySQL app. Free, with a condition: the footer credit must stay visible.</li>
+  <li><b>You want something that looks current and will pay for add-ons:</b> <a href="/tool/blair2004--nexopos/">NexoPOS</a>. GPL-3.0 core; restaurant tables, multi-store and printing are separate modules. It also has a cheap hosted option.</li>
+  <li><b>You need the till to feed your books and purchasing:</b> <a href="/tool/odoo--odoo/">Odoo</a> or <a href="/tool/frappe--erpnext/">ERPNext</a>. Heavier to set up, but sale, stock and accounting are one system.</li>
+  <li><b>You already run Dolibarr:</b> turn on its <a href="/tool/dolibarr--dolibarr/">TakePOS</a> module; it ships with Dolibarr.</li>
+  <li><b>You mostly care about card fees:</b> none of these lowers them. Read the card section below before you pick anything.</li>
+</ul>
+
+<h2>Compared</h2>
+</div>
+<div class="wrap"><div class="compare-wrap"><table class="compare">
+<thead><tr><th>Tool</th><th>Best for</th><th>License</th><th>GitHub stars</th><th>Last code push</th><th>Hosted option</th></tr></thead>
+<tbody>
+{rows.map(r => <tr>
+  <td>{r.l ? <a href={`/tool/${r.slug}/`}>{r.name}</a> : r.name}</td>
+  <td>{r.best}</td>
+  <td>{r.l ? licLabel(r.l.license) : '?'}</td>
+  <td>{r.l ? r.l.stars.toLocaleString('en-US') : '?'}</td>
+  <td>{r.l ? fmtDate(r.l.lastPush) : '?'}</td>
+  <td>{r.hosted}</td>
+</tr>)}
+</tbody></table></div>
+<p class="note">Stars and push dates from the GitHub API. Odoo, ERPNext and Dolibarr stars count the whole ERP, not just the POS. “Custom / see repo” means GitHub does not recognize the license file; for Open Source POS it is <a href={S.osposReadme} rel="nofollow">MIT plus a rule that the footer credit stays on every page</a>, so read it before you rebrand the screen. Hosted prices: <a href={S.nexoCloud} rel="nofollow">nexopos.cloud</a>, <a href={S.dolicloud} rel="nofollow">DoliCloud</a>, <a href={S.odooPricing} rel="nofollow">Odoo</a>, <a href={S.frappe} rel="nofollow">Frappe Cloud</a>, all read {CHECKED}.</p>
+</div>
+
+<div class="wrap prose">
+<h2>What the software costs per month</h2>
+<p>One shop, one location, three people who log in. Software only; card fees come next. Square and Loyverse are not open source; they are here because they are what most small shops start on.</p>
+</div>
+<div class="wrap"><div class="compare-wrap"><table class="compare">
+<thead><tr><th>Option</th><th>What you get</th><th>Per month</th></tr></thead>
+<tbody>
+<tr><td>Square Free</td><td>POS app, item library, invoicing, booking</td><td><span class="usd">$0</span></td></tr>
+<tr><td>Square Plus</td><td>Advanced POS features, lower card rate</td><td><span class="usd">$49</span> per location</td></tr>
+<tr><td>Square Premium</td><td>Everything in Plus, 24/7 support, lowest card rate</td><td><span class="usd">$149</span> per location</td></tr>
+<tr><td>Loyverse, free tools</td><td>POS, 31 days of sales reports, essential inventory</td><td><span class="usd">$0</span></td></tr>
+<tr><td>Loyverse with employee management and advanced inventory</td><td>Staff permissions and time cards; purchase orders and stock transfers</td><td><span class="usd">$50</span> per store ($25 each, or $500 a year)</td></tr>
+<tr><td>Open Source POS on your own 2 GiB server</td><td>Everything in the README feature list, no user cap</td><td><span class="usd">$14.40</span></td></tr>
+<tr><td>NexoPOS Cloud, Standard Bundle</td><td>Core plus PIN login, rack manager, thermal printing adapter; 7-day trial</td><td><span class="usd">$10</span></td></tr>
+<tr><td>NexoPOS on your own server</td><td>Core only; modules bought separately</td><td><span class="usd">$14.40</span> (my sizing guess, UNCONFIRMED)</td></tr>
+<tr><td>Dolibarr with TakePOS on DoliCloud Basic</td><td>ERP plus till, 3 users at EUR 14</td><td><span class="usd">{usd(42 * eur)}</span></td></tr>
+<tr><td>Odoo Online, One App Free</td><td>One app (Point of Sale), unlimited users</td><td><span class="usd">$0</span></td></tr>
+<tr><td>Odoo Online, Standard</td><td>All apps, 3 users at $31.10 on yearly billing ($38.90 monthly billing)</td><td><span class="usd">{usd(3 * 31.1)}</span> ({usd(3 * 38.9)} monthly billing)</td></tr>
+<tr><td>ERPNext on Frappe Cloud</td><td>Site plans start at $10 a month; which plan fits a shop I could not tell from the page (UNCONFIRMED)</td><td>from <span class="usd">$10</span></td></tr>
+</tbody></table></div>
+<p class="note">Square prices are per location and billed with no contract, from <a href={S.squarePricing} rel="nofollow">squareup.com/pricing</a>. Loyverse add-ons from <a href={S.loyverse} rel="nofollow">loyverse.com/pricing</a>; the other add-on, unlimited sales history, is $7 a month per store. The server line is a $12 DigitalOcean 2 GiB Droplet plus 20% for weekly backups; I read the Droplet prices on Dec 2, 2026 and did not re-read the plan table today because DigitalOcean’s page now loads a calculator, so treat $12 as UNCONFIRMED for today (<a href={S.do} rel="nofollow">DigitalOcean pricing</a>). It leaves out a domain, receipt printer, and your time. Odoo also shows a lower first-year price for new users ($24.90 on Standard); I left it out because it ends.</p>
+</div>
+
+<div class="wrap prose">
+<h2>Card fees are the bigger bill</h2>
+<p>For a shop taking cards, the processing fee dwarfs the software. Square’s in-person rates on {CHECKED}: 2.6% + 15¢ on Free, 2.5% + 15¢ on Plus, 2.4% + 15¢ on Premium. Online sales are 3.3% + 30¢ on Free and 2.9% + 30¢ on the other two.</p>
+<p>A worked example, using my own numbers: $20,000 a month in card sales across 800 sales of $25. On Free that is $640 in fees. On Plus it is $620 in fees plus the $49 plan, $669 total, so Plus costs $29 more. Plus only beats Free when monthly card sales pass $49,000, because a 0.1% saving has to cover $49. Premium over Free needs $74,500.</p>
+<p>The open-source tools do not change this. You still pay a card processor, and what that processor charges is a separate quote. What differs is whether the POS talks to the card terminal. Odoo’s docs list Adyen, Mercado Pago, Razorpay, SIX, Stripe, Viva.com and Worldline terminals (<a href={S.odooTerminals} rel="nofollow">payment terminals</a>). I did not find a card-terminal integration in the Open Source POS or NexoPOS READMEs, and ERPNext’s POS page says only that it supports multiple payment methods (<a href={S.erpnextPos} rel="nofollow">docs</a>). If you cannot run card sales through one device, you are keying amounts into a second terminal. Ask before you commit; this is the most likely thing to make a shop go back to Square.</p>
+
+<h2>Store management: what each one tracks</h2>
+<ul>
+  <li><b>Open Source POS</b> (<a href={S.osposReadme} rel="nofollow">README</a>): items and kits with attributes, customers and suppliers, receivings, quotations and invoices, expense logging, cash-up, gift cards, multiple users with permissions, barcode printing, and reports on sales, orders, expenses and inventory. Optional restaurant tables. Needs PHP 8.2 or newer and MySQL 8.0.1+ or MariaDB 10.6+ (<a href={S.osposInstall} rel="nofollow">install guide</a>).</li>
+  <li><b>NexoPOS</b> (<a href={S.nexoReadme} rel="nofollow">README</a>): products, units, taxes, customers, registers, refunds, procurement, stock history and low-stock workflows, accounting and operational reports, customer groups, coupons, roles and activity tracking. Multi-store, restaurant, printing and staff scheduling are modules sold in its marketplace, not in the free core. Self-hosting wants PHP 8.2+, MariaDB 10.11 or MySQL 8.4, Nginx or Apache, Composer, scheduled tasks and a queue worker, which is more to run than Open Source POS.</li>
+  <li><b>Dolibarr TakePOS</b> (<a href={S.takepos} rel="nofollow">wiki</a>): parallel sales, barcode scanners, touch interface, multiple terminals, multiple payment modes, bar or restaurant management, and ordering from a QR code. It ships with Dolibarr, so you turn it on from the module list. Receipts print through the browser by default.</li>
+  <li><b>Odoo POS</b> (<a href={S.odooPos} rel="nofollow">Odoo</a>): runs on tablets, laptops and desktops, works with barcode scanners and scales, and says offline payments sync when the connection returns. Stock, purchasing and accounting are separate Odoo apps.</li>
+  <li><b>ERPNext POS</b> (<a href={S.erpnextPos} rel="nofollow">docs</a>): updates stock as you sell, posts to accounting, supports loyalty programs and multiple payment methods, with real-time or deferred posting depending on session closing.</li>
+</ul>
+
+<h2>How heavy each one is</h2>
+<p>I could not run test installs on my machine (no PHP or Docker), so this is what I could check directly on {CHECKED}: the size of each project’s download, compressed, amd64. It tells you how much an install drags in, not how much memory it uses.</p>
+<ul>
+  <li><b>Open Source POS 3.4.3:</b> 12.7 MB release zip (<a href={S.osposRelease} rel="nofollow">GitHub release</a>) and a 250.0 MB Docker image (<a href={S.hubOspos} rel="nofollow">jekkos/opensourcepos</a>). You supply MySQL or MariaDB. Last release Oct 22, 2026.</li>
+  <li><b>NexoPOS 6.3.0:</b> the GitHub release has no download attached, so I could not size it; you install it with Composer. Last release Oct 22, 2026.</li>
+  <li><b>Dolibarr 23.0.4:</b> 331.6 MB image (<a href={S.hubDoli} rel="nofollow">dolibarr/dolibarr</a>).</li>
+  <li><b>Odoo 19.0:</b> 704.2 MB image, 18.0 is 678.9 MB (<a href={S.hubOdoo} rel="nofollow">Docker Hub</a>).</li>
+  <li><b>ERPNext v16.62.0:</b> 1,578.9 MB image; v15 is 897.7 MB (<a href={S.hubErp} rel="nofollow">frappe/erpnext</a>). The biggest by far; I did not check what else it needs to run.</li>
+</ul>
+
+<h2>My picks, and why</h2>
+<ul>
+  <li><b>Best free till for one shop: Open Source POS.</b> Its license file credits contributors back to 2012, it ships a plain zip, and it covers receivings, suppliers and cash-up, which many free registers skip. Its interface looks dated (it is Bootstrap 3 by its own README).</li>
+  <li><b>Best if you will pay for extras: NexoPOS.</b> It is under active development (release 6.3.0 in October, code pushed Dec 5), and the $10 hosted bundle is cheaper than the $14.40 server and means you run nothing yourself. I only saw its documentation and marketing, not the app. Restaurant tables, multi-store and printing are paid modules.</li>
+  <li><b>Best when the shop will keep growing: Odoo.</b> The Point of Sale app is free for unlimited users until you need a second app, and card terminals are documented. The jump to $31.10 per user is real, so price your staff count before you start.</li>
+  <li><b>Best if you already run one of them: Dolibarr or ERPNext.</b> Do not stand up a whole ERP just for the till.</li>
+</ul>
+
+<h2>Honest limits</h2>
+<ul>
+  <li>I did not install or time any of these. Download sizes are not memory use.</li>
+  <li>I did not test card readers, receipt printers, barcode scanners or offline mode with any of them. Odoo’s offline claim is from its own page.</li>
+  <li>Restaurants are mostly out of scope. TakePOS, Odoo’s restaurant mode and NexoPOS’s Gastro module exist; I did not compare them.</li>
+  <li>I looked at five tools, not every open-source POS. Floreant POS is restaurant-focused and its repo has 20 stars, and I found no current uniCenta repository on GitHub (only forks last touched in 2013 to 2015), so I left both out. That is a quick check, not a review.</li>
+  <li>Prices change. The date at the top is when I read them.</li>
+</ul>
+
+<h2>FAQ</h2>
+{faq.map(x => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+
+<h2>Related</h2>
+<ul>
+  <li><a href="/alternatives/square-pos/">Open-source Square POS alternatives</a> and <a href="/category/inventory/">open-source inventory management software</a></li>
+  <li><a href="/alternatives/netsuite/">Open-source NetSuite alternatives</a> (Odoo and ERPNext, cost for 10 users) and <a href="/alternatives/quickbooks/">QuickBooks alternatives</a> (Dolibarr)</li>
+  <li>Picking a server: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a></li>
+</ul>
+</div></section>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

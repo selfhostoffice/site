@@ -36,6 +36,13 @@ const OVR: Record<string, { title: string; description: string; h1: string; intr
     h1: 'Open-source helpdesk software',
     intro: 'Support inboxes and ticketing you can run on your own server instead of paying per agent. Some are a shared email inbox, some are full ticketing, one is built around live chat. I priced each one hosted and self-hosted, and measured what you download',
   },
+  pos: {
+    title: 'Open-source POS and store management software compared (2026)',
+    description: 'Open Source POS, NexoPOS, Dolibarr, Odoo and ERPNext compared with Square and Loyverse: license, hosted price, server needs and card-terminal support, prices read Dec 6, 2026.',
+    h1: 'Open-source POS and store management software',
+    intro: 'A register and a store back office are two jobs, and a small shop usually needs both. These are the free tools that can run the till, with what each one tracks behind it and what it costs next to Square. The card fees you pay are a bigger bill than the software, so that gets its own section',
+    extra: ', plus Dolibarr, Odoo and ERPNext in the table',
+  },
   notes: {
     title: 'Open-source notes apps you can self-host',
     description: 'Self-hosted note-taking tools compared by license, GitHub stars and recent activity. Facts from GitHub, checked against each project’s own site.',
@@ -52,6 +59,7 @@ const OVR: Record<string, { title: string; description: string; h1: string; intr
 const O = OVR[cat!];
 const reps = [...new Set(items.map(l => l.replaces))];
 const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: `Open-source ${C.name} software`, itemListElement: items.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/tool/${l.slug}/`, Astro.site).toString(), name: l.name })) };
+import PosGuide from '../../components/cat/PosGuide.astro';
 import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title={O?.title ?? `Best open-source ${C.name} software for small businesses`} description={O?.description ?? `${items.length} self-hostable open-source ${C.name.toLowerCase()} tools compared by license, GitHub stars and recent activity.`} schema={schema} crumbs={[['Home', '/'], [C.name, `/category/${cat}/`]]}>
@@ -63,5 +71,6 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 {cat === 'automation' && <AutomationGuide/>}
 {cat === 'analytics' && <AnalyticsGuide/>}
 {cat === 'helpdesk' && <HelpdeskGuide/>}
+{cat === 'pos' && <PosGuide/>}
 <RelatedGuides cats={[cat]} max={5}/>
 </Base>
