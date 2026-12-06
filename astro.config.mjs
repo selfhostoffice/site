@@ -1,3 +1,16 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-export default defineConfig({ site: 'https://selfhostoffice.com', integrations: [sitemap()] });
+import { readFileSync } from 'node:fs';
+// Per-page <lastmod> comes from src/data/lastmod.json, written by scripts/lastmod.py from git history
+// (Cloudflare Pages build clones shallow, so dates are computed before commit, not at build time).
+const lastmod = JSON.parse(readFileSync(new URL('./src/data/lastmod.json', import.meta.url), 'utf8'));
+export default defineConfig({
+  site: 'https://selfhostoffice.com',
+  integrations: [sitemap({
+    serialize(item) {
+      const d = lastmod[new URL(item.url).pathname];
+      if (d) item.lastmod = d;
+      return item;
+    },
+  })],
+});
