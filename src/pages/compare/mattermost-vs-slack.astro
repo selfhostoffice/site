@@ -50,6 +50,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Mattermost vs Slack: what team chat costs for 10, 25 and 50 people', dateModified: '2026-11-03', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/mattermost-vs-slack/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Mattermost vs Slack (Nov 2026): team chat cost for 10, 25 and 50 people" description="Prices read Nov 3, 2026 plus a test install of Mattermost 12.0.1: for 25 people Slack Pro is $181.25/mo and Business+ $375; self-hosted Mattermost runs on a $12 server. Measured RAM and the free editions' real limits." schema={schema} crumbs={[['Home', '/'], ['Mattermost vs Slack', '/compare/mattermost-vs-slack/']]}>
 <div class="wrap page-head prose">
@@ -162,4 +163,5 @@ const schema = [
   <p>More options: <a href="/alternatives/slack/">open-source Slack alternatives</a>.</p>
   <p>Picking a server: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a>, or skip the server with <a href="/compare/railway-vs-render-vs-fly/">Railway, Render or Fly.io</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

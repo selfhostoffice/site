@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'; import Icon from '../components/Icon.astro'; import Directory from '../components/Directory.astro'; import FeaturedSlot from '../components/FeaturedSlot.astro';
-import { listings, cats, CATS, products, slugify, SITE_NAME, activity } from '../lib/data';
+import { listings, cats, CATS, products, slugify, SITE_NAME, activity, GUIDES } from '../lib/data';
 const schema = { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: Astro.site?.toString(), potentialAction: { '@type': 'SearchAction', target: new URL('/?q={query}', Astro.site).toString(), 'query-input': 'required name=query' } };
 const active = listings.filter(l => activity(l) === 'active').length;
 const popular = ['DocuSign', 'Calendly', 'QuickBooks', 'Zendesk', 'Salesforce', 'Mailchimp'].filter(p => products.includes(p));
@@ -19,6 +19,9 @@ const popular = ['DocuSign', 'Calendly', 'QuickBooks', 'Zendesk', 'Salesforce', 
 </div></section>
 <section id="alternatives" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>By the bill you want to cancel</h2></div>
   <div class="alt-grid">{products.map(p => <a class="chip" href={`/alternatives/${slugify(p)}/`}>{p} <span class="muted">({listings.filter(l => l.replaces === p).length})</span></a>)}</div>
+</div></section>
+<section id="guides" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Cost guides</h2><span class="muted small">{GUIDES.length} guides. Each prices the paid plan next to running it yourself, with the date I read the prices.</span></div>
+  <ul class="guide-list">{[...GUIDES].reverse().map(g => <li><a href={g.href}>{g.title}</a> <span class="muted small">prices checked {g.checked}</span></li>)}</ul>
 </div></section>
 <section id="directory" style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Everything, in one list</h2><span class="muted small">Sorted by GitHub stars. Filter below.</span></div><FeaturedSlot where="the homepage"/><Directory items={listings}/></div></section>
 </Base>

@@ -78,6 +78,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Zendesk vs Chatwoot vs FreeScout vs Zammad: what a helpdesk costs for 3, 10 and 25 agents', dateModified: '2026-11-07', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/zendesk-vs-chatwoot-vs-freescout-vs-zammad/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Zendesk vs Chatwoot vs FreeScout vs Zammad (Nov 2026): cost for 3, 10 and 25 agents" description="Prices read Nov 7, 2026: Zendesk Suite Team is $550/mo for 10 agents, Chatwoot Business $390, Zammad Professional about $179, and self-hosted FreeScout about $14.40 for the server. Help Scout included." schema={schema} crumbs={[['Home', '/'], ['Zendesk vs Chatwoot vs FreeScout vs Zammad', '/compare/zendesk-vs-chatwoot-vs-freescout-vs-zammad/']]}>
 <div class="wrap page-head prose">
@@ -190,4 +191,5 @@ const schema = [
   <p>Chatwoot cloud vs self-host deep-dive: <a href="/pricing/chatwoot/">Chatwoot pricing</a>.</p>
   <p>Picking a server: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

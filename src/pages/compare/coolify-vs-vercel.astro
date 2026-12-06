@@ -39,6 +39,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Coolify vs Vercel: what hosting an app costs for 1, 3 and 5 developers', dateModified: '2026-11-09', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/coolify-vs-vercel/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Coolify vs Vercel (Nov 2026): cost for 1, 3 and 5 developers" description={`Prices read Nov 9, 2026: Vercel Pro is $20 per developer seat; Coolify is free to self-host, so a team of five pays about ${f(cx23)} a month for a server in Europe.`} schema={schema} crumbs={[['Home', '/'], ['Coolify vs Vercel', '/compare/coolify-vs-vercel/']]}>
 <div class="wrap page-head prose">
@@ -119,4 +120,5 @@ const schema = [
 <div class="sec-head"><h2>Related on SelfHost Office</h2></div>
 <p>Other hosting costs: <a href="/compare/railway-vs-render-vs-fly/">Railway vs Render vs Fly.io</a>, <a href="/compare/pocketbase-vs-supabase-vs-appwrite/">PocketBase vs Supabase vs Appwrite</a>, <a href="/pricing/supabase/">self-hosting Supabase</a>.</p>
 </div></section>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

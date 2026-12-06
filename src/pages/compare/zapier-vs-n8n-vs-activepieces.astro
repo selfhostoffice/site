@@ -64,6 +64,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Zapier vs n8n vs Activepieces: what automation costs at 1,000, 5,000 and 20,000 runs a month', datePublished: '2026-11-16', dateModified: '2026-11-20', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/zapier-vs-n8n-vs-activepieces/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Zapier vs n8n vs Activepieces (Nov 2026): cost at 1K, 5K and 20K runs a month" description="Prices read Nov 16, 2026 plus a test install of Activepieces 0.93.0: for 5,000 runs a month Zapier Pro is $189, n8n Cloud $50, Activepieces Plus $20. Self-hosted n8n fits a $12 server; Activepieces needed about 1.5 to 2.4 GB of RAM." schema={schema} crumbs={[['Home', '/'], ['Zapier vs n8n vs Activepieces', '/compare/zapier-vs-n8n-vs-activepieces/']]}>
 <div class="wrap page-head prose">
@@ -185,4 +186,5 @@ const schema = [
   <p>n8n in depth: <a href="/pricing/n8n/">n8n pricing</a>, <a href="/pricing/n8n-server-requirements/">n8n server requirements</a>, <a href="/compare/n8n-vs-make/">n8n vs Make</a>.</p>
   <p>Picking a server: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a> or <a href="/compare/railway-vs-render-vs-fly/">Railway vs Render vs Fly.io</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

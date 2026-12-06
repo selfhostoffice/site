@@ -36,6 +36,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Chatwoot pricing: cloud plans vs self-hosting', dateModified: '2026-11-07', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/pricing/chatwoot/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Chatwoot pricing (Nov 2026): cloud plans vs self-hosting, per-agent cost" description="Chatwoot Cloud is free for 2 agents, then $19 or $39 per agent per month. Self-hosted Community Edition is $0 plus a 4 GB server. Worked monthly costs for 2 to 20 agents, checked Nov 7, 2026." schema={schema} crumbs={[['Home', '/'], ['Chatwoot pricing', '/pricing/chatwoot/']]}>
 <div class="wrap page-head prose">
@@ -132,4 +133,5 @@ const schema = [
 >
   <p>Comparing helpdesks: <a href="/alternatives/zendesk/">open-source Zendesk alternatives</a> and <a href="/compare/zendesk-vs-chatwoot-vs-freescout-vs-zammad/">Zendesk vs Chatwoot vs FreeScout vs Zammad</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

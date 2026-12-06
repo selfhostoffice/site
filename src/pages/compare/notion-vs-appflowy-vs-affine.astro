@@ -60,6 +60,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Notion vs AppFlowy vs AFFiNE: what a team wiki costs for 5, 10 and 25 people', dateModified: '2026-11-11', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/notion-vs-appflowy-vs-affine/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Notion vs AppFlowy vs AFFiNE (Nov 2026): cost for 5, 10 and 25 people" description="Prices read Nov 11, 2026 plus a test install of AFFiNE 0.27.4 with 200 pages: Notion Plus is $100/mo for 10 people, AFFiNE self-hosted is free up to 10 members and ran in about 425 MB of RAM, AppFlowy self-hosted is free for 1 seat only." schema={schema} crumbs={[['Home', '/'], ['Notion vs AppFlowy vs AFFiNE', '/compare/notion-vs-appflowy-vs-affine/']]}>
 <div class="wrap page-head prose">
@@ -175,4 +176,5 @@ const schema = [
   <p>Picking a server: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a>.</p>
   <p>For a team database instead of a wiki: <a href="/compare/nocodb-vs-baserow-vs-airtable/">NocoDB vs Baserow vs Airtable</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

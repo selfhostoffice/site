@@ -41,6 +41,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cal.com pricing: cloud plans vs self-hosting Cal.diy', dateModified: '2026-10-22', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/pricing/cal-com/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Cal.com pricing (Oct 2026): cloud plans vs self-hosting Cal.diy" description="Cal.com is free for one user, $12/user/mo for Teams and $28 for Organizations (billed yearly). What self-hosting Cal.diy really gets you, and what it leaves out. Checked Oct 22, 2026." schema={schema} crumbs={[['Home', '/'], ['Cal.com pricing', '/pricing/cal-com/']]}>
 <div class="wrap page-head prose">
@@ -143,4 +144,5 @@ const schema = [
 >
   <p><a href="/compare/calendly-vs-cal-com-vs-cal-diy/">Calendly vs Cal.com cost for 1–25 people</a>, <a href="/alternatives/calendly/">other Calendly alternatives</a>, <a href={`/tool/${ea.slug}/`}>Easy!Appointments listing</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

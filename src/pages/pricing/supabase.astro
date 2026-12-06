@@ -104,6 +104,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Supabase pricing: Free, Pro, Team, overages, and what self-hosting really costs', datePublished: '2026-10-25', dateModified: '2026-11-15', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/pricing/supabase/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Supabase pricing (Nov 2026): Free, Pro $25, Team $599, overages and self-hosted cost" description={`Supabase pricing read Nov 15, 2026: Free $0, Pro from $25 with one Micro project, Team $599, plus every overage rate. Worked bills at 150K and 300K users, and what self-hosting costs ($28.80 to $57.60 a month on DigitalOcean).`} schema={schema} crumbs={[['Home', '/'], ['Supabase pricing', '/pricing/supabase/']]}>
 <div class="wrap page-head prose">
@@ -236,4 +237,5 @@ const schema = [
   tools={[{ listing: sb, name: 'Supabase', license: true, lastPush: true }]}
   fetchedAt={sb.fetchedAt}
 />
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

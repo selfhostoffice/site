@@ -68,7 +68,7 @@ for u in urls:
                 cands.append(rowdate(slug_row[s]))
     if u in mention: cands.append(mention[u])
     for pre, d in bumps:
-        if u.startswith(pre): cands.append(d)
+        if (u == pre) if pre == '/' else u.startswith(pre): cands.append(d)
     if cands: out[u] = max(cands)
     else: print('NO DATE', u, file=sys.stderr)
 json.dump(dict(sorted(out.items())), open('src/data/lastmod.json', 'w'), indent=1)

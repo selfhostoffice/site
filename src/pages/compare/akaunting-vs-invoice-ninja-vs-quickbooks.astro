@@ -55,6 +55,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Akaunting vs Invoice Ninja vs QuickBooks: what accounting software costs for 1, 3 and 10 people', dateModified: '2026-11-06', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/akaunting-vs-invoice-ninja-vs-quickbooks/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Akaunting vs Invoice Ninja vs QuickBooks (Nov 2026): cost for 1, 3 and 10 people" description="Prices read Nov 6, 2026: QuickBooks Essentials is $85/mo for 3 users, Invoice Ninja Enterprise $32, Akaunting Cloud Premium $24 yearly, and self-hosting either open-source app is about $14.40/mo for the server." schema={schema} crumbs={[['Home', '/'], ['Akaunting vs Invoice Ninja vs QuickBooks', '/compare/akaunting-vs-invoice-ninja-vs-quickbooks/']]}>
 <div class="wrap page-head prose">
@@ -157,4 +158,5 @@ const schema = [
   <p>Tracking stock too: <a href="/category/inventory/">open-source inventory management software compared</a>.</p>
   <p>Outgrowing accounting software: <a href="/alternatives/netsuite/">open-source NetSuite alternatives (ERPNext, Odoo) with 10-user costs</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

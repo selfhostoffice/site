@@ -79,6 +79,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Typeform vs HeyForm vs Formbricks vs Typebot: what forms cost at 100, 1,000 and 5,000 responses a month', datePublished: '2026-12-04', dateModified: '2026-12-04', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/typeform-vs-heyform-vs-formbricks-vs-typebot/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Typeform vs HeyForm vs Formbricks vs Typebot (Dec 2026): cost at 100 to 5,000 responses" description="Prices read Dec 4, 2026: at 1,000 responses a month Typeform Plus is $56, Typebot Starter $39, HeyForm Cloud $15. HeyForm and Typebot self-host on a small server; Formbricks v6 needs a bigger stack. Embed script sizes measured." schema={schema} crumbs={[['Home', '/'], ['Typeform vs HeyForm vs Formbricks vs Typebot', '/compare/typeform-vs-heyform-vs-formbricks-vs-typebot/']]}>
 <div class="wrap page-head prose">
@@ -188,4 +189,5 @@ const schema = [
   <p>Where forms usually feed: <a href="/compare/zapier-vs-n8n-vs-activepieces/">Zapier vs n8n vs Activepieces</a> for automation, <a href="/alternatives/hubspot/">open-source HubSpot alternatives</a> for a CRM.</p>
   <p>Picking a server: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

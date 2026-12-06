@@ -40,6 +40,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'n8n server requirements: what it used on my test install, and the server I’d buy', dateModified: '2026-10-27', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/pricing/n8n-server-requirements/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="n8n server requirements (Oct 2026): measured RAM, and what a self-host server costs" description="I installed n8n 2.44.7 and measured it: about 524 MB idle, 735 MB peak on a 300,000-row Code step. A 2 GiB server ($12/mo on DigitalOcean) is enough for most small teams. Checked Oct 27, 2026." schema={schema} crumbs={[['Home', '/'], ['n8n pricing', '/pricing/n8n/'], ['Server requirements', '/pricing/n8n-server-requirements/']]}>
 <div class="wrap page-head prose">
@@ -122,4 +123,5 @@ const schema = [
 >
   <p>Prices: <a href="/pricing/n8n/">n8n Cloud vs self-hosted</a> and <a href="/compare/n8n-vs-make/">n8n vs Make</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

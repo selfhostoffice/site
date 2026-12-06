@@ -49,6 +49,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Proton Mail vs Fastmail vs self-hosted Mailcow: what business email costs for 1, 5 and 10 people', dateModified: '2026-11-10', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/proton-vs-fastmail-vs-mailcow/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Proton Mail vs Fastmail vs Mailcow (Nov 2026): business email cost for 1, 5, 10 people" description={`Prices read Nov 10, 2026: Fastmail Standard $5/user/mo yearly, Proton Mail Essentials $6.99, and self-hosted Mailcow about ${f(cx33b)} a month for the whole server in Europe, if your host will open port 25.`} schema={schema} crumbs={[['Home', '/'], ['Proton vs Fastmail vs Mailcow', '/compare/proton-vs-fastmail-vs-mailcow/']]}>
 <div class="wrap page-head prose">
@@ -138,4 +139,5 @@ const schema = [
 <div class="sec-head"><h2>Related on SelfHost Office</h2></div>
 <p>Picking the server: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a>. Other email costs: <a href="/compare/mailchimp-vs-mailerlite-vs-listmonk-vs-mautic/">Mailchimp vs MailerLite vs listmonk vs Mautic</a>, <a href="/compare/ghost-vs-beehiiv-vs-listmonk/">Ghost vs beehiiv vs listmonk</a>. Team tools: <a href="/compare/mattermost-vs-slack/">Mattermost vs Slack</a>.</p>
 </div></section>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

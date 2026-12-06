@@ -1,0 +1,20 @@
+---
+import { GUIDES, catName } from '../lib/data';
+// cats: categories of the page it sits on. A guide is related when it shares a category (or the 'hosting' topic).
+// exclude: guide hrefs the page already links as its own "Cost guide" note.
+const { cats = [], exclude = [], max = 4, heading = 'Related cost guides' } = Astro.props;
+const here = Astro.url.pathname;
+const me = GUIDES.find(g => g.href === here);
+const want: string[] = me ? me.cats : cats;
+// ties rotate by page path so links spread across guides instead of always favouring the first ones
+const off = [...here].reduce((t, ch) => (t * 31 + ch.charCodeAt(0)) % 9973, 7);
+const scored = GUIDES.filter(g => g.href !== here && !exclude.includes(g.href))
+  .map((g, i) => ({ g, i, n: g.cats.filter(c => want.includes(c)).length }))
+  .filter(x => x.n > 0)
+  .sort((a, b) => b.n - a.n || ((a.i + off) % GUIDES.length) - ((b.i + off) % GUIDES.length))
+  .slice(0, max);
+---
+{scored.length > 0 && <section style="padding-top:0"><div class="wrap">
+  <div class="sec-head"><h2>{heading}</h2></div>
+  <ul class="guide-list">{scored.map(({ g }) => <li><a href={g.href}>{g.title}</a> <span class="muted small">prices checked {g.checked}</span></li>)}</ul>
+</div></section>}

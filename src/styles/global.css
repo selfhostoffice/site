@@ -141,3 +141,7 @@ code{font-family:var(--mono);background:var(--surface-2);padding:1px 5px;font-si
 .pick .tool{display:inline-flex;gap:8px;align-items:center;font:600 1.05rem var(--sans)}
 .pick .tool img{border-radius:2px}
 .pick .muted{margin:.4em 0 0}
+.guide-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:10px 40px}
+.guide-list li{padding:8px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.guide-list li a{font-weight:600}
+.guide-list li .muted{display:block;margin-top:2px}

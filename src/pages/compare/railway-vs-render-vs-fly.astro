@@ -51,6 +51,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Railway vs Render vs Fly.io: what it costs to host n8n, Umami, Vaultwarden and PocketBase', dateModified: '2026-11-02', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/railway-vs-render-vs-fly/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Railway vs Render vs Fly.io (Nov 2026): real cost for n8n, Umami, Vaultwarden" description="Prices read Nov 2, 2026 plus measured idle RAM and CPU of four self-hosted apps: running all four costs about $10.44/mo on Railway, $19.06 on Fly.io and $52.75 on Render. n8n alone: $5.51 vs $6.85 vs $25.25." schema={schema} crumbs={[['Home', '/'], ['Railway vs Render vs Fly.io', '/compare/railway-vs-render-vs-fly/']]}>
 <div class="wrap page-head prose">
@@ -149,4 +150,5 @@ const schema = [
   <p>Want your own server instead: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a>.</p>
   <p>Earlier tests: <a href="/compare/plausible-vs-umami-vs-google-analytics/">Plausible vs Umami</a>, <a href="/compare/bitwarden-vs-vaultwarden-vs-1password/">Bitwarden vs Vaultwarden</a>, <a href="/compare/pocketbase-vs-supabase-vs-appwrite/">PocketBase vs Supabase</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

@@ -53,6 +53,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'PocketBase vs Supabase vs Appwrite: what an app backend costs, cloud and self-hosted', dateModified: '2026-11-01', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/pocketbase-vs-supabase-vs-appwrite/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="PocketBase vs Supabase vs Appwrite (Nov 2026): real cost, cloud and self-hosted" description="Prices read Nov 1, 2026 and a PocketBase test: at 150K users Supabase Pro is about $187.50/mo, Appwrite Pro about $33.70, PocketBase on a 2 GB server $14.40. Measured PocketBase RAM: 39 MB empty." schema={schema} crumbs={[['Home', '/'], ['PocketBase vs Supabase vs Appwrite', '/compare/pocketbase-vs-supabase-vs-appwrite/']]}>
 <div class="wrap page-head prose">
@@ -165,4 +166,5 @@ const schema = [
   <p>More options: <a href="/alternatives/firebase/">open-source Firebase alternatives</a>.</p>
   <p>Picking a server: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

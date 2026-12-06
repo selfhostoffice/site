@@ -73,6 +73,7 @@ const pickTool = pick && items.find(l => l.slug === pick.slug);
 const maxStars = Math.max(...items.map(l => l.stars)); const minAge = Math.min(...items.map(daysSincePush));
 const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: `Open-source alternatives to ${name}`, itemListElement: items.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/tool/${l.slug}/`, Astro.site).toString(), name: l.name })) };
 const fetched = fmtDate(items[0].fetchedAt);
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title={O?.title ?? `${items.length} open-source alternatives to ${name} (self-hosted, compared)`} description={O?.description ?? `Compare ${items.map(l => l.name).join(', ')}: self-hostable open-source alternatives to ${name}, side by side on license, stars and activity.`} schema={schema} crumbs={[['Home', '/'], ['Alternatives', '/#alternatives'], [name, `/alternatives/${slugify(name)}/`]]}>
 <div class="wrap page-head"><span class="eyebrow">{catName(cat)}</span><h1>{O?.h1 ?? `Open-source alternatives to ${name}`}</h1>
@@ -115,4 +116,5 @@ const fetched = fmtDate(items[0].fetchedAt);
 {name === 'Salesforce' && <div class="wrap"><p class="note"><b>Smaller team?</b> <a href="/alternatives/hubspot/">Open-source HubSpot alternatives</a>: EspoCRM, Twenty, Frappe CRM and Krayin, with cost for 5 users.</p></div>}
 {name === 'Asana' && <div class="wrap"><p class="note"><b>Need Gantt charts and dependencies?</b> <a href="/alternatives/microsoft-project/">Open-source Microsoft Project alternatives</a>: OpenProject, GanttProject and Redmine, with cost for 10 users.</p></div>}
 {guides.length > 0 && <div class="wrap">{guides.map(g => <p class="note"><b>Cost guide:</b> <a href={g.href}>{g.title}</a> (prices checked {g.checked})</p>)}</div>}
+<RelatedGuides cats={[...new Set(items.map(l => l.category))]} exclude={guides.map(g => g.href)}/>
 </Base>

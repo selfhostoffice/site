@@ -49,6 +49,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Calendly vs Cal.com vs Cal.diy: what scheduling costs for 1, 5, 10 and 25 people', dateModified: '2026-11-12', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/calendly-vs-cal-com-vs-cal-diy/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Calendly vs Cal.com vs Cal.diy (Nov 2026): cost for 1, 5, 10 and 25 people" description={`Prices read Nov 12, 2026: Calendly Teams is $16/seat/mo and Cal.com Teams $12/user/mo, both billed yearly. Ten people pay ${f(yr(10, CY.teams))} vs ${f(yr(10, K.teams))} a year. Where self-hosting Cal.diy fits, and where it doesn’t.`} schema={schema} crumbs={[['Home', '/'], ['Calendly vs Cal.com vs Cal.diy', '/compare/calendly-vs-cal-com-vs-cal-diy/']]}>
 <div class="wrap page-head prose">
@@ -155,4 +156,5 @@ const schema = [
 >
   <p><a href={`/tool/${cal.slug}/`}>Cal.diy listing</a>, <a href={`/tool/${ea.slug}/`}>Easy!Appointments listing</a>, <a href="/pricing/cal-com/">Cal.com pricing in detail</a>, and <a href="/alternatives/calendly/">every Calendly alternative we list</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

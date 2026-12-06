@@ -50,6 +50,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Hetzner vs DigitalOcean vs Vultr for self-hosting: what 2, 4 and 8 GB cost', dateModified: '2026-10-28', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/hetzner-vs-digitalocean-vs-vultr/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Hetzner vs DigitalOcean vs Vultr (Oct 2026): what a self-hosting server costs" description="Prices read Oct 28, 2026: 4 GB costs $24 at DigitalOcean, $20–24 at Vultr, about $6.68 at Hetzner in Europe but about $36 at Hetzner’s US locations. Bandwidth, backups and the server I’d pick." schema={schema} crumbs={[['Home', '/'], ['Hetzner vs DigitalOcean vs Vultr', '/compare/hetzner-vs-digitalocean-vs-vultr/']]}>
 <div class="wrap page-head prose">
@@ -129,4 +130,5 @@ const schema = [
 <h2>FAQ</h2>
 {faq.map(x => <><h3>{x.q}</h3><p>{x.a}</p></>)}
 </div></section>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>

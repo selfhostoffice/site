@@ -51,6 +51,7 @@ const schema = [
   { '@context': 'https://schema.org', '@type': 'Article', headline: 'Plausible vs Umami vs Google Analytics: what web analytics costs at 10K to 5M pageviews', dateModified: '2026-11-01', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/plausible-vs-umami-vs-google-analytics/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
+import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
 <Base title="Plausible vs Umami vs Google Analytics (Nov 2026): real cost at 10K to 5M pageviews" description="Prices read Nov 1, 2026 and an Umami test install: at 1M pageviews/mo Plausible Starter is $69, Umami Cloud $20, self-hosted Umami about $14.40, GA4 $0. Measured Umami RAM: 223 MB idle." schema={schema} crumbs={[['Home', '/'], ['Plausible vs Umami vs Google Analytics', '/compare/plausible-vs-umami-vs-google-analytics/']]}>
 <div class="wrap page-head prose">
@@ -164,4 +165,5 @@ const schema = [
   <p>More options: <a href="/alternatives/google-analytics/">open-source Google Analytics alternatives</a>.</p>
   <p>Picking a server: <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a>.</p>
 </OnSelfHost>
+<RelatedGuides heading="More cost guides" max={5}/>
 </Base>
