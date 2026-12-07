@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import Icon from '../../components/Icon.astro'; import FeaturedSlot from '../../components/FeaturedSlot.astro'; import ZendeskGuide from '../../components/alt/ZendeskGuide.astro'; import GoogleAnalyticsGuide from '../../components/alt/GoogleAnalyticsGuide.astro'; import NetSuiteGuide from '../../components/alt/NetSuiteGuide.astro'; import ConfluenceGuide from '../../components/alt/ConfluenceGuide.astro'; import MicrosoftProjectGuide from '../../components/alt/MicrosoftProjectGuide.astro'; import HubSpotGuide from '../../components/alt/HubSpotGuide.astro'; import QuickBooksGuide from '../../components/alt/QuickBooksGuide.astro'; import MailchimpGuide from '../../components/alt/MailchimpGuide.astro';
+import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import Icon from '../../components/Icon.astro'; import FeaturedSlot from '../../components/FeaturedSlot.astro'; import ZendeskGuide from '../../components/alt/ZendeskGuide.astro'; import GoogleAnalyticsGuide from '../../components/alt/GoogleAnalyticsGuide.astro'; import NetSuiteGuide from '../../components/alt/NetSuiteGuide.astro'; import ConfluenceGuide from '../../components/alt/ConfluenceGuide.astro'; import MicrosoftProjectGuide from '../../components/alt/MicrosoftProjectGuide.astro'; import HubSpotGuide from '../../components/alt/HubSpotGuide.astro'; import QuickBooksGuide from '../../components/alt/QuickBooksGuide.astro'; import MailchimpGuide from '../../components/alt/MailchimpGuide.astro'; import AcrobatGuide from '../../components/alt/AcrobatGuide.astro';
 import { listings, products, slugify, catName, licLabel, licFamily, kfmt, fmtDate, activityLabel, activity, avatar, daysSincePush, GUIDES } from '../../lib/data';
 export function getStaticPaths() { return products.map(p => ({ params: { p: slugify(p) }, props: { name: p } })); }
 const { name } = Astro.props; const items = listings.filter(l => l.replaces === name); const guides = GUIDES.filter(g => items.some(l => g.tools.includes(l.slug)));
@@ -60,6 +60,12 @@ const OVR: Record<string, { title: string; description: string; h1: string; intr
     h1: 'Open-source QuickBooks alternatives',
     intro: 'Free, self-hostable accounting software that can replace QuickBooks Online for a small business, with what each costs for 3 users hosted and on your own server next to QuickBooks’ own plans',
   },
+  'Adobe Acrobat': {
+    title: 'Open-source Adobe Acrobat alternatives: Stirling-PDF and free desktop tools, cost compared (2026)',
+    description: 'Stirling-PDF, SumatraPDF, PDFsam Basic, PDF Arranger and Paperless-ngx as Adobe Acrobat and Adobe Reader replacements: monthly cost for 5 users vs Acrobat Standard, Pro and Studio, OCR, Docker image sizes I checked, prices read Dec 7, 2026.',
+    h1: 'Open-source Adobe Acrobat alternatives',
+    intro: 'Free, open-source tools that can replace Adobe Acrobat and Adobe Reader, from a self-hosted PDF toolbox for the whole office to small desktop apps, with what 5 people pay per month next to Adobe’s own plans',
+  },
   Mailchimp: {
     title: 'Open-source Mailchimp alternatives: listmonk, Mautic, Keila and 3 more, cost compared (2026)',
     description: 'listmonk, Mautic, Keila, SendPortal, phpList and BillionMail as Mailchimp replacements: monthly cost at 2,500, 10,000 and 50,000 contacts, how to move your list out of Mailchimp, Docker image and release activity I checked. Prices read Dec 2, 2026.',
@@ -113,6 +119,7 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 {name === 'HubSpot' && <HubSpotGuide/>}
 {name === 'QuickBooks' && <QuickBooksGuide/>}
 {name === 'Mailchimp' && <MailchimpGuide/>}
+{name === 'Adobe Acrobat' && <AcrobatGuide/>}
 {name === 'Salesforce' && <div class="wrap"><p class="note"><b>Smaller team?</b> <a href="/alternatives/hubspot/">Open-source HubSpot alternatives</a>: EspoCRM, Twenty, Frappe CRM and Krayin, with cost for 5 users.</p></div>}
 {name === 'Asana' && <div class="wrap"><p class="note"><b>Need Gantt charts and dependencies?</b> <a href="/alternatives/microsoft-project/">Open-source Microsoft Project alternatives</a>: OpenProject, GanttProject and Redmine, with cost for 10 users.</p></div>}
 {guides.length > 0 && <div class="wrap">{guides.map(g => <p class="note"><b>Cost guide:</b> <a href={g.href}>{g.title}</a> (prices checked {g.checked})</p>)}</div>}
