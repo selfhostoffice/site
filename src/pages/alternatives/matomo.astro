@@ -1,0 +1,125 @@
+---
+import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import RelatedGuides from '../../components/RelatedGuides.astro';
+import { listings, fmtDate, licLabel } from '../../lib/data';
+const CHECKED = 'Dec 8, 2026';
+const ECB = 1.0865; // ECB eurofxref USD per EUR, time=2026-12-07
+const eur = (n: number) => Math.round(n * ECB * 100) / 100;
+const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const get = (slug: string) => listings.find(l => l.slug === slug);
+const S = {
+  mt: 'https://matomo.org/pricing/',
+  mtReq: 'https://matomo.org/faq/on-premise/matomo-requirements/',
+  pl: 'https://plausible.io/#pricing',
+  um: 'https://umami.is/pricing',
+  ry: 'https://www.rybbit.io/pricing',
+  op: 'https://openpanel.dev/pricing',
+  gc: 'https://www.goatcounter.com/',
+  ecb: 'https://www.ecb.europa.eu/stats/eurofxref/eurofxref-daily.xml',
+};
+// Read Dec 8, 2026, ~1 AM CT.
+// Matomo Cloud (schema.org Offer data on matomo.org/pricing, excl. tax, monthly): 50k EUR 22 / $26, 100k EUR 38 / $42, 300k EUR 75 / $85, 600k EUR 118 / $139, 1M EUR 172 / $204, 2M EUR 334 / $399. Raw data retention 24 months, reports forever, GA importer, free trial without card.
+// Matomo On-Premise: Community free; plugin bundles Team EUR 275 monthly / from EUR 230/mo (annual), up to 4 users; Business from EUR 1,209/mo; Enterprise from EUR 2,834/mo.
+// Matomo requirements FAQ: Matomo 5: PHP 8, MySQL 5.5+ or MariaDB; Matomo 6.0.0: PHP 8.1+, MySQL 8.0+ / MariaDB 10.6+. <=100K pageviews: 2 CPU, 2 GB RAM, 50 GB SSD; <=1M: 4 CPU, 8 GB, 250 GB; >1M actions: two servers recommended.
+// Plausible volumesWithPrices (monthly; yearly = 10x): 100k $19/$29/$39, 1M $69/$104/$139.
+// Umami: Hobby $0 (100K events, 1 site, 6 months), Pro $20 (1M events, $0.00003 extra, 2 years), Business $200 (10M).
+// Rybbit: Standard $13, Pro $26 per month at 100K pageviews, billed annually (only that slider position is in the HTML).
+// OpenPanel: 100K events $20/mo or $200/yr, 1M $90 / $900; self-host free; free Cloud for OSS up to 2.5M events.
+// From earlier nights (not re-read tonight): script gzip bytes Nov 28 (GoatCounter 3,385, Plausible 1,283, Umami 4,226, OpenPanel 3,399, Rybbit 12,118); Matomo matomo.js my gzip -9 22,137 B (Nov 19); Docker Hub sizes Nov 19/28; GoatCounter.com free 'for reasonable use' and Rybbit/OpenPanel server sizes (Nov 28).
+const rows = [
+  { slug: 'matomo-org--matomo', name: 'Matomo (what you have)', best: 'GA-style depth: goals, ecommerce, custom dimensions', h100: '€38 ≈ ' + money(eur(38)), h1m: '€172 ≈ ' + money(eur(172)), server: '2 CPU, 2 GB, 50 GB SSD (vendor, up to 100K pageviews)', stack: 'PHP + MySQL/MariaDB', script: '22.1 KB' },
+  { slug: 'plausible--analytics', name: 'Plausible', best: 'One clean traffic dashboard', h100: '$19 (Starter)', h1m: '$69 (Starter)', server: '2 GB RAM (vendor)', stack: 'Elixir + PostgreSQL + ClickHouse', script: '1.3 KB' },
+  { slug: 'umami-software--umami', name: 'Umami', best: 'Free hosted for one site, easy to self-host', h100: '$0 (Hobby, 1 site) or $20', h1m: '$20 (Pro)', server: '406 MB peak in my test, plus Postgres', stack: 'Node + PostgreSQL', script: '4.2 KB' },
+  { slug: 'arp242--goatcounter', name: 'GoatCounter', best: 'Smallest install, basic counts', h100: '$0 (“reasonable use”)', h1m: 'UNCONFIRMED', server: 'UNCONFIRMED (17.9 MB image)', stack: 'Go', script: '3.4 KB' },
+  { slug: 'rybbit-io--rybbit', name: 'Rybbit', best: 'Funnels and journeys at a low price', h100: '$13 (Standard, billed yearly)', h1m: 'UNCONFIRMED', server: '2 GB or more (vendor), 6 containers', stack: 'TypeScript + ClickHouse', script: '12.1 KB' },
+  { slug: 'openpanel-dev--openpanel', name: 'OpenPanel', best: 'Web plus product analytics, every feature on every plan', h100: '$20', h1m: '$90', server: '4 GB or more (vendor)', stack: 'TypeScript, Docker Compose', script: '3.4 KB' },
+].map(r => ({ ...r, l: get(r.slug) }));
+const alts = rows.slice(1).map(r => r.l).filter(Boolean);
+const fetched = rows.find(r => r.l)?.l?.fetchedAt;
+const faq = [
+  { q: 'What is the best open-source alternative to Matomo?', a: 'For most small sites, Plausible: a 1.3 KB script, one dashboard, and $19 a month hosted at 100K pageviews, against Matomo Cloud at €38 (about ' + money(eur(38)) + '). If you want it free, Umami Cloud’s Hobby plan covers one site up to 100K events, and Umami is the easiest of these to run yourself. If you use Matomo’s funnels and goals, look at Rybbit or OpenPanel first.' },
+  { q: 'Is Matomo free?', a: 'Matomo On-Premise is free to download and run with unlimited users and hits. The paid parts are Matomo Cloud (from €22 a month for 50,000 hits, read ' + CHECKED + ') and premium plugins on your own server: the Team bundle with funnels, heatmaps, session recording and form analytics is €275 a month on monthly billing or from €230 a month yearly, for up to 4 users.' },
+  { q: 'What server does Matomo need?', a: 'Matomo’s requirements page asks for PHP 8 and MySQL 5.5+ or MariaDB on Matomo 5, and PHP 8.1+ with MySQL 8.0+ or MariaDB 10.6+ on Matomo 6. Its sizing advice is 2 CPU, 2 GB RAM and a 50 GB SSD for up to 100,000 pageviews a month, 4 CPU, 8 GB and 250 GB for up to 1 million, and two servers above that.' },
+  { q: 'Which Matomo alternative has the smallest tracking script?', a: 'Plausible, at 1,283 bytes compressed when I measured it on Nov 28. GoatCounter and OpenPanel were about 3.4 KB, Umami 4.2 KB and Rybbit 12.1 KB. Matomo’s matomo.js came to 22.1 KB after I gzipped it myself; your server’s compression may differ a little.' },
+  { q: 'Is Plausible cheaper than Matomo?', a: 'Hosted, yes, at the levels I checked: $19 vs €38 (about ' + money(eur(38)) + ') at 100K, and $69 vs €172 (about ' + money(eur(172)) + ') at 1M, both on monthly billing. Matomo counts hits, which include events, and Plausible counts pageviews, so the units aren’t identical. Self-hosted, both cost only the server.' },
+  { q: 'Can I move my Matomo history to Plausible or Umami?', a: 'I didn’t find a Matomo importer on any page I read tonight. Plausible documents a Google Analytics importer, and Umami lists “data import” on paid plans without saying from what. Treat it as UNCONFIRMED and plan on keeping your old Matomo install read-only if you need the history.' },
+];
+const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Open-source alternatives to Matomo', itemListElement: alts.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/tool/${l!.slug}/`, Astro.site).toString(), name: l!.name })) };
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="Matomo alternatives: 5 open-source analytics tools compared (2026)" description={'Plausible, Umami, GoatCounter, Rybbit and OpenPanel as Matomo alternatives: hosted price at 100K and 1M, server needs, tracking script size, prices read ' + CHECKED + '.'} schema={schema} crumbs={[['Home', '/'], ['Alternatives', '/#alternatives'], ['Matomo', '/alternatives/matomo/']]}>
+<div class="wrap page-head"><span class="eyebrow">Analytics</span><h1>Matomo alternatives</h1>
+<p class="muted">Matomo is already open source, so people looking for a Matomo alternative usually want one of three things: a lighter script, less PHP and MySQL to look after, or a cheaper hosted plan. Here are five open-source tools I’d look at, with what each costs and what it needs.</p></div>
+<section style="padding-top:6px"><div class="wrap prose">
+<p class="note"><b>Checked on {CHECKED}.</b> GitHub numbers refresh nightly{fetched && <> (last fetch {fmtDate(fetched)})</>}. Prices are from each vendor’s pricing page that night, before tax. Matomo prices are in euros, converted at the ECB rate of {ECB} USD per EUR (<a href={S.ecb} rel="nofollow">ECB reference rate</a>, 2026-12-07); Matomo’s own page data also lists US prices ($42 at 100K hits, $204 at 1M). <b>Disclosure:</b> no affiliate links on this page. None of these vendors pay us. <a href="/disclosure/">How this site makes money</a>.</p>
+
+<h2>The short version</h2>
+<ul>
+  <li><b>You only open Matomo for visitors, sources and top pages:</b> <a href="/tool/plausible--analytics/">Plausible</a>. Smallest script I measured, and half Matomo Cloud’s price at 100K.</li>
+  <li><b>You want it free:</b> <a href="/tool/umami-software--umami/">Umami</a>. Free hosted for one site under 100K events, and the lightest of these to self-host in my own test.</li>
+  <li><b>You want the least to install:</b> <a href="/tool/arp242--goatcounter/">GoatCounter</a>. A single Go program in a 17.9 MB image, with basic counts and not much else.</li>
+  <li><b>You use Matomo’s funnels and goals:</b> <a href="/tool/rybbit-io--rybbit/">Rybbit</a> or <a href="/tool/openpanel-dev--openpanel/">OpenPanel</a>. Both include funnels on their cheapest hosted plan; on Matomo On-Premise, funnels are part of the paid Team bundle.</li>
+  <li><b>You use ecommerce reports, custom dimensions or the WordPress plugin heavily:</b> stay on Matomo. None of the five tries to match it there.</li>
+</ul>
+
+<h2>Matomo and five alternatives, compared</h2>
+</div>
+<div class="wrap"><div class="compare-wrap"><table class="compare">
+<thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Hosted, 100K/mo</th><th scope="col">Hosted, 1M/mo</th><th scope="col">Self-hosted server</th><th scope="col">Stack</th><th scope="col">Script (compressed)</th><th scope="col">License</th><th scope="col">Last push</th></tr></thead>
+<tbody>
+{rows.map(r => <tr>
+  <th scope="row">{r.l ? <a href={'/tool/' + r.slug + '/'}>{r.name}</a> : r.name}</th>
+  <td>{r.best}</td>
+  <td><span class="usd">{r.h100}</span></td>
+  <td><span class="usd">{r.h1m}</span></td>
+  <td>{r.server}</td>
+  <td>{r.stack}</td>
+  <td>{r.script}</td>
+  <td>{r.l ? licLabel(r.l.license) : '?'}</td>
+  <td>{r.l ? fmtDate(r.l.lastPush) : '?'}</td>
+</tr>)}
+</tbody></table></div>
+<p class="note">Hosted prices are monthly billing unless marked, read {CHECKED}: <a href={S.mt} rel="nofollow">Matomo Cloud</a> (counts “hits”, which include events; 2 months free on annual), <a href={S.pl} rel="nofollow">Plausible</a> (yearly is 10 months’ price), <a href={S.um} rel="nofollow">Umami</a>, <a href={S.ry} rel="nofollow">Rybbit</a> (its page shows only yearly-billed prices at 100K, so the 1M price is UNCONFIRMED), <a href={S.op} rel="nofollow">OpenPanel</a> (counts events; yearly is 10 months’ price). GoatCounter’s hosted service says it’s free for reasonable use (<a href={S.gc} rel="nofollow">goatcounter.com</a>, read Nov 28, not re-read tonight); I didn’t find a stated limit, so 1M is UNCONFIRMED. Server column is each vendor’s stated minimum, except Umami (my install on Nov 1) and Matomo (its <a href={S.mtReq} rel="nofollow">requirements page</a>). GoatCounter’s RAM needs: UNCONFIRMED. Script sizes were measured on Nov 28 (Matomo on Nov 19), not tonight.</p>
+</div>
+
+<div class="wrap prose">
+<h2>What Matomo itself costs</h2>
+<p>It’s worth pricing what you’re leaving before you move. Read {CHECKED}:</p>
+<ul>
+  <li><b>On your own server:</b> free, unlimited users and hits. Matomo recommends 2 CPU, 2 GB RAM and 50 GB of SSD for up to 100,000 pageviews a month, and 4 CPU, 8 GB and 250 GB for up to 1 million (<a href={S.mtReq} rel="nofollow">requirements</a>). Matomo 6 raises the floor to PHP 8.1 and MySQL 8.0 or MariaDB 10.6.</li>
+  <li><b>Premium plugins on your own server:</b> the Team bundle (custom reports, funnels, heatmaps and session recording, form analytics, among others) is €275 a month on monthly billing, about {money(eur(275))}, or from €230 a month on yearly, about {money(eur(230))}, for up to 4 users. Business starts at €1,209 a month.</li>
+  <li><b>Matomo Cloud:</b> €22 at 50K hits, €38 at 100K, €75 at 300K, €172 at 1M (about {money(eur(22))}, {money(eur(38))}, {money(eur(75))} and {money(eur(172))}). Raw data is kept 24 months and reports forever, and the plan includes the Google Analytics importer.</li>
+</ul>
+<p>So if you self-host the free version and don’t buy plugins, the only saving from switching is the server and your time. The money argument is strongest if you pay for Matomo Cloud or the Team bundle.</p>
+
+<h2>My picks, and why</h2>
+<ul>
+  <li><b>Best for most small business sites: Plausible.</b> If you mostly look at visitors, sources and pages, Plausible gives you that on one screen with a script about 6% the size of Matomo’s. The catch: self-hosted it needs PostgreSQL and ClickHouse, which is more moving parts than Matomo’s PHP and MySQL, not fewer.</li>
+  <li><b>Best free option: Umami.</b> MIT licensed, Node and PostgreSQL only, and it stayed under 1 GB of RAM in my test even during a burst of about 420 pageviews a second. Umami Cloud Pro at $20 covers 1M events, where Matomo Cloud is €172.</li>
+  <li><b>Smallest to run: GoatCounter.</b> Its Docker image is 17.9 MB, against 205.2 MB for Matomo’s Apache image. It does counts, referrers and pages, and that’s about it. The repo was last pushed {get('arp242--goatcounter') ? fmtDate(get('arp242--goatcounter')!.lastPush) : 'n/a'}, so it moves slower than the others.</li>
+  <li><b>If you need funnels without paying Matomo’s plugin price: Rybbit.</b> Funnels, goals and journeys are on the $13 Standard plan (100K pageviews, billed yearly). Its script is the biggest of the five at 12.1 KB, still about half of Matomo’s.</li>
+  <li><b>If you also track an app: OpenPanel.</b> Every feature is on every plan and you pay only by events: $20 at 100K, $90 at 1M. Self-hosting wants 4 GB or more.</li>
+</ul>
+
+<h2>Honest limits</h2>
+<ul>
+  <li>I didn’t install any of these tonight. Prices and Matomo’s requirements were read tonight; script sizes, image sizes and the Umami memory figures are from earlier nights (dates above).</li>
+  <li>Hits, pageviews and events aren’t the same unit across vendors, so treat the 100K and 1M columns as a guide.</li>
+  <li>I haven’t moved data out of Matomo into any of these, and I didn’t find a documented Matomo importer for them.</li>
+  <li>Euro prices exclude tax, and your card’s exchange rate won’t be exactly the ECB rate.</li>
+  <li>Server costs leave out a domain and your time on updates and backups. For what a 2, 4 or 8 GB server costs, see <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a>.</li>
+</ul>
+
+<h2>FAQ</h2>
+{faq.map(x => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+
+<h2>Related</h2>
+<ul>
+  <li><a href="/category/analytics/">Open-source web analytics compared</a> (all seven analytics tools on this site)</li>
+  <li><a href="/alternatives/google-analytics/">Open-source Google Analytics alternatives</a></li>
+  <li><a href="/compare/plausible-vs-umami-vs-google-analytics/">Plausible vs Umami vs Google Analytics, with my Umami test</a></li>
+</ul>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Each one, briefly</h2></div><div class="grid">{alts.map(l => <Card l={l!}/>)}</div></div></section>
+<RelatedGuides cats={['analytics']}/>
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Base>
