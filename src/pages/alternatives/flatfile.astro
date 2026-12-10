@@ -1,0 +1,104 @@
+---
+import Base from '../../layouts/Base.astro'; import RelatedGuides from '../../components/RelatedGuides.astro';
+const CHECKED = 'Dec 10, 2026';
+const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const S = {
+  ff: 'https://flatfile.com/pricing/',
+  im: 'https://impler.io/pricing',
+  imGh: 'https://github.com/implerhq/impler.io',
+  imLocal: 'https://docs.impler.io/community/run-impler-locally',
+  tf: 'https://github.com/tableflowhq/csv-import',
+  ic: 'https://github.com/importcsv/importcsv',
+  icDocs: 'https://docs.importcsv.com',
+  rsi: 'https://github.com/UgnisSoftware/react-spreadsheet-import',
+};
+// Read Dec 10, 2026, ~1 AM CT, USD.
+// Flatfile pricing page: no prices; "based on your team's project volume", no per-seat charge, dev/test usage free, sales call to get a quote. SSO/SAML and self-managed deployments listed under enterprise.
+// Impler hosted: Starter $0, 2,500 rows/mo, then $1 per 10K; Growth $35/mo billed $420/yr ($42 monthly), 50,000 rows, then $0.70 per 10K, 4 team members;
+//   Scale $75/mo billed $900/yr, 150,000 rows, then $0.50 per 10K, 10 team members. Managed on-premise setup $500/yr. FAQ: they don't stop imports over quota.
+// GitHub (API search, Dec 10 ~1 AM CT): tableflowhq/csv-import 1,787 stars, MIT, last push 2025-10-21; implerhq/impler.io 297, MIT, 2026-09-01;
+//   UgnisSoftware/react-spreadsheet-import 561, MIT, 2026-02-23; importcsv/importcsv 111, frontend MIT + backend AGPL-3.0 (README badges), 2026-03-15.
+// npm (npm view, Dec 10): csv-import-react 1.0.18, unpacked 21.5 MB, last publish 2025-10-21; @impler/react 1.10.0, 21.5 KB (loader; widget served by Impler), 2026-02-27;
+//   @importcsv/react 0.6.1, 10.8 MB, 2026-03-15, peers react + preact + zod; react-spreadsheet-import 4.7.1, 282 KB, 2024-08-23, built on Chakra UI.
+const imCost = (rows: number, base: number, incl: number, per10k: number) => base + Math.max(0, rows - incl) / 10000 * per10k;
+const vols = [10000, 100000, 500000];
+const imBest = (r: number) => Math.min(imCost(r, 0, 2500, 1), imCost(r, 35, 50000, 0.7), imCost(r, 75, 150000, 0.5));
+const rows = [
+  { name: 'Flatfile (what you have)', href: S.ff, kind: 'Hosted platform, quote only', c: vols.map(() => 'Quote only'), lic: 'Proprietary', stars: 'n/a', push: 'n/a', npm: 'n/a' },
+  { name: 'Impler', href: S.imGh, kind: 'Import widget + backend; hosted or self-hosted', c: vols.map(v => money(Math.round(imBest(v) * 100) / 100) + ' hosted'), lic: 'MIT', stars: '297', push: 'Sep 1, 2026', npm: '21.5 KB (loader)' },
+  { name: 'ImportCSV', href: S.ic, kind: 'React component; optional backend with OpenAI mapping', c: vols.map(() => '$0 (local mode)'), lic: 'MIT front end, AGPL-3.0 back end', stars: '111', push: 'Mar 15, 2026', npm: '10.8 MB' },
+  { name: 'CSV Import (TableFlow)', href: S.tf, kind: 'React/JS modal, runs in the browser', c: vols.map(() => '$0'), lic: 'MIT', stars: '1,787', push: 'Oct 21, 2025', npm: '21.5 MB' },
+  { name: 'react-spreadsheet-import', href: S.rsi, kind: 'React component on Chakra UI', c: vols.map(() => '$0'), lic: 'MIT', stars: '561', push: 'Feb 23, 2026', npm: '282 KB' },
+];
+const faq = [
+  { q: 'What is the best open-source Flatfile alternative?', a: 'For most SaaS teams that want Flatfile’s embedded importer without the sales call, Impler: MIT licensed, a guided widget with validation, Excel templates and webhooks, and a hosted plan with public prices if you don’t want to run it. If all you need is a mapping-and-validation modal inside a React app, react-spreadsheet-import or ImportCSV in local mode do it with no server at all.' },
+  { q: 'How much does Flatfile cost?', a: 'Flatfile doesn’t publish prices. Its pricing page, read ' + CHECKED + ', says pricing is based on your project volume, users are not charged per seat, development and test usage is free, and you book a call to get a quote. I can’t give you a number, and any number you see quoted elsewhere is not from Flatfile’s own page.' },
+  { q: 'Is there a free Flatfile alternative?', a: 'Yes. CSV Import (TableFlow), react-spreadsheet-import and ImportCSV’s local mode are MIT-licensed front-end components that parse the file in the user’s browser, so there is nothing to pay and no server to run. Impler is free to self-host and has a free hosted Starter plan with 2,500 rows a month.' },
+  { q: 'Can I self-host Impler?', a: 'The code is MIT licensed on GitHub and Impler documents how to run it locally. I haven’t installed it, so what a production self-hosted setup needs (database, storage, server size) is UNCONFIRMED here. Impler also sells a managed setup on your own servers for $500 a year.' },
+  { q: 'Do these handle Excel files, not just CSV?', a: 'Per their READMEs: CSV Import (TableFlow) takes CSV, TSV and XLS/XLSX; react-spreadsheet-import takes XLS, XLSX and CSV; ImportCSV takes CSV and Excel; Impler takes CSV and Excel and can generate an Excel template for your users.' },
+  { q: 'Do any of them do AI column mapping like Flatfile?', a: 'ImportCSV does in its backend mode: it sends column names and sample rows to OpenAI and returns mapping suggestions, which means your users’ sample data leaves your server. The others match columns with rules and alternate names you define (react-spreadsheet-import calls them alternateMatches, TableFlow suggested_mappings).' },
+];
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="Flatfile alternatives: 4 open-source CSV importers compared (2026)" description={'Open-source Flatfile alternatives: Impler, ImportCSV, CSV Import (TableFlow) and react-spreadsheet-import, with license, maintenance, package size and what Impler’s hosted plans cost, read ' + CHECKED + '.'} crumbs={[['Home', '/'], ['Alternatives', '/#alternatives'], ['Flatfile', '/alternatives/flatfile/']]}>
+<div class="wrap page-head"><span class="eyebrow">Developer tools</span><h1>Flatfile alternatives</h1>
+<p class="muted">Flatfile is a hosted data-import platform: you embed it, your customers upload a spreadsheet, it maps and validates the columns, and your app gets clean rows. It doesn’t list prices, so the first step is a sales call. If you’re building a “import your contacts from CSV” screen and want something you can install today, here are four open-source options, what each one actually is, and where it falls short.</p></div>
+<section style="padding-top:6px"><div class="wrap prose">
+<p class="note"><b>Checked on {CHECKED}.</b> Stars, licenses and last-push dates are from GitHub that night; package sizes and publish dates from npm. Flatfile and Impler prices are from their pricing pages that night, in US dollars, before tax. <b>Disclosure:</b> no affiliate links on this page. Flatfile, Impler, ImportCSV, TableFlow and Ugnis don’t pay us. <a href="/disclosure/">How this site makes money</a>. None of these four is in this site’s directory yet, so the links go to GitHub.</p>
+
+<h2>The short version</h2>
+<ul>
+  <li><b>You want the closest thing to Flatfile (widget, validation, webhooks, a dashboard):</b> <a href={S.imGh} rel="nofollow">Impler</a>. Self-host it, or use the hosted version, which starts free at 2,500 rows a month.</li>
+  <li><b>You want a React modal and no backend:</b> <a href={S.rsi} rel="nofollow">react-spreadsheet-import</a> if you already use Chakra UI, <a href={S.ic} rel="nofollow">ImportCSV</a> in local mode if you don’t.</li>
+  <li><b>You want AI column mapping and can send sample rows to OpenAI:</b> ImportCSV’s backend mode.</li>
+  <li><b>You need Flatfile’s migration-project features</b> (multi-step approvals, audit trails, collaborative cleanup across a team): none of these covers that. They are importers, not migration workspaces.</li>
+</ul>
+
+<h2>Flatfile and four alternatives</h2>
+</div>
+<div class="wrap"><div class="compare-wrap"><table class="compare">
+<thead><tr><th scope="col">Tool</th><th scope="col">What it is</th>{vols.map(v => <th scope="col">{v.toLocaleString('en-US')} rows/mo</th>)}<th scope="col">License</th><th scope="col">Stars</th><th scope="col">Last push</th><th scope="col">npm unpacked</th></tr></thead>
+<tbody>
+{rows.map(r => <tr>
+  <th scope="row"><a href={r.href} rel="nofollow">{r.name}</a></th>
+  <td>{r.kind}</td>
+  {r.c.map(c => <td><span class="usd">{c}</span></td>)}
+  <td>{r.lic}</td><td>{r.stars}</td><td>{r.push}</td><td>{r.npm}</td>
+</tr>)}
+</tbody></table></div>
+<p class="note">Read {CHECKED}. Impler figures are its free Starter plan plus overage at $1 per 10,000 rows, by my math from <a href={S.im} rel="nofollow">its pricing page</a>: {money(imCost(10000, 0, 2500, 1))} at 10,000 rows, {money(imCost(100000, 0, 2500, 1))} at 100,000 and {money(imCost(500000, 0, 2500, 1))} at 500,000. That is the cheapest hosted route at every volume here, oddly: Growth at 100,000 rows is $35 plus 5 × $0.70 = {money(imCost(100000, 35, 50000, 0.7))}, and Scale at 500,000 is $75 plus 35 × $0.50 = {money(imCost(500000, 75, 150000, 0.5))} (annual billing). What the paid plans buy is team seats (Starter lists 0 team members, Growth 4, Scale 10), better support and features like custom code validation; check the plan table for which you need. Self-hosting Impler is free apart from the server, which I haven’t sized (UNCONFIRMED). The three front-end components run in your users’ browsers, so they cost nothing per row; you only pay for whatever your own API does with the data. ImportCSV’s backend mode adds your own server, Redis and OpenAI API costs (not priced here). “npm unpacked” is the installed package size, not what ends up in your bundle; @impler/react is small because the widget itself loads from the Impler server.</p>
+</div>
+
+<div class="wrap prose">
+<h2>What Flatfile itself costs</h2>
+<p>I can’t tell you. Flatfile’s <a href={S.ff} rel="nofollow">pricing page</a> has no figures. What it does say, read {CHECKED}: pricing follows your project volume, you can invite as many users as you want with no seat charge, usage in a development environment is free, and SSO/SAML, audit trails and self-managed deployments sit in the enterprise list. The page also leads with data migration projects rather than the embedded importer, so if you came for the importer, ask on the call whether that is still sold on its own.</p>
+
+<h2>My picks, and why</h2>
+<ul>
+  <li><b>Closest to Flatfile: Impler.</b> It’s the only one here with a full product around the widget: a web portal to define import templates, static and dynamic validation, auto-generated Excel templates, a step to clean invalid rows, and webhooks that push the result to your app. Hosted pricing is public and the Starter plan is free for 2,500 rows a month. The catch: 297 stars is a small community, and I haven’t checked what self-hosting it takes.</li>
+  <li><b>Best no-backend React option: react-spreadsheet-import.</b> Upload, preview, column matching, and an editable validation table, all in the browser, with required, unique and regex rules. It’s the smallest package here at 282 KB unpacked. The catch: it’s built on Chakra UI, and the last npm release is from August 2024 even though the repo had a push in February 2026.</li>
+  <li><b>If you want AI mapping: ImportCSV.</b> Local mode is a plain React component with validators and transforms. Backend mode adds OpenAI column mapping, natural-language fixes (“fix all phone numbers”), a Redis queue for large files and webhooks. Note the split license: the front end is MIT, the backend is AGPL-3.0, which matters if you modify the backend and offer it as a service.</li>
+  <li><b>Most stars, least activity: CSV Import by TableFlow.</b> 1,787 stars, MIT, React and plain-JavaScript SDKs, CSV/TSV/XLS/XLSX. But the last push and last npm release were both October 21, 2025, over a year ago. I’d use it only if it already does exactly what you need, and plan on forking.</li>
+</ul>
+
+<h2>Honest limits</h2>
+<ul>
+  <li>I didn’t install or embed any of these tonight. Everything about features comes from each project’s README, and package sizes from npm metadata, not from a built bundle.</li>
+  <li>Flatfile’s price is unknown, so I can’t say how much any of these saves you. If your quote is small, the time to integrate and maintain an open-source importer may cost more.</li>
+  <li>Impler’s self-hosted requirements and production server cost are UNCONFIRMED. ImportCSV’s pricing page returned 404 tonight, so whether it sells a hosted version is UNCONFIRMED.</li>
+  <li>Large files: only Impler and ImportCSV’s backend mode process imports on a server. The pure browser components depend on the user’s machine for big spreadsheets; I haven’t tested how far each one goes.</li>
+</ul>
+
+<h2>FAQ</h2>
+{faq.map(x => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+
+<h2>Related</h2>
+<ul>
+  <li><a href="/category/backend/">App backends compared</a>, if the import feeds your own database</li>
+  <li><a href="/compare/pocketbase-vs-supabase-vs-appwrite/">PocketBase vs Supabase vs Appwrite</a></li>
+  <li><a href="/compare/hetzner-vs-digitalocean-vs-vultr/">What a 2, 4 or 8 GB server costs</a>, for self-hosting Impler</li>
+</ul>
+</div></section>
+<RelatedGuides cats={['backend']}/>
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Base>
