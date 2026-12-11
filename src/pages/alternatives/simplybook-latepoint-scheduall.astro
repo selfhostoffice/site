@@ -1,0 +1,126 @@
+---
+import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import RelatedGuides from '../../components/RelatedGuides.astro';
+import { listings, fmtDate, licLabel } from '../../lib/data';
+const CHECKED = 'Dec 11, 2026';
+const ECB = 1.0855; // ECB reference rate USD per EUR, Dec 10, 2026
+const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const get = (slug: string) => listings.find(l => l.slug === slug);
+const S = {
+  sb: 'https://simplybook.me/en/pricing',
+  lp: 'https://latepoint.com/pricing/',
+  cal: 'https://cal.com/pricing',
+  calRef: 'https://refer.cal.com/selfhostoffice-pruj',
+  ea: 'https://easyappointments.org/pricing/',
+  eaInstall: 'https://easyappointments.org/documentation/installation/',
+  xytech: 'https://www.fabricdata.com/trends/the-new-xytech-is-here-18-months-in-the-making-built-for-what-s-next',
+  fw: 'https://blog.farmerswife.com/find-out-more-about-the-best-scheduall-alternative',
+  do: 'https://www.digitalocean.com/pricing/droplets',
+};
+// Read Dec 11, 2026, ~1 AM CT, USD unless noted.
+// SimplyBook.me (annual / monthly billing, per month): Free $0 (10 bookings, 1 provider, 1 custom feature); Basic $11.9 / $13.9 (100 bookings, 5 providers, 3 custom features);
+//   Standard $24.9 / $29.9 (500 bookings, 15 providers, 8 features, HIPAA, SAML SSO); Premium $49.9 / $59.9 (2,000 bookings, 30 providers, unlimited features); Enterprise custom.
+//   Add-ons: 100 extra bookings $4; 100 SMS credits $8; 100 WhatsApp credits $8.
+// LatePoint (WordPress plugin, per year): Starter $79 intro / $99 full (1 site); Scale $149 / $249 (5 sites); Agency $299 / $499 (100 sites). All features on every plan; renewals at full price; site keeps working without renewal (updates/support stop). 14-day refund.
+// Cal.com cloud: Individuals free (1 user); Teams $12/user/mo yearly; Organizations $28/user/mo yearly; Enterprise custom.
+// Easy!Appointments: self-hosted free (GPL-3.0); Managed Hosting EUR 20/mo billed annually (EUR 240/yr), excl. VAT; white label EUR 50 or 500 one-time; support EUR 60/session.
+// Reused from earlier pages (not re-read tonight): DigitalOcean Basic 4 GiB $24 (Nov 12, Cal.diy page), 2 GiB $12 (Nov 23).
+// ScheduAll: scheduall.com returned HTTP 500 tonight. Fabric (owner of Xytech) post Feb 2, 2026 says ScheduALL support was discontinued after the Fabric–Xytech merger and Xytech now has feature parity for ScheduALL's main functions.
+const eaManaged = 20 * ECB;
+const rows = [
+  { slug: '', name: 'SimplyBook.me', best: 'Hosted booking site for salons, clinics, classes', solo: '$11.90 (Basic)', team: '$24.90 (Standard)', host: 'Hosted only', lic: 'Proprietary' },
+  { slug: '', name: 'LatePoint', best: 'Booking form inside your WordPress site', solo: money(79 / 12) + ' first year, then ' + money(99 / 12), team: 'same (1 site)', host: 'Your WordPress host', lic: 'Proprietary plugin (free basic version)' },
+  { slug: 'calcom--cal.diy', name: 'Cal.com Cloud', best: 'Meetings and consults booked from a link', solo: '$0 (Individuals)', team: '$60.00 (Teams, 5 × $12)', host: 'Hosted', lic: 'Proprietary cloud' },
+  { slug: 'calcom--cal.diy', name: 'Cal.diy (self-hosted)', best: 'The Cal.com app on your own server', solo: '$24.00 server', team: '$24.00 server', host: 'Self-hosted', lic: null },
+  { slug: 'alextselegidis--easyappointments', name: 'Easy!Appointments', best: 'Service businesses: staff, services, working hours', solo: '$12.00 server, or ' + money(eaManaged) + ' managed', team: 'same (no staff limit)', host: 'Self-hosted or managed', lic: null },
+].map(r => ({ ...r, l: r.slug ? get(r.slug) : undefined }));
+const alts = ['calcom--cal.diy', 'alextselegidis--easyappointments', 'lukevella--rallly'].map(get).filter(Boolean);
+const fetched = alts[0]?.fetchedAt;
+const faq = [
+  { q: 'What is a good self-hosted SimplyBook.me alternative?', a: 'Easy!Appointments. It works the way SimplyBook.me does: you set up services, staff and working hours, and customers pick a service, a person and a time. It is free under GPL-3.0 with no booking or staff limit, and runs on PHP and MySQL. If you would rather not run a server, its author sells managed hosting for €20 a month billed yearly (about ' + money(eaManaged) + ' at the Dec 10 ECB rate).' },
+  { q: 'How much does SimplyBook.me cost?', a: 'Read ' + CHECKED + ', per month: Free for 10 bookings and 1 provider, Basic $11.90 billed yearly or $13.90 monthly (100 bookings, 5 providers), Standard $24.90 or $29.90 (500 bookings, 15 providers, HIPAA and SAML SSO), Premium $49.90 or $59.90 (2,000 bookings, 30 providers). Extra bookings are $4 per 100, and SMS is $8 per 100 credits.' },
+  { q: 'What are the best LatePoint alternatives?', a: 'If you want to stay on WordPress, LatePoint’s own pricing page compares itself with Amelia, another paid booking plugin. If you want to leave WordPress, Easy!Appointments is the closest open-source match for appointments with staff and services, and Cal.com or Cal.diy is better if your bookings are meetings rather than services. LatePoint itself is cheap: $79 for the first year on one site, $99 a year after that.' },
+  { q: 'Does LatePoint stop working if I don’t renew?', a: 'No, according to LatePoint’s FAQ. The plugin keeps working on your site; renewing only keeps updates and support coming. Since it handles customer data and payments, I would not run it for long without security updates.' },
+  { q: 'What replaces ScheduAll?', a: 'Nothing on this page. ScheduAll is resource scheduling for broadcast and media facilities (studios, crews, transmission and satellite time), not customer appointment booking. Its owner, Fabric, said in February 2026 that ScheduALL support had been discontinued and that the rebuilt Xytech now covers its main functions. Other vendors pitching themselves as replacements include farmerswife and Skyline’s DataMiner MediaOps. I found no open-source tool that does transmission scheduling.' },
+  { q: 'Is Cal.com free to self-host?', a: 'The open-source version is now called Cal.diy (MIT license) and is free to run on your own server. I would budget a 4 GiB server so the app and PostgreSQL fit together, which was $24 a month on DigitalOcean when I checked on Nov 12. The hosted Cal.com is free for one person and $12 per user a month on Teams, billed yearly.' },
+];
+const schema = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Self-hosted alternatives to SimplyBook.me and LatePoint', itemListElement: alts.map((l, i) => ({ '@type': 'ListItem', position: i + 1, url: new URL(`/tool/${l!.slug}/`, Astro.site).toString(), name: l!.name })) };
+const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Base title="Self-hosted SimplyBook.me and LatePoint alternatives, and what replaces ScheduAll (2026)" description={'Self-hosted and open-source alternatives to SimplyBook.me and LatePoint (Easy!Appointments, Cal.diy, Cal.com, Rallly) with monthly cost next to their plans, plus what ScheduAll users are moving to. Prices read ' + CHECKED + '.'} schema={schema} crumbs={[['Home', '/'], ['Alternatives', '/#alternatives'], ['SimplyBook.me, LatePoint, ScheduAll', '/alternatives/simplybook-latepoint-scheduall/']]}>
+<div class="wrap page-head"><span class="eyebrow">Scheduling</span><h1>SimplyBook.me, LatePoint and ScheduAll alternatives</h1>
+<p class="muted">People land here from three different searches: a self-hosted SimplyBook.me alternative, LatePoint alternatives, and a ScheduAll replacement. The first two are appointment booking tools and have real open-source options. The third is a different kind of software, and I’ll say plainly what that means below. Costs are for a solo business with about 100 bookings a month and a five-person team with about 500.</p></div>
+<section style="padding-top:6px"><div class="wrap prose">
+<p class="note"><b>Checked on {CHECKED}.</b> GitHub numbers refresh nightly{fetched && <> (last fetch {fmtDate(fetched)})</>}. SimplyBook.me, LatePoint, Cal.com and Easy!Appointments prices are from their pricing pages that night, in US dollars before tax, except Easy!Appointments’ euro price, converted at the ECB rate of {ECB} for Dec 10. Server prices are from November and dated where used. <b>Disclosure:</b> the Cal.com link marked “referral” is an affiliate link; if you sign up for a paid plan through it, this site gets 20% of your payments for the first year, at no cost to you. Nobody else on this page pays us. <a href="/disclosure/">How this site makes money</a>.</p>
+
+<h2>The short version</h2>
+<ul>
+  <li><b>You run a service business on SimplyBook.me and want to self-host:</b> <a href="/tool/alextselegidis--easyappointments/">Easy!Appointments</a>. Services, staff, working hours, a public booking page, no booking limits.</li>
+  <li><b>You use LatePoint and want to leave WordPress:</b> also Easy!Appointments. If you’re happy on WordPress, LatePoint at $79 to $99 a year is already about as cheap as paid booking gets.</li>
+  <li><b>Your bookings are calls and consults, not haircuts or classes:</b> Cal.com (free for one person) or <a href="/tool/calcom--cal.diy/">Cal.diy</a>, its open-source self-hosted version.</li>
+  <li><b>You only need a group to agree on a time:</b> <a href="/tool/lukevella--rallly/">Rallly</a>, a free Doodle-style poll. It doesn’t take appointments.</li>
+  <li><b>You’re replacing ScheduAll:</b> none of the above. See <a href="#scheduall">the ScheduAll section</a>.</li>
+</ul>
+
+<h2>Monthly cost, side by side</h2>
+</div>
+<div class="wrap"><div class="compare-wrap"><table class="compare">
+<thead><tr><th scope="col">Tool</th><th scope="col">Best for</th><th scope="col">Solo, ~100 bookings/mo</th><th scope="col">5 staff, ~500 bookings/mo</th><th scope="col">Hosting</th><th scope="col">License</th><th scope="col">Last push</th></tr></thead>
+<tbody>
+{rows.map(r => <tr>
+  <th scope="row">{r.l ? <a href={'/tool/' + r.slug + '/'}>{r.name}</a> : r.name}</th>
+  <td>{r.best}</td>
+  <td><span class="usd">{r.solo}</span></td>
+  <td><span class="usd">{r.team}</span></td>
+  <td>{r.host}</td>
+  <td>{r.lic ?? (r.l ? licLabel(r.l.license) : '?')}</td>
+  <td>{r.l && r.host !== 'Hosted' ? fmtDate(r.l.lastPush) : 'n/a'}</td>
+</tr>)}
+</tbody></table></div>
+<p class="note">Read {CHECKED}, yearly billing shown per month: <a href={S.sb} rel="nofollow">SimplyBook.me</a> (Basic allows 5 providers but only 100 bookings; 500 bookings on Basic plus four $4 booking packs would be $27.90, so Standard is cheaper), <a href={S.lp} rel="nofollow">LatePoint</a> ($79 is an introductory first-year price; renewals are $99, and WordPress hosting is not included), <a href={S.cal} rel="nofollow">Cal.com</a>, <a href={S.ea} rel="nofollow">Easy!Appointments</a> (managed hosting €20 a month billed yearly, excluding VAT). Self-hosted rows are a DigitalOcean Basic server before backups: 4 GiB at $24 for Cal.diy (Nov 12) and 2 GiB at $12 for Easy!Appointments (Nov 23). That page is now a calculator, so tonight’s price is UNCONFIRMED, and whether 2 GiB is enough for Easy!Appointments at your volume is my estimate, also UNCONFIRMED. SMS reminders cost extra almost everywhere and aren’t in these figures.</p>
+</div>
+
+<div class="wrap prose">
+<h2>If you’re leaving SimplyBook.me</h2>
+<p>SimplyBook.me prices by bookings and providers, and it also caps “custom features” (things like calendar sync or intake forms) at 1, 3 or 8 depending on plan. Read {CHECKED}: Free is 10 bookings and 1 provider; Basic $11.90 a month billed yearly ($13.90 monthly) for 100 bookings and 5 providers; Standard $24.90 ($29.90) for 500 bookings and 15 providers, with HIPAA and SAML SSO; Premium $49.90 ($59.90) for 2,000 bookings and 30 providers. A busy month can push you over the booking cap, which is either $4 per extra 100 or the next plan up.</p>
+<p>Easy!Appointments is the self-hosted tool that maps most directly onto that setup. You define services and providers, set working hours and breaks, and customers book through a public page; it syncs with Google Calendar and sends email notifications. There is no booking count and no staff limit. Setup needs PHP 8.2+, MySQL and a browser installer, per its <a href={S.eaInstall} rel="nofollow">installation guide</a>. What you lose against SimplyBook.me: the mobile apps, built-in payments and point of sale, SMS packs and the marketing extras. I didn’t install it tonight.</p>
+
+<h2>If you’re leaving LatePoint</h2>
+<p>LatePoint is a WordPress plugin. Every paid plan has every feature; you pay by number of sites. Read {CHECKED}: Starter $79 for the first year on one site ($99 at renewal), Scale $149 for five sites ($249), Agency $299 for 100 sites ($499). Its FAQ says the plugin keeps working if you stop renewing; you just lose updates and support.</p>
+<p>Honestly, if the reason you’re looking is price, I’d stay. Nothing self-hosted here is cheaper once you count a server. The good reasons to leave are wanting booking off WordPress (fewer plugins to patch, a separate app that doesn’t go down with your marketing site) or wanting source you can change. Then Easy!Appointments for service bookings, or Cal.diy for meeting links. One middle path: Easy!Appointments has an official WordPress plugin that embeds its booking page (per my Nov 16 notes), so the booking app runs separately while customers still book on your site.</p>
+
+<h2>Where Cal.com and Cal.diy fit</h2>
+<p>Cal.com is built for meetings: share a link, people pick a slot from your calendar. It handles round-robin across a team, routing forms and paid bookings through Stripe. Read {CHECKED}, the hosted version is free for one user, <a href={S.calRef} rel="sponsored nofollow">Teams $12 per user a month</a> billed yearly (referral link) and Organizations $28. Its open-source code now ships as Cal.diy under MIT, which you can run yourself; I covered the server side and what Cal.diy drops in <a href="/compare/calendly-vs-cal-com-vs-cal-diy/">Calendly vs Cal.com vs Cal.diy</a>. For a salon or clinic with services and staff schedules, Easy!Appointments is the closer fit.</p>
+
+<h2 id="scheduall">If you’re replacing ScheduAll</h2>
+<p>ScheduAll (often written ScheduALL) is resource scheduling for broadcast and media facilities: studios, crews, equipment and transmission or satellite time. scheduall.com returned an error when I tried it tonight. Its owner, Fabric, wrote on <a href={S.xytech} rel="nofollow">Feb 2, 2026</a> that it had been a mistake to discontinue ScheduALL support after the Fabric–Xytech merger, and that the rebuilt Xytech now has feature parity for ScheduALL’s main functions: transmission management, scheduling workflows and integrations.</p>
+<p>So the realistic options are commercial: Xytech itself, or competitors like <a href={S.fw} rel="nofollow">farmerswife</a> and Skyline’s DataMiner MediaOps, which both market themselves as ScheduALL replacements. I haven’t used any of them and none publish prices I could read, so I’m not ranking them. I looked for an open-source tool that does transmission and bandwidth scheduling and didn’t find one. If you only ever used ScheduAll to book rooms and gear, a general resource booking tool might do, but that’s a narrow case.</p>
+
+<h2>My picks, and why</h2>
+<ul>
+  <li><b>Self-hosted SimplyBook.me replacement: Easy!Appointments.</b> GPL-3.0, open source since 2014 and still run by its author, and the one with the service-and-staff model these businesses actually use. If you don’t want a server, its managed hosting at {money(eaManaged)} a month is still cheaper than SimplyBook.me Standard once you’re past 100 bookings.</li>
+  <li><b>Meetings, not services: Cal.com Cloud for one person (free), Cal.diy for a team that will run a server.</b> At five people, Teams is $60 a month against a $24 server.</li>
+  <li><b>Staying on WordPress: keep LatePoint.</b> At $99 a year it’s hard to beat.</li>
+</ul>
+
+<h2>Honest limits</h2>
+<ul>
+  <li>I didn’t install any of these tonight. Feature notes come from the vendors’ pages and my earlier Cal.diy write-up.</li>
+  <li>SimplyBook.me showed me US dollar prices; LatePoint’s own comparison table quotes SimplyBook.me in euros, so what you see may depend on where you are.</li>
+  <li>Self-hosted costs leave out a domain, an email-sending service for reminders, and your time on updates and backups. For server prices elsewhere, see <a href="/compare/hetzner-vs-digitalocean-vs-vultr/">Hetzner vs DigitalOcean vs Vultr</a>.</li>
+  <li>Moving existing bookings and customers out of SimplyBook.me or LatePoint: I haven’t tested an export from either, so how cleanly that goes is UNCONFIRMED. Easy!Appointments sells data migration as a quoted service.</li>
+</ul>
+
+<h2>FAQ</h2>
+{faq.map(x => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+
+<h2>Related</h2>
+<ul>
+  <li><a href="/compare/calendly-vs-cal-com-vs-cal-diy/">Calendly vs Cal.com vs Cal.diy</a>, cost for 1, 5, 10 and 25 people</li>
+  <li><a href="/category/scheduling/">Scheduling tools compared</a></li>
+  <li><a href="/alternatives/calendly/">Calendly alternatives</a></li>
+</ul>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head"><h2>Each one, briefly</h2></div><div class="grid">{alts.map(l => <Card l={l!}/>)}</div></div></section>
+<RelatedGuides cats={['scheduling']}/>
+<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+</Base>
