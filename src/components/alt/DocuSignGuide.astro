@@ -1,0 +1,103 @@
+---
+import { listings, fmtDate } from '../../lib/data';
+const CHECKED = 'Dec 12, 2026';
+const S = {
+  dsDev: 'https://ecom.docusign.com/plans-and-pricing/developer',
+  dsBlog: 'https://www.docusign.com/blog/docusign-plans-and-pricing',
+  dsealApi: 'https://www.docuseal.com/docs/api',
+  dsealPricing: 'https://www.docuseal.com/pricing',
+  dmApi: 'https://docs.documenso.com/developers/public-api',
+  dmAuth: 'https://docs.documenso.com/docs/developers/getting-started/authentication',
+  dmRate: 'https://docs.documenso.com/docs/developers/api/rate-limits',
+  dmWebhooks: 'https://docs.documenso.com/docs/developers/webhooks',
+  dmPricing: 'https://documenso.com/pricing',
+};
+// Read Dec 12, 2026, ~1 AM CT. USD.
+// DocuSign developer pricing page (annual, billed upfront): Starter $50/mo ($600/yr), starting 40 envelopes/mo, API usage center, SDKs, OAuth;
+//   Intermediate $300/mo ($3,600/yr), starting 100 envelopes/mo, commenting, scheduled sending, branding;
+//   Advanced $480/mo ($5,760/yr), 100 envelopes/mo + PowerForms for API, Recipient Connect, signer attachments, Bulk Send;
+//   Enhanced: quote, 5-user minimum. Compare table: embedded signing only on Enhanced. Free developer account = demo environment, envelopes not legally valid.
+//   Extra envelopes billed pay-as-you-go at a per-envelope rate (rate not stated in readable text: UNCONFIRMED).
+//   Month-to-month $75/$450/$720 appear in DocuSign's plans blog (updated Oct 2026), not seen on the pricing page tonight.
+// DocuSeal API reference: X-Auth-Token header; api.docuseal.com (US), api.docuseal.eu (EU), on-premises = your own host.
+//   Pro-only endpoints: submissions from PDF/DOCX/HTML, templates from PDF/DOCX, merge templates, update template documents.
+//   Webhooks: form.viewed/started/completed/declined, submission.created/completed/expired/archived, template events; failed deliveries retried up to 48 h (6 days for form.completed).
+//   No rate limit stated on the API reference page (UNCONFIRMED).
+//   Nov 5 read (compare page): API/embedded signing on Pro costs $0.20 per completed document, cloud or self-hosted; Cloud Pro $20/user/mo.
+// Documenso docs: base https://app.documenso.com/api/v2 (self-hosted: your-domain/api/v2), header "Authorization: api_..." team-scoped token, no limited scopes,
+//   expiry 7 days to never; SDKs TypeScript, Python, Go; v1 deprecated; documents/templates moving to "envelopes".
+//   API on every plan incl. Free (5 documents/month), fair use. 1,000 requests/min per IP on /api/v1, v2, v2-beta; 429 + Retry-After; orgs may have lower limits and monthly API quotas.
+//   Nov 5 read: Individual $25/mo yearly, Teams $40/mo yearly for 5 users with API and embedded signing.
+const ds = listings.find(l => l.slug === 'docusealco--docuseal');
+const dm = listings.find(l => l.slug === 'documenso--documenso');
+const fetched = ds?.fetchedAt;
+const rows: [string, string, string, string][] = [
+  ['Auth', 'OAuth (listed on every developer plan)', 'API key in an X-Auth-Token header', 'Team API token in the Authorization header; no scoped tokens'],
+  ['Base URL', 'Demo and production environments (not read tonight)', 'api.docuseal.com (US), api.docuseal.eu (EU), or your own server', 'app.documenso.com/api/v2, or your-domain/api/v2 self-hosted'],
+  ['Send from a template', 'Yes', 'POST /submissions (free)', 'Envelope endpoints (v2)'],
+  ['Send a one-off PDF', 'Yes', 'POST /submissions/pdf (Pro)', 'Yes, upload a PDF and add recipients and fields'],
+  ['Rate limit as documented', 'Hourly per-account limit; number UNCONFIRMED (not read tonight)', 'Not stated on the API reference (UNCONFIRMED)', '1,000 requests a minute per IP, plus plan quotas; 429 with Retry-After'],
+  ['Webhooks', 'Yes (Connect); details not read tonight', 'Form and submission events, retried up to 48 hours (6 days for completed)', 'Documented; event list not read tonight'],
+  ['Embedded signing', 'Enhanced plan only (quote)', 'Pro, $0.20 per completed document (Nov 5 read)', 'Teams plan, $40 a month for 5 users (Nov 5 read)'],
+  ['Cheapest way to go live', 'Starter $50/mo billed yearly ($600), from 40 envelopes a month', 'Free self-hosted with the free endpoints; Pro for PDF upload and embedding', 'Free plan, 5 documents a month; self-hosted with no document cap'],
+  ['SDKs', 'Yes, plus mobile SDKs', 'Code samples for Node, Python, Ruby, PHP, Go, C#, Java and cURL', 'TypeScript, Python, Go'],
+];
+const faq = [
+  { q: 'What is the best DocuSign API alternative?', a: 'For most small teams building signing into their own app, I would start with Documenso: its API is on every plan, including Free at 5 documents a month, it publishes a clear rate limit (1,000 requests a minute per IP) and you can self-host it with no document cap. DocuSeal is the better pick if you want a single container to self-host and you are fine paying $0.20 per completed document for the Pro endpoints like one-off PDF sends and embedding.' },
+  { q: 'How much does the DocuSign API cost?', a: `On ${CHECKED}, DocuSign’s developer pricing page showed Starter at $50 a month billed yearly ($600) with a starting amount of 40 envelopes a month, Intermediate at $300 a month ($3,600 a year) with 100 envelopes, and Advanced at $480 a month ($5,760 a year) with 100 envelopes plus bulk send. Embedded signing, where the signing screen sits inside your app, was only on the Enhanced plan, which is sold by quote with a 5-user minimum. Building and testing in the developer sandbox is free, but envelopes sent there aren’t legally valid.` },
+  { q: 'Is there a free e-signature API?', a: 'Documenso’s Free plan includes the API with a limit of 5 documents a month. If you self-host, Documenso’s Community Edition has no document cap, and DocuSeal’s open-source edition lets you create and send signature requests from templates over the API for free. In my DocuSeal test on Nov 5 the free edition had no route for creating a template from a PDF; that endpoint is Pro.' },
+  { q: 'How do you authenticate with the DocuSeal and Documenso APIs?', a: 'Both use a plain API key, not OAuth. DocuSeal wants it in an X-Auth-Token header. Documenso wants it in the Authorization header (tokens start with api_), scoped to one team, with an expiry you pick from 7 days to never. Documenso says its tokens have full access to that team and there is no way to limit their scope yet, so use one token per integration and rotate them.' },
+  { q: 'What are the Documenso API rate limits?', a: 'Documenso documents 1,000 requests a minute per IP address across its v1, v2 and v2-beta API. Over that you get a 429 with a Retry-After header, and responses carry X-RateLimit headers. Your organisation can also have lower limits and a monthly API quota, and every authenticated request counts against it.' },
+  { q: 'Can I self-host an e-signature API?', a: 'Yes, that is the main reason to look past DocuSign. DocuSeal’s API runs on your own server at your domain under /api, and Documenso’s at your-domain/api/v2. The catch with DocuSeal is that some endpoints are Pro even when self-hosted. With Documenso, the free Community Edition is meant for testing and internal use; the Business Edition for production has a yearly price that isn’t published.' },
+];
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<section style="padding-top:6px"><div class="wrap prose">
+<p class="note"><b>Checked on {CHECKED}.</b> GitHub numbers refresh nightly{fetched && <> (last fetch {fmtDate(fetched)})</>}. DocuSign API prices are US dollars, read from <a href={S.dsDev} rel="nofollow">DocuSign’s developer pricing page</a> that night. API details are from the <a href={S.dsealApi} rel="nofollow">DocuSeal API reference</a> and Documenso’s <a href={S.dmAuth} rel="nofollow">authentication</a> and <a href={S.dmRate} rel="nofollow">rate limit</a> docs, read the same night. <b>Disclosure:</b> no affiliate links on this page. DocuSign, DocuSeal and Documenso don’t pay us. <a href="/disclosure/">How this site makes money</a>.</p>
+
+<h2>If you came here for the DocuSign API</h2>
+<p>DocuSign sells API access separately from its normal eSignature seats. You can build for free in its sandbox, but to send real, legally valid envelopes from your own code you need a developer plan, and the cheapest one is $50 a month billed yearly for a starting amount of 40 envelopes a month. Embedded signing, which is usually the reason you want an API in the first place, is only on the Enhanced plan, sold by quote.</p>
+<p>The two open-source tools above, DocuSeal and Documenso, both have a REST API you can call against their cloud or against a copy on your own server. I read both sets of docs tonight. Here’s how they line up against DocuSign on the things that matter when you’re wiring signing into an app.</p>
+
+<h2>DocuSign API vs DocuSeal API vs Documenso API</h2>
+<div class="compare-wrap"><table class="compare">
+<thead><tr><th scope="col"></th><th scope="col">DocuSign</th><th scope="col">DocuSeal</th><th scope="col">Documenso</th></tr></thead>
+<tbody>{rows.map(r => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td></tr>)}</tbody>
+</table></div>
+<p class="note">DocuSign prices are annual plans billed upfront, read {CHECKED}; DocuSign’s own <a href={S.dsBlog} rel="nofollow">plans article</a> lists $75, $450 and $720 for month-to-month, which I didn’t see on the pricing page itself. Extra envelopes are billed pay-as-you-go at a per-envelope rate the page doesn’t spell out (UNCONFIRMED). DocuSeal and Documenso plan prices are from my Nov 5 read for the <a href="/compare/docusign-vs-docuseal-vs-documenso/">DocuSign vs DocuSeal vs Documenso</a> cost comparison and weren’t re-checked tonight.</p>
+
+<h2>DocuSeal API</h2>
+<p>You send an API key in an <code>X-Auth-Token</code> header. The cloud has a US endpoint (api.docuseal.com) and an EU one (api.docuseal.eu); self-hosted, it’s your own domain. The core loop is templates and submissions: you make a template once, then <code>POST /submissions</code> with the signers’ emails or phone numbers, and DocuSeal sends the request. You can list, update and archive submissions and submitters, and download the signed documents.</p>
+<p>The reference marks some endpoints as Pro: creating a submission straight from a PDF, DOCX or HTML file, creating templates from PDF or DOCX, merging templates and replacing a template’s documents. On Nov 5 DocuSeal’s pricing put API and embedded signing on Pro at $0.20 per completed document, cloud or self-hosted. Webhooks cover form events (viewed, started, completed, declined) and submission events (created, completed, expired, archived), and failed deliveries are retried for up to 48 hours, or 6 days for a completed form. I couldn’t find a rate limit on the reference page (UNCONFIRMED).</p>
+
+<h2>Documenso API</h2>
+<p>The current API is v2 at <code>https://app.documenso.com/api/v2</code>, or <code>/api/v2</code> on your own domain if you self-host. You create a token under Team Settings, pick an expiry and send it in the <code>Authorization</code> header. Tokens belong to one team and have full access to it; there are no read-only or limited tokens yet. There are official SDKs for TypeScript, Python and Go. One thing to know before you start: Documenso is moving documents and templates over to a new “envelopes” model, and v1 is deprecated, so build against v2 envelope endpoints.</p>
+<p>The API is on every plan, Free included, where you get 5 documents a month. The documented limit is 1,000 requests a minute per IP, with a 429, <code>Retry-After</code> and <code>X-RateLimit</code> headers when you go over; organisations can have lower limits and a monthly API quota. Documenso has <a href={S.dmWebhooks} rel="nofollow">webhook docs</a>, but I didn’t read the event list tonight (UNCONFIRMED).</p>
+
+<h2>Which one I’d use for an API integration</h2>
+<ul>
+  <li><b>Documenso, if you want a hosted API that’s cheap to start.</b> Free to try with real documents, a published rate limit, and SDKs in three languages. Embedded signing came with Teams at $40 a month for 5 users when I read the pricing on Nov 5, against DocuSign’s quote-only Enhanced plan.</li>
+  <li><b>DocuSeal, if you want to run it yourself.</b> It’s one container, and in my Nov 5 test it sat at about 275 MB of memory. Sending from templates over the API is free. Budget $0.20 per completed document if you need one-off PDF uploads or embedding.</li>
+  <li><b>Stay on DocuSign if</b> your customers expect the DocuSign name on the email, or you need its identity checks, notary or very high volumes. Neither open-source tool has the same list of add-ons.</li>
+</ul>
+
+<h2>Honest limits</h2>
+<ul>
+  <li>I haven’t built a full integration against either API for this page. The DocuSeal API calls I have made were in my Nov 5 test on a self-hosted copy; Documenso I haven’t run.</li>
+  <li>DocuSeal’s rate limit, Documenso’s webhook events, DocuSign’s exact rate limit and overage price: UNCONFIRMED.</li>
+  <li>OpenSign, the third tool in the list above, also has an API. I didn’t read its docs tonight.</li>
+  <li>Prices change. DocuSign’s were read {CHECKED}; DocuSeal’s and Documenso’s on Nov 5.</li>
+</ul>
+
+<h2>FAQ</h2>
+{faq.map(x => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+
+<h2>Related</h2>
+<ul>
+  <li><a href="/compare/docusign-vs-docuseal-vs-documenso/">DocuSign vs DocuSeal vs Documenso</a>, with monthly costs for 1, 3 and 10 senders and my DocuSeal memory test</li>
+  {ds && <li><a href={`/tool/${ds.slug}/`}>DocuSeal</a> on this site</li>}
+  {dm && <li><a href={`/tool/${dm.slug}/`}>Documenso</a> on this site</li>}
+  <li><a href="/alternatives/adobe-acrobat/">Open-source Adobe Acrobat alternatives</a>, for editing and OCR rather than sending for signature</li>
+</ul>
+</div></section>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

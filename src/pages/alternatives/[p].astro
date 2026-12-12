@@ -1,5 +1,5 @@
 ---
-import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import Icon from '../../components/Icon.astro'; import FeaturedSlot from '../../components/FeaturedSlot.astro'; import ZendeskGuide from '../../components/alt/ZendeskGuide.astro'; import GoogleAnalyticsGuide from '../../components/alt/GoogleAnalyticsGuide.astro'; import NetSuiteGuide from '../../components/alt/NetSuiteGuide.astro'; import ConfluenceGuide from '../../components/alt/ConfluenceGuide.astro'; import MicrosoftProjectGuide from '../../components/alt/MicrosoftProjectGuide.astro'; import HubSpotGuide from '../../components/alt/HubSpotGuide.astro'; import QuickBooksGuide from '../../components/alt/QuickBooksGuide.astro'; import MailchimpGuide from '../../components/alt/MailchimpGuide.astro'; import AcrobatGuide from '../../components/alt/AcrobatGuide.astro';
+import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import Icon from '../../components/Icon.astro'; import FeaturedSlot from '../../components/FeaturedSlot.astro'; import ZendeskGuide from '../../components/alt/ZendeskGuide.astro'; import GoogleAnalyticsGuide from '../../components/alt/GoogleAnalyticsGuide.astro'; import NetSuiteGuide from '../../components/alt/NetSuiteGuide.astro'; import ConfluenceGuide from '../../components/alt/ConfluenceGuide.astro'; import MicrosoftProjectGuide from '../../components/alt/MicrosoftProjectGuide.astro'; import HubSpotGuide from '../../components/alt/HubSpotGuide.astro'; import QuickBooksGuide from '../../components/alt/QuickBooksGuide.astro'; import MailchimpGuide from '../../components/alt/MailchimpGuide.astro'; import AcrobatGuide from '../../components/alt/AcrobatGuide.astro'; import DocuSignGuide from '../../components/alt/DocuSignGuide.astro';
 import { listings, products, slugify, catName, licLabel, licFamily, kfmt, fmtDate, activityLabel, activity, avatar, daysSincePush, GUIDES } from '../../lib/data';
 export function getStaticPaths() { return products.map(p => ({ params: { p: slugify(p) }, props: { name: p } })); }
 const { name } = Astro.props; const items = listings.filter(l => l.replaces === name); const guides = GUIDES.filter(g => items.some(l => g.tools.includes(l.slug)));
@@ -72,6 +72,12 @@ const OVR: Record<string, { title: string; description: string; h1: string; intr
     h1: 'Open-source Mailchimp alternatives',
     intro: 'Free, self-hostable email marketing tools that can replace Mailchimp, with what a weekly email costs at three list sizes next to Mailchimp’s own plans, and how to move your list across without emailing people who unsubscribed',
   },
+  DocuSign: {
+    title: 'DocuSign API alternatives: DocuSeal and Documenso APIs, plus open-source e-signature (2026)',
+    description: 'DocuSeal and Documenso as DocuSign API alternatives: auth, base URLs, rate limits and webhooks from their docs, next to DocuSign developer plans from $50 a month. Open-source e-signature tools compared, read Dec 12, 2026.',
+    h1: 'Open-source DocuSign alternatives, API included',
+    intro: 'Open-source e-signature tools you can run instead of DocuSign, and how the DocuSeal and Documenso APIs compare with DocuSign’s developer plans if you want to send documents for signature from your own app',
+  },
 };
 const O = OVR[name];
 const pick = PICKS[name];
@@ -120,6 +126,7 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 {name === 'QuickBooks' && <QuickBooksGuide/>}
 {name === 'Mailchimp' && <MailchimpGuide/>}
 {name === 'Adobe Acrobat' && <AcrobatGuide/>}
+{name === 'DocuSign' && <DocuSignGuide/>}
 {name === 'Salesforce' && <div class="wrap"><p class="note"><b>Smaller team?</b> <a href="/alternatives/hubspot/">Open-source HubSpot alternatives</a>: EspoCRM, Twenty, Frappe CRM and Krayin, with cost for 5 users.</p></div>}
 {name === 'Asana' && <div class="wrap"><p class="note"><b>Need Gantt charts and dependencies?</b> <a href="/alternatives/microsoft-project/">Open-source Microsoft Project alternatives</a>: OpenProject, GanttProject and Redmine, with cost for 10 users.</p></div>}
 {guides.length > 0 && <div class="wrap">{guides.map(g => <p class="note"><b>Cost guide:</b> <a href={g.href}>{g.title}</a> (prices checked {g.checked})</p>)}</div>}
