@@ -2,12 +2,12 @@
 import Icon from '../components/Icon.astro';
 import '../styles/global.css';
 import { SITE_NAME } from '../lib/data';
-const { title, description, schema, crumbs } = Astro.props;
+const { title, description, schema, crumbs, noindex } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const bc = crumbs && { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map(([n, u]: [string, string], i: number) => ({ '@type': 'ListItem', position: i + 1, name: n, item: new URL(u, Astro.site).toString() })) };
 ---
 <!doctype html><html lang="en"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
-<title>{title} | {SITE_NAME}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>
+<title>{title} | {SITE_NAME}</title><meta name="description" content={description}/><link rel="canonical" href={canonical}/>{noindex && <meta name="robots" content="noindex, follow"/>}
 <meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
 <meta name="twitter:card" content="summary"/><meta name="color-scheme" content="light dark"/>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><link rel="preconnect" href="https://avatars.githubusercontent.com"/>

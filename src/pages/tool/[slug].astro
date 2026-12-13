@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro'; import Card from '../../components/Card.astro'; import Icon from '../../components/Icon.astro'; import FeaturedSlot from '../../components/FeaturedSlot.astro'; import EasyAppointmentsGuide from '../../components/tool/EasyAppointmentsGuide.astro';
 import affiliates from '../../data/affiliates.json';
+import noindexTools from '../../data/noindex-tools.json';
 import { listings, catName, slugify, fmtDate, licLabel, licFamily, activity, activityLabel, avatar, kfmt, GUIDES } from '../../lib/data';
 export function getStaticPaths() { return listings.map(l => ({ params: { slug: l.slug }, props: { l } })); }
 const { l } = Astro.props;
@@ -10,7 +11,7 @@ const related = listings.filter(x => x.category === l.category && x.slug !== l.s
 const schema = { '@context': 'https://schema.org', '@type': 'SoftwareApplication', name: l.name, description: l.description, applicationCategory: 'BusinessApplication', operatingSystem: 'Self-hosted', url: l.homepage || l.repoUrl, sameAs: [l.repoUrl], image: l.ownerAvatar, license: l.license === 'NOASSERTION' ? undefined : `https://spdx.org/licenses/${l.license}.html`, offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' } };
 import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
-<Base title={`${l.name}: self-hosted, open-source alternative to ${l.replaces}`} description={`${l.name}: ${l.description}`.slice(0, 155)} schema={schema} crumbs={[['Home', '/'], [catName(l.category), `/category/${l.category}/`], [l.name, `/tool/${l.slug}/`]]}>
+<Base noindex={(noindexTools as string[]).includes(l.slug)} title={`${l.name}: self-hosted, open-source alternative to ${l.replaces}`} description={`${l.name}: ${l.description}`.slice(0, 155)} schema={schema} crumbs={[['Home', '/'], [catName(l.category), `/category/${l.category}/`], [l.name, `/tool/${l.slug}/`]]}>
 <div class="wrap page-head">
   <div class="tool-head"><img class="logo" src={avatar(l, 144)} alt={`${l.repo.split('/')[0]} avatar on GitHub`} width="72" height="72"/><div><h1 style="margin:0">{l.name}</h1><a class="chip" href={`/alternatives/${slugify(l.replaces)}/`}>Replaces {l.replaces}</a></div></div>
   <p class="lead muted" style="font-size:1.1rem;max-width:65ch">{l.description}</p>
