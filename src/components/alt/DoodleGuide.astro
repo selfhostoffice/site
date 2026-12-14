@@ -1,0 +1,91 @@
+---
+import { listings, fmtDate } from '../../lib/data';
+const CHECKED = 'Dec 14, 2026';
+const S = {
+  doodle: 'https://doodle.com/en/premium',
+  rallly: 'https://rallly.co/pricing',
+  ralllySelf: 'https://support.rallly.co/self-hosting/introduction',
+  ralllyLic: 'https://support.rallly.co/self-hosting/licensing',
+  ralllyHub: 'https://hub.docker.com/r/lukevella/rallly',
+  crab: 'https://github.com/GRA0007/crab.fit',
+  ncPolls: 'https://github.com/nextcloud/polls',
+  frama: 'https://framagit.org/framasoft/framadate/framadate',
+  do: 'https://www.digitalocean.com/pricing/droplets',
+  calRef: 'https://refer.cal.com/selfhostoffice-pruj',
+};
+// Read Dec 14, 2026, ~1 AM CT. USD.
+// Doodle /en/pricing returned 404; /en/premium: Free USD 0 (1 group poll, 1 booking page, 1 sign-up sheet); Pro per seat/mo billed annually (unlimited polls,
+//   booking pages, sign-up sheets, deadlines/reminders, hide participants, Zoom/Teams, no ads); Team per seat/mo billed annually (admin console, roles, co-host,
+//   book on behalf, activity reports, custom branding; "yearly discount -24%"); Enterprise "Starts at USD 11k", billed annually, 50+ employees, SSO, SLA.
+//   Pro and Team amounts are filled in by script and are not in the page text; the page source carries many legacy plan ids, so I could not tell which is current: UNCONFIRMED.
+//   Only the organizer pays; participants need no account.
+// Rallly pricing: Hobby free (3 open polls, 30-day retention after last date, 10 email invites, no team/branding/API); Pro $6/seat/mo billed yearly
+//   (unlimited open polls, indefinite retention, unlimited invites, team, branding, API + webhooks). Monthly price not in page text: UNCONFIRMED. Page calls it an early-adopter rate.
+// Rallly self-hosting intro: one Docker Compose stack (Traefik, Rallly, PostgreSQL, Garage S3); no open-poll limit; API only on Rallly Cloud; licensing for multi-user
+//   self-hosted instances on a separate page (not read tonight: UNCONFIRMED).
+// Docker Hub API, lukevella/rallly:latest (pushed Nov 29, 2026): 301,146,208 bytes compressed amd64, 300,652,358 arm64.
+// GitHub API Dec 14: crab.fit GPL-3.0, 553 stars, last push Apr 9, 2026; nextcloud/polls AGPL-3.0, 287 stars, last push Dec 13, 2026 CT.
+// Framadate repo on framagit: archived (read-only), last commit Nov 20, 2025.
+// Reused, not re-read: DigitalOcean Basic 2 GiB droplet $12/mo (Nov 23).
+const ra = listings.find(l => l.slug === 'lukevella--rallly');
+const fetched = ra?.fetchedAt;
+const rows: [string, string, string, string, string][] = [
+  ['Doodle Free', '$0', '$0', 'One group poll, one booking page, one sign-up sheet; ads', 'Hosted'],
+  ['Doodle Pro', 'UNCONFIRMED', 'n/a (one person)', 'Unlimited polls and booking pages, reminders, no ads', 'Hosted'],
+  ['Doodle Team', 'n/a', 'UNCONFIRMED', 'Adds admin console, roles, co-hosts, branding', 'Hosted'],
+  ['Doodle Enterprise', 'n/a', 'From $11,000 a year', '50+ employees, SSO, SLA', 'Hosted'],
+  ['Rallly Hobby', '$0', '$0 each', '3 polls open at once, polls deleted 30 days after the last date', 'Hosted'],
+  ['Rallly Pro', '$6.00', '$30.00 (5 × $6)', 'Unlimited open polls, team, branding, API, webhooks', 'Hosted, billed yearly'],
+  ['Rallly self-hosted', 'about $12.00 server', 'about $12.00 server, plus license if needed (UNCONFIRMED)', 'No open-poll limit, no API', 'Your server'],
+  ['Nextcloud Polls', '$0 app', '$0 app', 'Date and text polls inside Nextcloud', 'Your Nextcloud'],
+  ['Crab Fit', '$0', '$0', 'Paint-your-availability grid, no accounts', 'crab.fit or your server'],
+];
+const faq = [
+  { q: 'What is the best open-source Doodle alternative?', a: 'Rallly. It does the one thing most people use Doodle for, a poll where everyone ticks the times that work, and it does it without ads or making participants sign up. It is AGPL-3.0, you can self-host it with one Docker Compose stack, and the hosted free plan is enough for occasional use. Nextcloud Polls is the better pick only if your team already lives in Nextcloud.' },
+  { q: 'Is Rallly free?', a: 'The hosted Hobby plan is free with no time limit: unlimited participants, but only 3 polls open at a time, 10 email invites in total, and polls are deleted 30 days after their last date. Pro is $6 per seat a month billed yearly (read ' + CHECKED + '), and Rallly says that is an early-adopter rate that will go up. Self-hosted Rallly has no open-poll limit.' },
+  { q: 'How much does Doodle cost?', a: 'On ' + CHECKED + ' Doodle’s plans page showed Free at $0 (one group poll, one booking page, one sign-up sheet, with ads) and Enterprise starting at USD 11k a year for organizations of 50 or more. The Pro and Team per-seat prices are loaded by script and were not in the page text I could read, so I have not put a number on them here. Only the person organizing pays; participants never need an account.' },
+  { q: 'Can I self-host Rallly?', a: 'Yes. Rallly ships a single Docker Compose stack with Traefik (HTTPS via Let’s Encrypt), the app, PostgreSQL and Garage for file storage, and only ports 80 and 443 are exposed. The image I checked on Docker Hub is about 301 MB compressed. Two differences from the cloud version: there is no limit on open polls, and there is no API. Rallly has a separate licensing page for multi-user self-hosted instances, which I have not read yet, so check it before you roll it out to a team.' },
+  { q: 'Is Framadate still maintained?', a: 'No. The Framadate repository on Framasoft’s GitLab is archived and read-only; the last commit is from November 2025. I would not start a new self-hosted install on it. Rallly is the closest maintained replacement.' },
+  { q: 'What if I use Doodle for booking pages, not polls?', a: 'Then you want a scheduler, not a poll tool. Rallly doesn’t do booking pages. Cal.com (or its self-hosted, MIT-licensed version Cal.diy) and Easy!Appointments do; I compare them on the Calendly alternatives page.' },
+];
+const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<section style="padding-top:6px"><div class="wrap prose">
+<p class="note"><b>Checked on {CHECKED}.</b> GitHub numbers refresh nightly{fetched && <> (last fetch {fmtDate(fetched)})</>}. Prices are US dollars per month unless noted, from <a href={S.doodle} rel="nofollow">Doodle’s plans page</a> and <a href={S.rallly} rel="nofollow">Rallly’s pricing page</a>, both read {CHECKED}. The server figure is a DigitalOcean 2 GiB droplet at $12, from my Nov 23 check, not re-read tonight. One link below is an affiliate link and is marked; see the <a href="/disclosure/">disclosure</a>.</p>
+
+<h2>What a Doodle replacement needs to do</h2>
+<p>Most people who search for a Doodle alternative want the group poll: send one link, everyone ticks the times that work, you pick the winner. Doodle’s free plan now gives you one group poll, one booking page and one sign-up sheet, with ads. Anything more is a paid seat. If that’s the part you use, a free open-source poll does the job, and you can run it on your own server so nobody’s calendar data sits with a third party.</p>
+
+<h2>Cost for one organizer and for five</h2>
+<div class="compare-wrap"><table class="compare">
+<thead><tr><th scope="col">Option</th><th scope="col">1 organizer / mo</th><th scope="col">5 organizers / mo</th><th scope="col">What you get</th><th scope="col">Runs where</th></tr></thead>
+<tbody>{rows.map(r => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>)}</tbody>
+</table></div>
+<p class="note">Participants are free on every option. Doodle’s Pro and Team prices are UNCONFIRMED: the page fills them in with a script, and the page source lists many old plan prices, so I couldn’t tell which one is current. Self-hosted Rallly may need a license for more than one user; I haven’t read Rallly’s <a href={S.ralllyLic} rel="nofollow">licensing page</a> yet (UNCONFIRMED).</p>
+
+<h2>My picks</h2>
+<ul>
+  <li><b>Rallly</b> for almost everyone. It is a straight Doodle-style poll with no ads and no sign-up for participants. Use the free hosted plan if you run a poll now and then; self-host it if you run a lot of them or want the data on your own server. The <a href={S.ralllySelf} rel="nofollow">self-hosting docs</a> describe one Docker Compose stack with HTTPS, PostgreSQL and file storage built in. The <a href={S.ralllyHub} rel="nofollow">image</a> is about 301 MB compressed (latest tag, pushed Nov 29, 2026, checked through Docker Hub’s API), so a small server is fine.</li>
+  <li><b>Nextcloud Polls</b> if you already run Nextcloud. It is an AGPL app that adds date and text polls to the server you have, so there is nothing new to host. Its <a href={S.ncPolls} rel="nofollow">repo</a> had a push on Dec 13, 2026. On its own it is not worth installing Nextcloud for.</li>
+  <li><b>Crab Fit</b> if your group finds Doodle’s grid of checkboxes clumsy. People paint their free hours on a grid and it shows the overlap. It is GPL-3.0 and <a href={S.crab} rel="nofollow">self-hostable</a>, but the last push was April 2026, so it moves slowly.</li>
+</ul>
+
+<h2>Honest limits</h2>
+<ul>
+  <li>None of these replace Doodle’s booking pages or sign-up sheets; I didn’t see sign-up sheets in Rallly’s plan table. For booking links, look at <a href={S.calRef} rel="sponsored nofollow">Cal.com</a> (affiliate link) or the free, self-hosted Easy!Appointments on the <a href="/alternatives/calendly/">Calendly alternatives</a> page.</li>
+  <li>Self-hosted Rallly has no API. If you create polls from your own code, that is a Rallly Cloud Pro feature.</li>
+  <li>I haven’t installed any of these for this page. The image size is from Docker Hub’s API, not a pull. The server cost is my estimate for the bundled Rallly stack, not a figure from Rallly.</li>
+  <li><a href={S.frama} rel="nofollow">Framadate</a>, the old French Doodle alternative, is archived. I left it off the picks.</li>
+</ul>
+
+<h2>FAQ</h2>
+{faq.map(x => <><h3>{x.q}</h3><p>{x.a}</p></>)}
+
+<h2>Related</h2>
+<ul>
+  {ra && <li><a href={'/tool/' + ra.slug + '/'}>Rallly</a> on this site</li>}
+  <li><a href="/alternatives/calendly/">Open-source Calendly alternatives</a>, for booking pages</li>
+  <li><a href="/alternatives/simplybook-latepoint-scheduall/">SimplyBook.me and LatePoint alternatives</a>, for appointments with staff and services</li>
+</ul>
+</div></section>
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />
