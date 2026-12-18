@@ -2,6 +2,7 @@
 import { listings, fmtDate } from '../../lib/data';
 const CHECKED = 'Dec 14, 2026';
 const CHECKED2 = 'Dec 16, 2026';
+const CHECKED3 = 'Dec 18, 2026';
 const S = {
   doodle: 'https://doodle.com/en/premium',
   doodleHelp: 'https://help.doodle.com/en/articles/9457366-how-much-does-doodle-cost',
@@ -30,7 +31,7 @@ const S = {
 // Framadate repo on framagit: archived (read-only), last commit Nov 20, 2025.
 // Read Dec 16: Doodle help 'How much does Doodle cost?': Professional single license US $17/month or $132/year; Team $21/user/month or $16/user/month billed yearly,
 //   min 2 users, 2-5 seats; cheaper per seat from 6 (14/19) and 21+ (13/17). Rallly licensing page: Personal 1 user free; Plus up to 5 users $49; Organization
-//   up to 50 users $499; Enterprise from $999; perpetual for v4.x; guest voters don't count; honor system. Rallly Pro monthly still not in page text.
+//   up to 50 users $499; Enterprise from $999; perpetual for v4.x; guest voters don't count; honor system. Read Dec 18: Rallly /pricing JSON shows Pro USD monthly 1000 cents ($10/seat/mo) and yearly 7200 cents ($72/yr = $6/seat/mo).
 // Reused, not re-read: DigitalOcean Basic 2 GiB droplet $12/mo (Nov 23).
 const ra = listings.find(l => l.slug === 'lukevella--rallly');
 const fetched = ra?.fetchedAt;
@@ -40,14 +41,14 @@ const rows: [string, string, string, string, string][] = [
   ['Doodle Team', 'n/a', '$80.00 (5 × $16 yearly), $105 monthly', 'Adds admin console, roles, co-hosts, branding', 'Hosted'],
   ['Doodle Enterprise', 'n/a', 'From $11,000 a year', '50+ employees, SSO, SLA', 'Hosted'],
   ['Rallly Hobby', '$0', '$0 each', '3 polls open at once, polls deleted 30 days after the last date', 'Hosted'],
-  ['Rallly Pro', '$6.00', '$30.00 (5 × $6)', 'Unlimited open polls, team, branding, API, webhooks', 'Hosted, billed yearly'],
+  ['Rallly Pro', '$6.00 yearly ($10 monthly)', '$30.00 yearly ($50 monthly)', 'Unlimited open polls, team, branding, API, webhooks', 'Hosted'],
   ['Rallly self-hosted', 'about $12.00 server', 'about $12.00 server, plus $49 one-time license for up to 5 users', 'No open-poll limit, no API', 'Your server'],
   ['Nextcloud Polls', '$0 app', '$0 app', 'Date and text polls inside Nextcloud', 'Your Nextcloud'],
   ['Crab Fit', '$0', '$0', 'Paint-your-availability grid, no accounts', 'crab.fit or your server'],
 ];
 const faq = [
   { q: 'What is the best open-source Doodle alternative?', a: 'Rallly. It does the one thing most people use Doodle for, a poll where everyone ticks the times that work, and it does it without ads or making participants sign up. It is AGPL-3.0, you can self-host it with one Docker Compose stack, and the hosted free plan is enough for occasional use. Nextcloud Polls is the better pick only if your team already lives in Nextcloud.' },
-  { q: 'Is Rallly free?', a: 'The hosted Hobby plan is free with no time limit: unlimited participants, but only 3 polls open at a time, 10 email invites in total, and polls are deleted 30 days after their last date. Pro is $6 per seat a month billed yearly (read ' + CHECKED + '), and Rallly says that is an early-adopter rate that will go up. Self-hosted Rallly has no open-poll limit.' },
+  { q: 'Is Rallly free?', a: 'The hosted Hobby plan is free with no time limit: unlimited participants, but only 3 polls open at a time, 10 email invites in total, and polls are deleted 30 days after their last date. Pro is $6 per seat a month billed yearly ($72 a year) or $10 billed monthly (read ' + CHECKED3 + '), and Rallly says that is an early-adopter rate that will go up. Self-hosted Rallly has no open-poll limit.' },
   { q: 'How much does Doodle cost?', a: 'Doodle’s help center (read ' + CHECKED2 + ') lists Pro, the single-user plan, at $17 a month or $132 a year in the US, and Team at $16 per user a month billed yearly or $21 billed monthly, with a minimum of 2 users; the per-seat price drops from 6 seats. Free is $0 with one group poll, one booking page and one sign-up sheet, and Enterprise starts at USD 11k a year. Only the person organizing pays; participants never need an account.' },
   { q: 'Can I self-host Rallly?', a: 'Yes. Rallly ships a single Docker Compose stack with Traefik (HTTPS via Let’s Encrypt), the app, PostgreSQL and Garage for file storage, and only ports 80 and 443 are exposed. The image I checked on Docker Hub is about 301 MB compressed. There is no limit on open polls and no API. It is free for one user; a team needs a license key, which Rallly’s licensing page (read ' + CHECKED2 + ') prices at $49 one-time for up to 5 users and $499 for up to 50, perpetual for the v4 releases. People who only vote do not count as users.' },
   { q: 'Is Framadate still maintained?', a: 'No. The Framadate repository on Framasoft’s GitLab is archived and read-only; the last commit is from November 2025. I would not start a new self-hosted install on it. Rallly is the closest maintained replacement.' },
@@ -66,7 +67,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
 <thead><tr><th scope="col">Option</th><th scope="col">1 organizer / mo</th><th scope="col">5 organizers / mo</th><th scope="col">What you get</th><th scope="col">Runs where</th></tr></thead>
 <tbody>{rows.map(r => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>)}</tbody>
 </table></div>
-<p class="note">Participants are free on every option. Doodle Pro and Team prices are from <a href={S.doodleHelp} rel="nofollow">Doodle’s help center</a>, read {CHECKED2}; Team needs at least 2 users. Self-hosted Rallly is free for one user; more users need a one-time license from <a href={S.ralllyLic} rel="nofollow">Rallly’s licensing page</a> ($49 up to 5, $499 up to 50, read {CHECKED2}). Rallly Pro’s monthly-billed price was not in the page text (UNCONFIRMED).</p>
+<p class="note">Participants are free on every option. Doodle Pro and Team prices are from <a href={S.doodleHelp} rel="nofollow">Doodle’s help center</a>, read {CHECKED2}; Team needs at least 2 users. Self-hosted Rallly is free for one user; more users need a one-time license from <a href={S.ralllyLic} rel="nofollow">Rallly’s licensing page</a> ($49 up to 5, $499 up to 50, read {CHECKED2}). Rallly Pro is $6 a seat a month billed yearly ($72 a year) or $10 billed monthly, read {CHECKED3}.</p>
 
 <h2>My picks</h2>
 <ul>

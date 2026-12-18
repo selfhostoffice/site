@@ -1,6 +1,6 @@
 ---
 import { listings, fmtDate } from '../../lib/data';
-const CHECKED = 'Dec 16, 2026';
+const CHECKED = 'Dec 18, 2026';
 const S = {
   calendly: 'https://calendly.com/pricing',
   cal: 'https://cal.com/pricing',
@@ -8,48 +8,48 @@ const S = {
   eaHub: 'https://hub.docker.com/r/alextselegidis/easyappointments',
   do: 'https://www.digitalocean.com/pricing/droplets',
 };
-// Read Dec 16, 2026, ~1 AM CT. USD, per seat per month billed yearly.
-// Calendly /pricing: Free (1 event type, 1 calendar connection, one-on-one only); Standard $10/seat/mo yearly ("Save 17%"); Teams $16 ("Save 20%", round-robin,
-//   routing, Salesforce); Enterprise "Starts at $15k/yr", from 50 seats. Monthly-billed amounts are not in the page text.
-// Cal.com /pricing: Individuals free (1 user, unlimited links and calendars, Stripe/PayPal); Teams $12/user/mo yearly ("Save 25%", round-robin, routing forms,
-//   remove branding); Organizations $28; Enterprise custom.
-// Docker Hub API, alextselegidis/easyappointments:latest (pushed Oct 22, 2026): 219,267,389 bytes compressed amd64.
+// Read Dec 18, 2026, ~1 AM CT. USD, per seat per month.
+// Calendly /pricing: Free (1 event type, 1 calendar connection, one-on-one only); Standard $10/seat/mo yearly or $12 monthly ("Save 17%");
+//   Teams $16/seat/mo yearly or $20 monthly ("Save 20%", round-robin, routing, Salesforce); Enterprise "Starts at $15k/yr", from 50 seats.
+// Cal.com /pricing: Individuals free (1 user, unlimited links and calendars, Stripe/PayPal); Teams $12/user/mo yearly or $16 monthly ("Save 25%",
+//   round-robin, routing forms, remove branding); Organizations $28/user/mo yearly or $37 monthly; Enterprise custom.
+// Docker Hub API (checked Dec 16, 2026), alextselegidis/easyappointments:latest (pushed Oct 22, 2026): 219,267,389 bytes compressed amd64.
 // Reused, not re-read: DigitalOcean Basic 2 GiB $12/mo (Nov 23) and 4 GiB $24/mo (Nov 12). Cal.diy limits from its docs, read Nov 12 for the compare page.
 const ea = listings.find(l => l.slug === 'alextselegidis--easyappointments');
 const diy = listings.find(l => l.slug === 'calcom--cal.diy');
 const rows: [string, string, string, string, string][] = [
   ['Calendly Free', '$0', 'n/a', 'One event type, one calendar, one-on-one only', 'Hosted'],
-  ['Calendly Standard', '$10', '$50 (5 × $10)', 'Unlimited event types, reminders, Stripe and PayPal', 'Hosted'],
-  ['Calendly Teams', '$16', '$80 (5 × $16)', 'Adds round-robin, routing, Salesforce', 'Hosted'],
+  ['Calendly Standard', '$10 yearly ($12 monthly)', '$50 yearly ($60 monthly)', 'Unlimited event types, reminders, Stripe and PayPal', 'Hosted'],
+  ['Calendly Teams', '$16 yearly ($20 monthly)', '$80 yearly ($100 monthly)', 'Adds round-robin, routing, Salesforce', 'Hosted'],
   ['Cal.com Free', '$0', 'n/a (1 user)', 'Unlimited links and calendars, Stripe and PayPal', 'Hosted'],
-  ['Cal.com Teams', '$12', '$60 (5 × $12)', 'Round-robin, routing forms, no Cal.com branding', 'Hosted'],
+  ['Cal.com Teams', '$12 yearly ($16 monthly)', '$60 yearly ($80 monthly)', 'Round-robin, routing forms, no Cal.com branding', 'Hosted'],
   ['Cal.diy', 'about $24 server', 'not built for teams', 'Personal booking page, no round-robin or routing', 'Your server'],
   ['Easy!Appointments', 'about $12 server', 'about $12 server', 'Staff calendars, services, public booking page', 'Your server'],
 ];
 const faq = [
-  { q: 'What is the best open-source Calendly alternative?', a: 'For one person, Cal.diy: it is the MIT-licensed, self-hostable version of Cal.com and gives you a proper personal booking page. For a small team or a business that books services with staff, Easy!Appointments, because Cal.diy has no team features. If you want Calendly’s team features without running a server, Cal.com’s hosted Teams plan is $12 a user a month billed yearly (read ' + CHECKED + '), against $16 for Calendly Teams.' },
-  { q: 'How much does Calendly cost?', a: 'On ' + CHECKED + ' Calendly’s pricing page showed Free (one event type and one calendar), Standard at $10 a seat a month and Teams at $16, both billed yearly, and Enterprise starting at $15,000 a year from 50 seats. Monthly billing costs more; the page says yearly saves up to 20%, but the monthly amounts were not in the page text I read.' },
-  { q: 'Is Cal.com really free?', a: 'The hosted Individuals plan is free for one user with unlimited links and calendar connections. Teams is $12 per user a month billed yearly and Organizations $28. The self-hosted code is Cal.diy, which is free but leaves out team features such as round-robin, routing forms and workflows.' },
+  { q: 'What is the best open-source Calendly alternative?', a: 'For one person, Cal.diy: it is the MIT-licensed, self-hostable version of Cal.com and gives you a proper personal booking page. For a small team or a business that books services with staff, Easy!Appointments, because Cal.diy has no team features. If you want Calendly’s team features without running a server, Cal.com’s hosted Teams plan is $12 a user a month billed yearly or $16 billed monthly (read ' + CHECKED + '), against $16 yearly or $20 monthly for Calendly Teams.' },
+  { q: 'How much does Calendly cost?', a: 'On ' + CHECKED + ' Calendly’s pricing page showed Free (one event type and one calendar), Standard at $10 a seat a month billed yearly or $12 billed monthly, Teams at $16 yearly or $20 monthly, and Enterprise starting at $15,000 a year from 50 seats.' },
+  { q: 'Is Cal.com really free?', a: 'The hosted Individuals plan is free for one user with unlimited links and calendar connections. Teams is $12 per user a month billed yearly ($16 billed monthly) and Organizations is $28 billed yearly ($37 billed monthly), read ' + CHECKED + '. The self-hosted code is Cal.diy, which is free but leaves out team features such as round-robin, routing forms and workflows.' },
   { q: 'Can I self-host a Calendly alternative with Docker?', a: 'Yes. Easy!Appointments publishes an official image on Docker Hub; the latest tag I checked through Docker Hub’s API was about 219 MB compressed and was pushed on Oct 22, 2026. It needs MySQL next to it. A $12 2 GiB server is my estimate for that, not the project’s figure. For Cal.diy I could not find a ready-made official image when I last checked in November, so plan on building it yourself.' },
   { q: 'What about group polls instead of booking links?', a: 'If you mostly use Calendly’s meeting polls to find a time for a group, a poll tool fits better. I cover Rallly, Nextcloud Polls and Crab Fit on the Doodle alternatives page.' },
 ];
 const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <section style="padding-top:6px"><div class="wrap prose">
-<p class="note"><b>Checked on {CHECKED}.</b> Prices are US dollars per seat per month, billed yearly, from <a href={S.calendly} rel="nofollow">Calendly’s pricing page</a> and <a href={S.cal} rel="nofollow">Cal.com’s pricing page</a>, both read {CHECKED}. Server figures are DigitalOcean droplets from my November checks, not re-read tonight. One link below is an affiliate link and is marked; see the <a href="/disclosure/">disclosure</a>.</p>
+<p class="note"><b>Checked on {CHECKED}.</b> Prices are US dollars per seat per month from <a href={S.calendly} rel="nofollow">Calendly’s pricing page</a> and <a href={S.cal} rel="nofollow">Cal.com’s pricing page</a>, both read {CHECKED}. Server figures are DigitalOcean droplets from my November checks, not re-read tonight. One link below is an affiliate link and is marked; see the <a href="/disclosure/">disclosure</a>.</p>
 
 <h2>Cost for one person and for a team of five</h2>
 <div class="compare-wrap"><table class="compare">
 <thead><tr><th scope="col">Option</th><th scope="col">1 person / mo</th><th scope="col">5 people / mo</th><th scope="col">What you get</th><th scope="col">Runs where</th></tr></thead>
 <tbody>{rows.map(r => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td><td>{r[3]}</td><td>{r[4]}</td></tr>)}</tbody>
 </table></div>
-<p class="note">People who book with you never pay or need a seat on any of these. Over a year, five people on Calendly Teams pay $960 and on Cal.com Teams $720. The self-hosted rows are server cost only and leave out your time to run updates and backups.</p>
+<p class="note">People who book with you never pay or need a seat on any of these. Over a year on annual billing, five people on Calendly Teams pay $960 ($1,200 billed monthly) and on Cal.com Teams $720 ($960 billed monthly). The self-hosted rows are server cost only and leave out your time to run updates and backups.</p>
 
 <h2>Which one I would pick</h2>
 <ul>
   <li><b>Just you, and you want your own server:</b> Cal.diy{diy && <> ({diy.stars.toLocaleString('en-US')} GitHub stars, MIT)</>}. It covers what most people pay Calendly Standard for: several event types, calendar checks, video links and paid bookings. The catch is setup. I go through it in <a href="/compare/calendly-vs-cal-com-vs-cal-diy/">Calendly vs Cal.com vs Cal.diy</a>.</li>
   <li><b>A small business booking services with staff:</b> Easy!Appointments{ea && <> ({ea.stars.toLocaleString('en-US')} stars, GPL-3.0)</>}. One install covers the whole team, so the bill stays the same at 5 people or 15. The <a href={S.eaHub} rel="nofollow">official image</a> is about 219 MB compressed.</li>
-  <li><b>A sales or support team that needs round-robin and routing, and no server:</b> <a href={S.calRef} rel="sponsored nofollow">Cal.com Teams</a> (affiliate link). It does what Calendly Teams does for $4 less per person a month on yearly billing, and it imports Calendly event types.</li>
+  <li><b>A sales or support team that needs round-robin and routing, and no server:</b> <a href={S.calRef} rel="sponsored nofollow">Cal.com Teams</a> (affiliate link). It does what Calendly Teams does for $4 less per person a month on either yearly or monthly billing, and it imports Calendly event types.</li>
 </ul>
 
 <h2>Honest limits</h2>
@@ -57,7 +57,6 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
   <li>Cal.diy is for one person. Its docs say it has no teams, round-robin, routing forms, workflows or SSO.</li>
   <li>Easy!Appointments looks older than Calendly and has no routing forms or CRM sync. It suits a salon, clinic or tutor better than a sales team.</li>
   <li>I haven’t installed these for this page. The image size comes from Docker Hub’s API, not a pull, and the server sizes are my estimates.</li>
-  <li>Calendly’s and Cal.com’s monthly-billed prices were not in the page text, so every paid number above is the yearly rate.</li>
 </ul>
 
 <h2>FAQ</h2>
