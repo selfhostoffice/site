@@ -1,10 +1,13 @@
 ---
 import { listings, fmtDate } from '../../lib/data';
-const CHECKED = 'Dec 7, 2026';
+const CHECKED = 'Dec 25, 2026';
+const DOCKER_CHECKED = 'Dec 7, 2026';
 const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const get = (slug: string) => listings.find(l => l.slug === slug);
 const S = {
-  adobe: 'https://www.adobe.com/acrobat/pricing.html',
+  adobe: 'https://www.adobe.com/acrobat/pricing/business.html',
+  adobeTeams: 'https://www.adobe.com/acrobat/business/pricing-plans.html',
+  adobeProBuy: 'https://www.adobe.com/mini-plans/buy/acrobat-pro.html',
   stirling: 'https://stirling.com/pricing',
   stirlingLic: 'https://github.com/Stirling-Tools/Stirling-PDF/blob/main/LICENSE',
   stirlingDocker: 'https://docs.stirlingpdf.com/Server/Install/Docker/',
@@ -17,20 +20,28 @@ const S = {
   arranger: 'https://github.com/pdfarranger/pdfarranger',
   xournal: 'https://github.com/xournalpp/xournalpp',
 };
-// Read Dec 7, 2026, ~1 AM CT. USD.
-// Adobe US pricing page (individual, annual commitment billed monthly): Standard $14.99, Pro $19.99, Studio $24.99 per month.
-//   Early-cancel fee up to half the remaining annual commitment after 14 days. Month-to-month and Acrobat Teams prices are not in the page HTML (UNCONFIRMED).
+// Read Dec 25, 2026, ~1 AM CT. USD.
+// Adobe US individual pricing (adobe.com/acrobat/pricing/business.html, annual commitment billed monthly):
+//   Standard $14.99, Pro $19.99 ($239.88/yr prepaid), Studio $24.99 per month.
+//   Early-cancel fee up to half the remaining annual commitment after 14 days.
+//   Individual Pro month-to-month (adobe.com/mini-plans/buy/acrobat-pro.html): $29.99/mo. Standard month-to-month page returned 404 (UNCONFIRMED).
+// Adobe US Teams pricing (adobe.com/acrobat/business/pricing-plans.html, annual commitment billed monthly, adds Admin console, 24x7 support, company asset ownership):
+//   Standard for teams $16.99/license, Pro for teams $23.99/license ($287.88/yr prepaid), Studio for teams $29.99/license; Express for teams $11.99 regular ($8.26 first-yr promo for 2+).
 //   Compare table: OCR of scans, redaction, compare versions are Pro and Studio only, not Standard.
-// Stirling pricing: Free $0 (1 user on Stirling Cloud, up to 5 users on your own server, 1,000 automation credits/mo);
+// Stirling pricing (re-read Dec 25, 2026): Free $0 (1 user on Stirling Cloud, up to 5 users on your own server, 1,000 automation credits/mo);
 //   Team $1/user/month billed yearly (2,500 credits/mo); Enterprise by quote. Hand-run tools use no credits.
-// Stirling docs: latest 4 GB suggested, latest-fat 6 GB, latest-ultra-lite 2 GB (no login, no OCR/Office). 1-10 users: 2-4 cores, 4 GB, 10 GB disk.
-// Docker Hub compressed amd64 sizes read Dec 7: stirling-pdf 3.5.0 1,117.1 MB, 3.5.0-fat 1,172.0 MB, 3.5.0-ultra-lite 363.1 MB; paperless-ngx 3.5.1 820.4 MB.
-// DigitalOcean Basic Droplets as read Dec 2 for the Mailchimp guide: 2 GiB $12, 4 GiB $24.
+// Reused from Dec 7, 2026 (not re-read tonight):
+//   Stirling docs: latest 4 GB suggested, latest-fat 6 GB, latest-ultra-lite 2 GB (no login, no OCR/Office). 1-10 users: 2-4 cores, 4 GB, 10 GB disk.
+//   Docker Hub compressed amd64 sizes: stirling-pdf 3.5.0 1,117.1 MB, 3.5.0-fat 1,172.0 MB, 3.5.0-ultra-lite 363.1 MB; paperless-ngx 3.5.1 820.4 MB.
+//   DigitalOcean Basic Droplets (read Dec 2): 2 GiB $12, 4 GiB $24.
 const users = 5;
 const rows = [
-  { o: 'Acrobat Standard', how: 'Adobe, annual plan', per: 14.99, total: 14.99 * users, ocr: 'No' },
-  { o: 'Acrobat Pro', how: 'Adobe, annual plan', per: 19.99, total: 19.99 * users, ocr: 'Yes' },
-  { o: 'Acrobat Studio', how: 'Adobe, annual plan', per: 24.99, total: 24.99 * users, ocr: 'Yes' },
+  { o: 'Acrobat Standard (individual)', how: 'Adobe, annual plan', per: 14.99, total: 14.99 * users, ocr: 'No' },
+  { o: 'Acrobat Standard for teams', how: 'Adobe, annual + admin console', per: 16.99, total: 16.99 * users, ocr: 'No' },
+  { o: 'Acrobat Pro (individual)', how: 'Adobe, annual plan', per: 19.99, total: 19.99 * users, ocr: 'Yes' },
+  { o: 'Acrobat Pro for teams', how: 'Adobe, annual + admin console', per: 23.99, total: 23.99 * users, ocr: 'Yes' },
+  { o: 'Acrobat Pro (month-to-month)', how: 'Adobe, individual, no annual lock-in', per: 29.99, total: 29.99 * users, ocr: 'Yes' },
+  { o: 'Acrobat Studio for teams', how: 'Adobe, annual + AI Assistant + admin', per: 29.99, total: 29.99 * users, ocr: 'Yes' },
   { o: 'Stirling-PDF Free, self-hosted (latest image)', how: 'Your 4 GB server', per: null, total: 24, ocr: 'Yes' },
   { o: 'Stirling-PDF Free, self-hosted (ultra-lite)', how: 'Your 2 GB server', per: null, total: 12, ocr: 'No' },
   { o: 'Stirling-PDF Team on your server', how: '$1/user + 4 GB server', per: 1, total: 24 + users, ocr: 'Yes' },
@@ -49,13 +60,13 @@ const faq = [
   { q: 'What is the best open-source replacement for Adobe Reader?', a: 'If all you do is read and print, you may not need to install anything: current browsers open PDFs on their own. For a separate reader on Windows, SumatraPDF (GPL-3.0) is the one I’d pick. For filling in, annotating or writing on PDFs with a pen, Xournal++ does that on Linux, macOS and Windows.' },
   { q: 'Can Stirling-PDF edit the text in a PDF like Acrobat?', a: 'Stirling lists a PDF editor on every plan, including Free. I have not tested how well it edits text in a dense layout compared with Acrobat, which reflows paragraphs when you edit them, so treat that as UNCONFIRMED. For merging, splitting, OCR, compressing, converting and redacting, those tools are documented and included in the standard image.' },
   { q: 'How do I OCR scanned PDFs for free?', a: 'Stirling-PDF’s standard Docker image ships with Tesseract and OCRmyPDF, so OCR works out of the box. Note that Adobe puts OCR of scanned documents in Acrobat Pro and Studio, not Standard. The ultra-lite Stirling image leaves OCR out, so use the standard one if you scan.' },
-  { q: 'How much does self-hosting Stirling-PDF cost?', a: `The software is free for up to 5 users on your own server. Stirling’s docs suggest 4 GB of memory for the standard image, which is a $24/month DigitalOcean Droplet at the price I read on Dec 2. For 5 people that is ${money(24)} a month against ${money(14.99 * users)} for five Acrobat Standard seats on Adobe’s annual plan. A machine you already have costs nothing extra.` },
+  { q: 'How much does self-hosting Stirling-PDF cost?', a: `The software is free for up to 5 users on your own server. Stirling’s docs suggest 4 GB of memory for the standard image, which is a $24/month DigitalOcean Droplet at the price I read on Dec 2. For 5 people that is ${money(24)} a month (${money(24 * 12)} a year) against ${money(16.99 * users)} for five Acrobat Standard for teams seats or ${money(23.99 * users)} for five Acrobat Pro for teams seats on Adobe’s annual plan. A machine you already have costs nothing extra.` },
   { q: 'Is Stirling-PDF really open source?', a: 'Mostly. Its LICENSE file puts the code under MIT, except for named folders (proprietary features, the SaaS app, the engine and parts of the frontend) that have their own licenses. That is why GitHub shows the license as “Other”. The free self-hosted version is fine for a small team; read those folder licenses before you build a product on it.' },
 ];
 const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <section style="padding-top:6px"><div class="wrap prose">
-<p class="note"><b>Checked on {CHECKED}.</b> GitHub numbers refresh nightly{fetched && <> (last fetch {fmtDate(fetched)})</>}. Prices are in US dollars, read from <a href={S.adobe} rel="nofollow">Adobe’s</a> and <a href={S.stirling} rel="nofollow">Stirling’s</a> pricing pages that night. <b>Disclosure:</b> no affiliate links on this page. Adobe, Stirling and DigitalOcean don’t pay us. <a href="/disclosure/">How this site makes money</a>.</p>
+<p class="note"><b>Prices checked on {CHECKED}.</b> GitHub numbers refresh nightly{fetched && <> (last fetch {fmtDate(fetched)})</>}. Prices are in US dollars, read from <a href={S.adobe} rel="nofollow">Adobe’s individual</a>, <a href={S.adobeTeams} rel="nofollow">Adobe’s teams</a>, <a href={S.adobeProBuy} rel="nofollow">Acrobat Pro checkout</a> and <a href={S.stirling} rel="nofollow">Stirling’s</a> pricing pages on {CHECKED}. Docker image sizes and desktop GitHub counts are from {DOCKER_CHECKED} and were not re-checked tonight. <b>Disclosure:</b> no affiliate links on this page. Adobe, Stirling and DigitalOcean don’t pay us. <a href="/disclosure/">How this site makes money</a>.</p>
 
 <h2>The short version</h2>
 <ul>
@@ -68,15 +79,15 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
 </ul>
 
 <h2>What 5 people pay per month</h2>
-<p>Five users, prices read {CHECKED}. Adobe’s prices are for an individual annual plan billed monthly; Adobe charges a fee of up to half the remaining year if you cancel after 14 days. Month-to-month and Acrobat Teams prices weren’t on the page I read (UNCONFIRMED). Server costs are DigitalOcean’s Basic Droplet prices from my <a href={S.do} rel="nofollow">Dec 2 read</a>.</p>
+<p>Five users, prices read {CHECKED}. Most comparisons quote Adobe’s individual annual plans ($14.99 for Standard, $19.99 for Pro, $24.99 for Studio), but a 5-person office that wants centralized license management and company asset ownership pays Adobe’s Teams rates: $16.99 per license for Standard for teams, $23.99 for Pro for teams ($287.88 a year prepaid) and $29.99 for Studio for teams. All of Adobe’s annual plans charge up to half the remaining year if you cancel after 14 days; skipping the annual commitment on individual Acrobat Pro raises the price to $29.99 a month. Server costs are DigitalOcean’s Basic Droplet prices from my <a href={S.do} rel="nofollow">Dec 2 read</a>.</p>
 <div class="compare-wrap"><table class="compare">
 <thead><tr><th scope="col">Option</th><th scope="col">Where it runs</th><th scope="col">Per user</th><th scope="col">5 users / month</th><th scope="col">OCR scans</th></tr></thead>
 <tbody>{rows.map(r => <tr><th scope="row">{r.o}</th><td>{r.how}</td><td>{r.per === null ? 'free (up to 5)' : r.per === 0 ? 'free' : money(r.per)}</td><td>{money(r.total)}</td><td>{r.ocr}</td></tr>)}</tbody>
 </table></div>
-<p>Five Acrobat Pro seats come to {money(19.99 * users)} a month, or {money(19.99 * users * 12)} a year. Stirling-PDF on a 4 GB server is {money(24 * 12)} a year, and less if you run it on a machine you already own. Stirling’s Team plan ($1 per user a month, billed yearly) adds team admin and more automation credits; you don’t need it to use the tools by hand, which never use credits.</p>
+<p>Five Acrobat Pro for teams seats come to {money(23.99 * users)} a month, or {money(23.99 * users * 12)} a year ({money(19.99 * users * 12)} a year if you buy five separate individual seats). Stirling-PDF on a 4 GB server is {money(24 * 12)} a year, and less if you run it on a machine you already own. Stirling’s Team plan ($1 per user a month, billed yearly, {money((24 + users) * 12)} a year including the server) adds team admin, unified billing and more automation credits; you don’t need it to use the tools by hand, which never use credits.</p>
 
 <h2>Stirling-PDF: what you’re actually running</h2>
-<p>It comes in three Docker images. I read their sizes on Docker Hub tonight (compressed, amd64, version 3.5.0 from Nov 22):</p>
+<p>It comes in three Docker images. I read their sizes on Docker Hub on {DOCKER_CHECKED} (compressed, amd64, version 3.5.0 from Nov 22):</p>
 <ul>
   <li><b>latest</b>, 1,117.1 MB. Login and admin settings, plus LibreOffice, Tesseract, OCRmyPDF, Calibre and Ghostscript for conversions and OCR. Stirling suggests 4 GB of memory.</li>
   <li><b>latest-fat</b>, 1,172.0 MB. Adds an AI engine that stays off until you turn it on. 6 GB suggested.</li>
@@ -86,7 +97,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
 {pl && <p>For comparison, Paperless-ngx 3.5.1 is 820.4 MB on Docker Hub. It OCRs everything you feed it and makes it searchable, which is often what people really want when they say they need Acrobat for scans.</p>}
 
 <h2>Desktop tools for one PC</h2>
-<p>None of these is a full Acrobat replacement, but between them they cover what most people open Acrobat for. Licenses and stars from GitHub on {CHECKED}.</p>
+<p>None of these is a full Acrobat replacement, but between them they cover what most people open Acrobat for. Licenses and stars from GitHub on {DOCKER_CHECKED}.</p>
 <ul>{desk.map(d => <li><b><a href={d.url} rel="nofollow">{d.name}</a></b> ({d.lic}, {d.stars.toLocaleString('en-US')} stars). {d.what}</li>)}</ul>
 
 <h2>My picks, and why</h2>
@@ -101,7 +112,7 @@ const schema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntit
 <ul>
   <li>I haven’t installed Stirling-PDF or Paperless-ngx for this page (no Docker on the machine I wrote it on). Memory and disk numbers are Stirling’s own suggestions; image sizes are what Docker Hub reports.</li>
   <li>I haven’t tested text editing in Stirling-PDF against Acrobat. That’s the gap I’d check first before cancelling Acrobat Pro.</li>
-  <li>Acrobat month-to-month and Teams prices: UNCONFIRMED, not shown on the page I read.</li>
+  <li>Acrobat Standard month-to-month pricing is UNCONFIRMED (Adobe’s Standard mini-plan URL returned 404 on {CHECKED}); Adobe’s Teams page lists annual-commitment plans only.</li>
   <li>Stirling-PDF isn’t all MIT. Parts of the repo have <a href={S.stirlingLic} rel="nofollow">their own licenses</a>.</li>
   <li>Prices change. The date at the top is when I read them.</li>
 </ul>
