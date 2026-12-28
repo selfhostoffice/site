@@ -8,6 +8,7 @@ const ea = listings.find(l => l.slug === 'alextselegidis--easyappointments')!;
 const EA_CHECKED = 'Nov 16, 2026';
 const aff = (affiliates as Record<string, { href: string; label: string; terms: string }>)['calcom--cal.diy'];
 const CHECKED = 'Nov 12, 2026';
+const RECHECKED = 'Dec 28, 2026';
 const S = {
   calendly: 'https://calendly.com/pricing',
   calcom: 'https://cal.com/pricing',
@@ -21,7 +22,8 @@ const S = {
 };
 // Per seat per month, billed yearly, read off the vendor pages on CHECKED.
 const CY = { std: 10, teams: 16 }; // Calendly yearly
-const CM = { std: 12, teams: 20 }; // Calendly monthly (third-party reads, see note)
+const CM = { std: 12, teams: 20 }; // Calendly monthly, from calendly.com/pricing page data, re-read RECHECKED
+const KM = { teams: 16, orgs: 37 }; // Cal.com monthly, from cal.com/pricing page data, re-read RECHECKED
 const K = { teams: 12, orgs: 28 }; // Cal.com yearly
 const DO4 = 24; // DigitalOcean Basic 4 GiB / 2 vCPU
 const f = (n: number) => '$' + n.toLocaleString('en-US');
@@ -31,6 +33,7 @@ const rows = [
   { who: 'Calendly Teams, billed yearly', c: sizes.map(n => yr(n, CY.teams)) },
   { who: 'Calendly Teams, billed monthly', c: sizes.map(n => yr(n, CM.teams)) },
   { who: 'Cal.com Teams, billed yearly', c: sizes.map(n => yr(n, K.teams)) },
+  { who: 'Cal.com Teams, billed monthly', c: sizes.map(n => yr(n, KM.teams)) },
   { who: 'Cal.com Organizations, billed yearly', c: sizes.map(n => yr(n, K.orgs)) },
 ];
 const chart = [
@@ -46,7 +49,7 @@ const faq = [
   { q: 'Does Calendly charge for people who book with me?', a: 'No. Calendly’s pricing page says seats are only needed for hosts who connect calendars; invitees don’t need a seat. Cal.com prices the same way, per user who hosts.' },
 ];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Calendly vs Cal.com vs Cal.diy: what scheduling costs for 1, 5, 10 and 25 people', dateModified: '2026-11-12', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/calendly-vs-cal-com-vs-cal-diy/', Astro.site).toString() },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Calendly vs Cal.com vs Cal.diy: what scheduling costs for 1, 5, 10 and 25 people', dateModified: '2026-12-28', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/calendly-vs-cal-com-vs-cal-diy/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
 import RelatedGuides from '../../components/RelatedGuides.astro';
@@ -82,7 +85,7 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
     </g>;
   })}
 </svg>
-<figcaption class="note">US$ per year, seats × price × 12. Calendly yearly and Cal.com prices from the vendor pages on {CHECKED}; Calendly monthly price from third-party reads (see the note under the table).</figcaption>
+<figcaption class="note">US$ per year, seats × price × 12. Yearly prices from the vendor pages on {CHECKED}; month-to-month prices from the same vendor pages, re-read {RECHECKED}.</figcaption>
 </figure>
 
 <h2>Cost by team size</h2>
@@ -90,7 +93,7 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 <thead><tr><th>Plan</th>{sizes.map(n => <th>{n} people</th>)}</tr></thead>
 <tbody>{rows.map(r => <tr><th scope="row">{r.who}</th>{r.c.map(c => <td><b class="usd">{f(c)}/yr</b></td>)}</tr>)}</tbody>
 </table></div>
-<p class="note">Sources: <a href={S.calendly}>calendly.com/pricing</a> (billed-yearly view: Standard ${CY.std}, Teams ${CY.teams} per seat a month; Enterprise “starts at $15k/yr” from 50 seats) and <a href={S.calcom}>cal.com/pricing</a> (Teams ${K.teams}, Organizations ${K.orgs} per user a month, “Save 25% yearly”), both read {CHECKED}. The copy of Calendly’s page I could read only showed the yearly prices, so the month-to-month figures (${CM.std} Standard, ${CM.teams} Teams) come from two independent reviews that read both toggles, <a href={S.monthly1} rel="nofollow">tools8020</a> (Oct 17) and <a href={S.monthly2} rel="nofollow">SaaS CRM Review</a> (Nov 7). I didn’t get Cal.com’s month-to-month price, so it isn’t in the table.</p>
+<p class="note">Sources: <a href={S.calendly}>calendly.com/pricing</a> (billed-yearly view: Standard ${CY.std}, Teams ${CY.teams} per seat a month; Enterprise “starts at $15k/yr” from 50 seats) and <a href={S.calcom}>cal.com/pricing</a> (Teams ${K.teams}, Organizations ${K.orgs} per user a month, “Save 25% yearly”), both read {CHECKED}. I re-read both pages on {RECHECKED}, and the yearly prices were the same. This time I could also see the month-to-month prices in each page’s own data. Calendly charges ${CM.std} for Standard and ${CM.teams} for Teams per seat a month when billed monthly, which matches what <a href={S.monthly1} rel="nofollow">tools8020</a> and <a href={S.monthly2} rel="nofollow">SaaS CRM Review</a> reported. Cal.com charges ${KM.teams} per user a month for Teams and ${KM.orgs} for Organizations on monthly billing. So on month-to-month billing, Cal.com Teams costs the same ${KM.teams} that Calendly Teams charges on yearly billing.</p>
 <p><a class="btn ghost" href={aff.href} rel="sponsored nofollow" data-track="outbound" data-tool={cal.slug} data-kind="affiliate">{aff.label} (affiliate link)</a></p>
 
 <div class="prose">
@@ -136,7 +139,7 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 <h2>Honest limits</h2>
 <ul>
   <li>I didn’t run Cal.diy for this page. The numbers above are Docker Hub and GitHub reads, plus a server price.</li>
-  <li>Calendly’s month-to-month prices are second-hand (two independent reviews that agree). Its yearly prices I read myself.</li>
+  <li>The month-to-month prices come from the data inside each vendor’s pricing page on {RECHECKED}, not from the price shown by default, which is the yearly one.</li>
   <li>I compared list prices. Neither page showed a discount for small teams, and Calendly’s Notetaker add-on price isn’t in my totals.</li>
   <li>Both companies change plans often. Check the pages again before you buy.</li>
 </ul>
