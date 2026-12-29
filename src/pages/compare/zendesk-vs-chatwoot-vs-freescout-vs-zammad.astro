@@ -8,6 +8,7 @@ const fs = listings.find(l => l.slug === 'freescout-help-desk--freescout')!;
 const zm = listings.find(l => l.slug === 'zammad--zammad')!;
 const aff = (affiliates as Record<string, { href: string; label: string; terms: string }>)['chatwoot--chatwoot'];
 const CHECKED = 'Nov 7, 2026';
+const RECHECKED = 'Dec 29, 2026'; // Zendesk, Help Scout, Chatwoot cloud and Zammad cloud pricing pages re-read; all unchanged
 const ECB = 1.1165; // ECB eurofxref USD per EUR, time=2026-11-06
 const eur = (n: number) => Math.round(n * ECB * 100) / 100;
 const money = (n: number) => '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
@@ -28,7 +29,7 @@ const S = {
 };
 // Prices read Nov 7, 2026.
 // Zendesk (annual billed monthly): Support Team $19/agent, Suite Team $55, Suite Professional $115. Monthly: $25 / $69 / $149.
-// Help Scout (Annual toggle −16% on page): Standard $25, Plus $45, Pro $75 per user/mo. Monthly toggle not captured in this fetch.
+// Help Scout (Annual toggle −16% on page): Standard $25, Plus $45, Pro $75 per user/mo. Billed monthly (page offer data, read Dec 29): $30 / $54 / $90.
 // Chatwoot Cloud: Hacker $0 (≤2 agents), Startups $19, Business $39, Enterprise $99 per agent/mo.
 // Chatwoot self-hosted: Community $0, Premium Support $19, Enterprise $99 per agent/mo.
 // Zammad Cloud (excl. VAT): Starter v2 €7/€9 (max 5), Professional v2 €16/€18 (max 35), Plus v2 €25/€27 (unlimited) per agent/mo annual/monthly.
@@ -75,14 +76,14 @@ const faq = [
   { q: 'What does Zammad cost in US dollars?', a: `Zammad lists cloud prices in euros, excluding VAT. On ${CHECKED} with the ECB rate of ${ECB} USD per EUR (published ${'2026-11-06'}), Professional was about ${money(eur(16))} per agent per month on yearly billing, and Plus about ${money(eur(25))}. Starter is cheaper (€7 ≈ ${money(eur(7))}) but capped at 5 agents. Self-hosted Zammad software is free; paid packages are annual support contracts starting at €2,999 a year.` },
 ];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Zendesk vs Chatwoot vs FreeScout vs Zammad: what a helpdesk costs for 3, 10 and 25 agents', dateModified: '2026-11-07', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/zendesk-vs-chatwoot-vs-freescout-vs-zammad/', Astro.site).toString() },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Zendesk vs Chatwoot vs FreeScout vs Zammad: what a helpdesk costs for 3, 10 and 25 agents', dateModified: '2026-12-29', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/compare/zendesk-vs-chatwoot-vs-freescout-vs-zammad/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(x => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } })) },
 ];
 import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
-<Base title="Zendesk vs Chatwoot vs FreeScout vs Zammad (Nov 2026): cost for 3, 10 and 25 agents" description="Prices read Nov 7, 2026: Zendesk Suite Team is $550/mo for 10 agents, Chatwoot Business $390, Zammad Professional about $179, and self-hosted FreeScout about $14.40 for the server. Help Scout included." schema={schema} crumbs={[['Home', '/'], ['Zendesk vs Chatwoot vs FreeScout vs Zammad', '/compare/zendesk-vs-chatwoot-vs-freescout-vs-zammad/']]}>
+<Base title="Zendesk vs Chatwoot vs FreeScout vs Zammad (Dec 2026): cost for 3, 10 and 25 agents" description="Prices re-checked Dec 29, 2026: Zendesk Suite Team is $550/mo for 10 agents, Chatwoot Business $390, Zammad Professional about $179, and self-hosted FreeScout about $14.40 for the server. Help Scout included." schema={schema} crumbs={[['Home', '/'], ['Zendesk vs Chatwoot vs FreeScout vs Zammad', '/compare/zendesk-vs-chatwoot-vs-freescout-vs-zammad/']]}>
 <div class="wrap page-head prose">
-  <span class="eyebrow">Comparison · Prices read on {CHECKED}</span>
+  <span class="eyebrow">Comparison · Prices read on {CHECKED}, re-checked {RECHECKED}</span>
   <h1>Zendesk vs Chatwoot vs FreeScout vs Zammad: what a helpdesk costs for 3, 10 and 25 agents</h1>
   <p class="muted">Zendesk and Help Scout charge per agent every month. Chatwoot, FreeScout and Zammad are the open-source helpdesks people land on when they search for a way out — Chatwoot and Zammad also sell a hosted version, FreeScout is self-host first with optional paid modules. I read the pricing pages on {CHECKED}, converted Zammad’s euro prices with that day’s ECB rate, priced three team sizes, and pulled the Docker images to see how big they are. I did not get a live RAM figure: FreeScout and friends need MySQL/Postgres, and apt on this test box was returning HTTP 500. Prices are in US dollars, per month.</p>
   <p class="note"><b>Disclosure:</b> the Chatwoot Cloud link on this page is an affiliate link ({aff.terms}). FreeScout, Zammad, Zendesk, Help Scout and DigitalOcean don’t pay us. <a href="/disclosure/">How we make money</a>.</p>
@@ -90,7 +91,7 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
   <h2>The short version</h2>
   <ul>
     <li><b>Zendesk for 10 agents</b> is $190 a month on Support Team and $550 on Suite Team (yearly billing). Suite Professional is $1,150.</li>
-    <li><b>Help Scout</b> showed Standard $25, Plus $45 and Pro $75 per user on the Annual toggle: $250 / $450 / $750 for 10 people.</li>
+    <li><b>Help Scout</b> showed Standard $25, Plus $45 and Pro $75 per user on the Annual toggle: $250 / $450 / $750 for 10 people. Billed month to month it’s $30, $54 and $90 per user.</li>
     <li><b>Chatwoot Cloud</b> is $19 (Startups) or $39 (Business) per agent — $190 or $390 for 10. Enterprise is now listed at $99/agent (it had no public price when I last checked in October).</li>
     <li><b>Zammad Cloud Professional</b> is about {money(eur(16))} per agent yearly (≈{money(eur(160))} for 10). Plus is about {money(eur(25))}/agent.</li>
     <li><b>Self-hosted FreeScout</b> is free software; a 2 GiB server with backups is about $14.40/mo. <b>Chatwoot CE</b> wants 4 GB (≈$28.80). <b>Zammad</b> wants 6 GB minimum, more with Elasticsearch on the same box (I priced an 8 GiB Droplet at $57.60).</li>
@@ -150,8 +151,8 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 
 <h2>How each one charges</h2>
 <p><b>Zendesk</b> (read {CHECKED}): Support Team is the email-focused plan at $19/agent yearly. Suite Team ($55) and Suite Professional ($115) add chat/messaging channels and AI agents; AI resolutions are billed on top ($1.50–$2.00 depending on the meter on the page). Copilot and extra action packs are add-ons.</p>
-<p><b>Help Scout</b>: Standard $25, Plus $45, Pro $75 per user per month on the Annual toggle (page marks Annual as −16%). Extra Docs sites and inboxes have their own monthly fees. AI “Envoy” resolutions are $0.75 each. I could not flip the Monthly toggle from this HTML fetch, so treat the three figures as the annual-billed prices the page displayed.</p>
-<p><b>Chatwoot Cloud</b>: Hacker free for 2 agents / 500 conversations / month. Startups $19, Business $39, Enterprise $99 per agent. Extra Captain AI credits $20 per 1,000. Self-hosted Community Edition is free; Premium Support $19 and Enterprise Edition $99 per agent add branding, roles, Captain AI (per the FAQ — the plan table still marks some AI rows oddly, ask before you buy), SSO and phone support on Enterprise.</p>
+<p><b>Help Scout</b>: Standard $25, Plus $45, Pro $75 per user per month on the Annual toggle (page marks Annual as −16%). Extra Docs sites and inboxes have their own monthly fees. AI “Envoy” resolutions are $0.75 each. Billed monthly instead of yearly, the same page lists $30, $54 and $90 per user (re-read {RECHECKED}), so 10 people on Plus month to month is $540, not $450.</p>
+<p><b>Chatwoot Cloud</b>: Hacker free for 2 agents / 500 conversations / month. Startups $19, Business $39, Enterprise $99 per agent. Extra Captain AI credits $20 per 1,000. Chatwoot’s FAQ says it gives the Startups plan free to open-source projects, and asks nonprofits to email hello@chatwoot.com about the same deal. Self-hosted Community Edition is free; Premium Support $19 and Enterprise Edition $99 per agent add branding, roles, Captain AI (per the FAQ — the plan table still marks some AI rows oddly, ask before you buy), SSO and phone support on Enterprise.</p>
 <p><b>Zammad Cloud</b>: Starter / Professional / Plus in euros per agent, yearly or monthly, prices exclude VAT. AI features optional at €0.03 per AI call. Self-hosted software is free; Zammad sells annual support packages (Business €2,999, Enterprise €5,999, Corporation €9,999).</p>
 <p><b>FreeScout</b>: no seat fee. Core app free. Modules are one-time lifetime licenses (examples checked {CHECKED}: Tags $6.99, Saved Replies $4.99, Knowledge Base $12, API &amp; Webhooks $12.99, Workflows $14.99, Reports $14.99). A useful starter set (tags + saved replies + knowledge base + workflows) is about $39 one time, not monthly.</p>
 
@@ -167,7 +168,8 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 <h2>Honest limits</h2>
 <ul>
   <li>No live RAM measurement this run — PHP/Rails stacks need databases I couldn’t apt-install (Debian mirrors returned HTTP 500 from the test box). Image sizes and vendor requirements only.</li>
-  <li>Help Scout monthly (non-annual) prices were not visible in the static HTML; only the Annual-toggle figures.</li>
+  <li>Zendesk’s month-to-month prices ($25 / $69 / $149) are from my Nov 7 read. On {RECHECKED} the page HTML only showed the yearly prices, which hadn’t changed.</li>
+  <li>FreeScout module prices, PikaPods, DigitalOcean and the Docker image sizes are from Nov 7 and were not re-checked on {RECHECKED}.</li>
   <li>Zammad USD figures use ECB {ECB} from 2026-11-06. Your card issuer’s rate and VAT (Zammad excludes it) will differ.</li>
   <li>Chatwoot’s page still doesn’t state clearly whether cloud per-agent prices assume monthly or yearly billing.</li>
   <li>Server rows leave out domain, SMTP/email provider, backups beyond DO’s weekly option, and your time.</li>
