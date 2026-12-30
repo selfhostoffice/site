@@ -5,7 +5,7 @@ import { listings } from '../../lib/data';
 import affiliates from '../../data/affiliates.json';
 const cw = listings.find(l => l.slug === 'chatwoot--chatwoot')!;
 const aff = (affiliates as Record<string, { href: string; label: string; terms: string }>)['chatwoot--chatwoot'];
-const CHECKED = 'Nov 7, 2026';
+const CHECKED = 'Dec 30, 2026';
 const S = {
   cloud: 'https://www.chatwoot.com/pricing',
   self: 'https://www.chatwoot.com/pricing/self-hosted-plans/',
@@ -15,30 +15,30 @@ const S = {
 };
 const cloud = [
   { plan: 'Hacker', price: '$0', note: 'up to 2 agents, 500 conversations/month, live chat only, 30 days of data retention; no help center, automation or AI' },
-  { plan: 'Startups', price: '$19 per agent/mo', note: 'unlimited conversations (fair use), help center, 300 Captain AI credits/month; no automation rules or teams' },
-  { plan: 'Business', price: '$39 per agent/mo', note: 'adds automation rules, voice, teams, 500 Captain AI credits/month' },
+  { plan: 'Startups', price: '$19 per agent/mo', note: 'unlimited conversations (fair use), help center, 300 Captain AI credits/month; no automation rules or teams; 1 year of data retention' },
+  { plan: 'Business', price: '$39 per agent/mo', note: 'adds automation rules, voice, teams, 500 Captain AI credits/month, 2 years of data retention' },
   { plan: 'Enterprise', price: '$99 per agent/mo', note: 'adds SSO/SAML, audit logs, 3-year data retention, 800 Captain AI credits/month' },
 ];
 const self = [
   { plan: 'Community Edition', price: '$0', note: 'the open-source app on your own server; help comes from Discord and GitHub' },
-  { plan: 'Premium Support', price: '$19 per agent/mo', note: 'custom branding, agent capacity, roles and permissions, priority email support' },
-  { plan: 'Enterprise Edition', price: '$99 per agent/mo', note: 'adds Captain AI, voice calls, SSO/SAML, SLA policies, phone support and dev office hours' },
+  { plan: 'Premium Support', price: '$19 per agent/mo', note: 'adds Captain AI, voice calls, custom branding, agent capacity, roles and permissions, priority email support' },
+  { plan: 'Enterprise Edition', price: '$99 per agent/mo', note: 'everything in Premium Support plus SSO/SAML, SLA policies, audit logs, phone support and dev office hours' },
 ];
 const sizes = [2, 3, 5, 10, 20];
-const SERVER = 24; // DigitalOcean 2 vCPU / 4 GiB Basic Droplet, read Oct 21, 2026
+const SERVER = 24; // DigitalOcean 2 vCPU / 4 GiB Basic Droplet, re-read Dec 30, 2026 (unchanged since Oct 21)
 const maxV = 20 * 39;
 const faq = [
-  { q: 'How much does Chatwoot cost?', a: 'Chatwoot Cloud is free for up to 2 agents and 500 conversations a month. Paid plans are $19 per agent per month (Startups), $39 (Business) and $99 (Enterprise) (chatwoot.com/pricing, checked Nov 7, 2026).' },
-  { q: 'Is self-hosted Chatwoot free?', a: 'Yes. The Community Edition is $0 per agent. You pay for a server (Chatwoot asks for at least 4 GB RAM) and your own time. Paid self-hosted plans are $19 per agent per month for Premium Support and $99 for Enterprise Edition.' },
+  { q: 'How much does Chatwoot cost?', a: 'Chatwoot Cloud is free for up to 2 agents and 500 conversations a month. Paid plans are $19 per agent per month (Startups), $39 (Business) and $99 (Enterprise) (chatwoot.com/pricing, checked Dec 30, 2026).' },
+  { q: 'Is self-hosted Chatwoot free?', a: 'Yes. The Community Edition is $0 per agent. You pay for a server (Chatwoot asks for at least 4 GB RAM) and your own time. Paid self-hosted plans are $19 per agent per month for Premium Support, which adds Captain AI and voice calls, and $99 for Enterprise Edition, which adds SSO/SAML, SLA policies and audit logs.' },
   { q: 'When is self-hosting Chatwoot cheaper?', a: 'Almost as soon as you pass the free cloud plan. Two agents on Business is $78 a month; a 4 GB server is about $20–24 a month. The catch is that the free Community Edition leaves out Captain AI, voice and roles, and you run upgrades and backups yourself.' },
 ];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Chatwoot pricing: cloud plans vs self-hosting', dateModified: '2026-11-07', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/pricing/chatwoot/', Astro.site).toString() },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Chatwoot pricing: cloud plans vs self-hosting', dateModified: '2026-12-30', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/pricing/chatwoot/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 import RelatedGuides from '../../components/RelatedGuides.astro';
 ---
-<Base title="Chatwoot pricing (Nov 2026): cloud plans vs self-hosting, per-agent cost" description="Chatwoot Cloud is free for 2 agents, then $19 or $39 per agent per month. Self-hosted Community Edition is $0 plus a 4 GB server. Worked monthly costs for 2 to 20 agents, checked Nov 7, 2026." schema={schema} crumbs={[['Home', '/'], ['Chatwoot pricing', '/pricing/chatwoot/']]}>
+<Base title="Chatwoot pricing (Dec 2026): cloud plans vs self-hosting, per-agent cost" description="Chatwoot Cloud is free for 2 agents, then $19 or $39 per agent per month. Self-hosted Community Edition is $0 plus a 4 GB server. Worked monthly costs for 2 to 20 agents, checked Dec 30, 2026." schema={schema} crumbs={[['Home', '/'], ['Chatwoot pricing', '/pricing/chatwoot/']]}>
 <div class="wrap page-head prose">
   <span class="eyebrow">Pricing guide · Checked on {CHECKED}</span>
   <h1>Chatwoot pricing: cloud plans vs self-hosting</h1>
@@ -60,7 +60,7 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">What you get (from Chatwoot’s page)</th></tr></thead>
 <tbody>{cloud.map(p => <tr><th scope="row">{p.plan}</th><td><b class="usd">{p.price}</b></td><td>{p.note}</td></tr>)}</tbody>
 </table></div>
-<p class="note">Source: <a href={S.cloud}>chatwoot.com/pricing</a>, checked {CHECKED}. Every paid plan has a 15-day free trial. Extra Captain AI credits are $20 per 1,000. The page doesn’t say whether the per-agent prices assume monthly or yearly billing, so I haven’t guessed at a discount. Cloud data is hosted on AWS in the US, per Chatwoot’s FAQ.</p>
+<p class="note">Source: <a href={S.cloud}>chatwoot.com/pricing</a>, checked {CHECKED}. Every paid plan has a 15-day free trial. Extra Captain AI credits are $20 per 1,000. The page doesn’t say whether the per-agent prices assume monthly or yearly billing, so I haven’t guessed at a discount. Cloud data is hosted on AWS in the US, per Chatwoot’s FAQ. Cloud plans are refunded for unused time if you cancel, but Captain AI credits aren’t refundable. Open-source projects can get Startups free, and nonprofits are told to email Chatwoot.</p>
 <p><a class="btn ghost" href={aff.href} rel="sponsored nofollow" data-track="outbound" data-tool={cw.slug} data-kind="affiliate">{aff.label} (affiliate link)</a></p>
 </div></section>
 
@@ -70,7 +70,7 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 <thead><tr><th scope="col">Plan</th><th scope="col">Price</th><th scope="col">What you get</th></tr></thead>
 <tbody>{self.map(p => <tr><th scope="row">{p.plan}</th><td><b class="usd">{p.price}</b></td><td>{p.note}</td></tr>)}</tbody>
 </table></div>
-<p class="note">Source: <a href={S.self}>Chatwoot self-hosted plans</a>, checked {CHECKED}. One thing doesn’t line up on that page: the plan table marks Captain AI as Enterprise-only, but the FAQ says Premium Support includes it. Ask Chatwoot before buying Premium Support for the AI. Self-hosted Captain AI calls OpenAI’s models.</p>
+<p class="note">Source: <a href={S.self}>Chatwoot self-hosted plans</a>, checked {CHECKED}. When I first checked in November, the plan table marked Captain AI as Enterprise-only while the FAQ said Premium Support had it. The page now agrees with itself: Premium Support includes Captain AI and voice calls. Self-hosted Captain AI calls OpenAI’s models. Premium Support is refundable for the time left; Enterprise Edition isn’t refundable, because it includes setup and onboarding.</p>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap">
@@ -92,7 +92,7 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
     </g>;
   })}
 </svg>
-<figcaption class="note">Grey: Startups at $19/agent. Dark: Business at $39/agent. Red: one 4 GiB server at ${SERVER}/mo. Prices from <a href={S.cloud}>Chatwoot</a> on {CHECKED} and <a href={S.do}>DigitalOcean</a> on Oct 21, 2026.</figcaption>
+<figcaption class="note">Grey: Startups at $19/agent. Dark: Business at $39/agent. Red: one 4 GiB server at ${SERVER}/mo. Prices from <a href={S.cloud}>Chatwoot</a> on {CHECKED} and <a href={S.do}>DigitalOcean</a> on {CHECKED}.</figcaption>
 </figure>
 </div></section>
 
@@ -112,13 +112,13 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 <tr><th scope="row"><a href={S.do} rel="nofollow">DigitalOcean</a></th><td>Basic Droplet</td><td>2 vCPU · 4 GiB · 80 GiB SSD</td><td>$24.00/mo</td></tr>
 </tbody>
 </table></div>
-<p class="note">Prices read from Vultr and DigitalOcean on Oct 21, 2026. Backups cost extra (DigitalOcean 20% weekly or 30% daily; Vultr 20%). For email notifications and an email inbox channel you’ll also need an SMTP service.</p>
+<p class="note">DigitalOcean re-read on {CHECKED} ($24, unchanged). Vultr read on Oct 21, 2026; its site blocked my Dec 30 re-check, so treat $20 as UNCONFIRMED until you look. Backups cost extra (DigitalOcean 20% weekly or 30% daily; Vultr 20%). For email notifications and an email inbox channel you’ll also need an SMTP service.</p>
 
 <h2>So which should you pick?</h2>
 <ul>
   <li><b>One or two people, a website chat widget:</b> the free Hacker plan. Watch the 500-conversation cap and the 30-day retention.</li>
   <li><b>3+ agents and nobody wants to run a server:</b> Startups at $19/agent, or Business at $39 if you need automation rules. Five agents on Business is $195 a month, so do the sum before you pick it.</li>
-  <li><b>3+ agents and someone is comfortable with Docker:</b> self-host the Community Edition. At 5 agents it’s ~$24 against $95–195 a month on the cloud. You give up Captain AI and voice, and you own upgrades and backups.</li>
+  <li><b>3+ agents and someone is comfortable with Docker:</b> self-host the Community Edition. At 5 agents it’s ~$24 against $95–195 a month on the cloud. You give up Captain AI and voice (Premium Support at $19/agent adds both back), and you own upgrades and backups.</li>
   <li><b>Need SSO or an SLA on your own servers:</b> Enterprise Edition at $99/agent. At that price, compare it with the cloud Enterprise quote too.</li>
 </ul>
 
