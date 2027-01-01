@@ -33,7 +33,7 @@ const faq = [
   { q: 'When is self-hosting Chatwoot cheaper?', a: 'Almost as soon as you pass the free cloud plan. Two agents on Business is $78 a month; a 4 GB server is about $20–24 a month. The catch is that the free Community Edition leaves out Captain AI, voice and roles, and you run upgrades and backups yourself.' },
 ];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Chatwoot pricing: cloud plans vs self-hosting', dateModified: '2026-12-30', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/pricing/chatwoot/', Astro.site).toString() },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Chatwoot pricing: cloud plans vs self-hosting', dateModified: '2027-01-01', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/pricing/chatwoot/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 import RelatedGuides from '../../components/RelatedGuides.astro';
@@ -112,7 +112,7 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 <tr><th scope="row"><a href={S.do} rel="nofollow">DigitalOcean</a></th><td>Basic Droplet</td><td>2 vCPU · 4 GiB · 80 GiB SSD</td><td>$24.00/mo</td></tr>
 </tbody>
 </table></div>
-<p class="note">DigitalOcean re-read on {CHECKED} ($24, unchanged). Vultr read on Oct 21, 2026; its site blocked my Dec 30 re-check, so treat $20 as UNCONFIRMED until you look. Backups cost extra (DigitalOcean 20% weekly or 30% daily; Vultr 20%). For email notifications and an email inbox channel you’ll also need an SMTP service.</p>
+<p class="note">DigitalOcean re-read on {CHECKED} ($24, unchanged). Vultr’s pricing page blocked my Dec 30 re-check, so I re-read the price from <a href="https://api.vultr.com/v2/plans" rel="nofollow">Vultr’s public plans API</a> on Jan 1, 2027: the 2 vCPU / 4 GB Regular plan (vc2-2c-4gb) is still $20 a month with 3 TB of transfer, unchanged since Oct 21. Backups cost extra (DigitalOcean 20% weekly or 30% daily; Vultr 20%). For email notifications and an email inbox channel you’ll also need an SMTP service.</p>
 
 <h2>So which should you pick?</h2>
 <ul>

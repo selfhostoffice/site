@@ -39,7 +39,7 @@ const faq = [
   { q: 'Is self-hosting cheaper than Cal.com Teams?', a: 'Not in a like-for-like way, because Cal.diy has no team features. For one person, Cal.com’s Free plan already costs $0, so a $10–24/mo server only makes sense if you need the data on your own machine.' },
 ];
 const schema = [
-  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cal.com pricing: cloud plans vs self-hosting Cal.diy', dateModified: '2026-12-31', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/pricing/cal-com/', Astro.site).toString() },
+  { '@context': 'https://schema.org', '@type': 'Article', headline: 'Cal.com pricing: cloud plans vs self-hosting Cal.diy', dateModified: '2027-01-01', author: { '@type': 'Organization', name: 'SelfHost Office' }, mainEntityOfPage: new URL('/pricing/cal-com/', Astro.site).toString() },
   { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) },
 ];
 import RelatedGuides from '../../components/RelatedGuides.astro';
@@ -118,7 +118,7 @@ import RelatedGuides from '../../components/RelatedGuides.astro';
 <thead><tr><th scope="col">Host</th><th scope="col">Plan</th><th scope="col">Spec</th><th scope="col">Price</th></tr></thead>
 <tbody>{vps.map(v => <tr><th scope="row"><a href={v.src} rel="nofollow">{v.host}</a></th><td>{v.plan}</td><td>{v.spec}</td><td>{v.price}</td></tr>)}</tbody>
 </table></div>
-<p class="note">DigitalOcean’s $24 re-checked on Dec 30, 2026. Vultr’s prices are from Oct 21, 2026; Vultr’s site blocked my re-check in December, so treat them as UNCONFIRMED until you look. Backups cost extra (DigitalOcean 20% weekly or 30% daily; Vultr 20%). You’ll also want a domain and an email-sending service for booking confirmations.</p>
+<p class="note">DigitalOcean’s $24 re-checked on Dec 30, 2026. Vultr’s pricing page blocked my December re-check, so I re-read both prices from <a href="https://api.vultr.com/v2/plans" rel="nofollow">Vultr’s public plans API</a> on Jan 1, 2027: the 2 GB plan (vc2-1c-2gb) is still $10 and the 4 GB plan (vc2-2c-4gb) still $20 a month, unchanged since Oct 21. Backups cost extra (DigitalOcean 20% weekly or 30% daily; Vultr 20%). You’ll also want a domain and an email-sending service for booking confirmations.</p>
 </div></section>
 
 <section style="padding-top:0"><div class="wrap prose">
